@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xVpXA71NpNeh4dFGuOJwdmafIX/hKYSvXwKlBm5nRkM=' 'sha256-3h/OMiSVQKAlMZFud0bDSfTF7c+VvyOL+hceN2DLTS0=' 'sha256-0Rm3QjM7CBPFYjbxhfImUYeGkfts4cbm5tAQlE9+Sgg=' 'sha256-K9HFvbTk9jdXY/jTbWvCC2xYrKaQ352EkNMOwZqZVQ4=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' 'sha256-KuASVIYnfHKnAXC6/eGdvqEx5LOILou7TfKw3cRCqf0='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xVpXA71NpNeh4dFGuOJwdmafIX/hKYSvXwKlBm5nRkM=' 'sha256-3h/OMiSVQKAlMZFud0bDSfTF7c+VvyOL+hceN2DLTS0=' 'sha256-0Rm3QjM7CBPFYjbxhfImUYeGkfts4cbm5tAQlE9+Sgg=' 'sha256-K9HFvbTk9jdXY/jTbWvCC2xYrKaQ352EkNMOwZqZVQ4=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' 'sha256-XOoObodlaiZ8l6zNRRW8u04MkZindppQKNGhnK+3SZk='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -1759,9 +1759,14 @@ $('w-inc').addEventListener('input',()=>{wMoved=true;wRiver()});$('w-gm').addEve
 $('w-ch').addEventListener('click',e=>{const b=e.target.closest('[data-wd]');if(!b)return;wPick=+b.dataset.wd;wSmall();document.querySelector(`[data-wd="${wPick}"]`)?.focus()});
 addEventListener('resize',()=>{if($('v-welcome').classList.contains('on')){wRiver();wGoal()}});
 $('v-welcome').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;FIRST=false;
-  const blank=!localP&&!localDays&&!localGoals&&!Object.keys(DAYS).length&&!Object.keys(GOALS).length;
-  if(b.dataset.w==='demo')demoOn();else if(wMoved&&blank&&!DEMO&&!(pRef&&!rd.p)){P.income=+$('w-inc').value;P.did.inc=1;P.salPre=P.income<10000?'home':'std';P.sal=null;fill();saveP();renderAll()}
-  if(b.dataset.w!=='demo'&&!DEMO&&!myName())return openStart(true);location.hash='#home'});
+  if(b.dataset.w==='demo')demoOn();else if(!DEMO&&!myName())return openStart(true);else wKeep();
+  location.hash='#home'});
+/* The amount chosen on the welcome page is kept when the person really starts (Start or Skip), not when the step only opens: leaving halfway
+   brings the welcome page back. It is used only while nothing but a name is saved, so it never replaces an amount or a plan of their own */
+const wSigOf=o=>{const v=load(o),q=v.sal||Object.fromEntries(SAL[v.salPre].flatMap(g=>g[1].map(b=>[b[0],b[2]])));return JSON.stringify({...v,name:'',age:0,sal:Object.entries(q).sort()})},W0=wSigOf();let wSig=W0;
+function wKeep(){
+  if(!wMoved||DEMO||localDays||localGoals||Object.keys(DAYS).length||Object.keys(GOALS).length||(pRef&&!rd.p)||![W0,wSig].includes(wSigOf(P)))return;
+  P.income=+$('w-inc').value;P.did.inc=1;P.salPre=P.income<10000?'home':'std';P.sal=null;fill();saveP();wSig=wSigOf(P);renderAll()}
 
 
 /* ---------- traffic: each one has its own lane, speed and starting time, so nothing drives in a line ---------- */
@@ -1974,12 +1979,12 @@ function hello(){
   if(n){b.textContent=n;b.title='Change your name or age';p.replaceChildren(DEMO?n:b,', '+g+t)}else{b.textContent='Add your name';b.classList.add('add');p.replaceChildren(g[0].toUpperCase()+g.slice(1)+t+' ',DEMO?'':b)}}
 let stGo=false;
 function openStart(go){stGo=go;$('stf').reset();$('st-e').textContent='';$('st-n').value=myName();$('st-a').value=myAge()||'';$('std-h').textContent=go?'What should we call you?':'Your name and age';$('st-b').textContent=go?'Start':'Save';$('st-s').textContent=go?'Skip':'Cancel';$('std').showModal();$('st-n').focus()}
-$('st-s').addEventListener('click',()=>{$('std').close();if(stGo)location.hash='#home'});
+$('st-s').addEventListener('click',()=>{$('std').close();if(stGo){wKeep();location.hash='#home'}});
 $('st-n').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('st-a').focus()}});
 $('stf').addEventListener('submit',e=>{
   e.preventDefault();const er=$('st-e'),n=$('st-n').value.replace(/[<>\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim().slice(0,24),a=Math.round(+$('st-a').value);er.textContent='';
   if(!n){er.textContent='Write your name, or press '+$('st-s').textContent+'.';$('st-n').focus();return}if(!(a>=10&&a<=100)){er.textContent='Write your age in years, like 21.';$('st-a').focus();return}
-  if(DEMO)return $('std').close();P.name=n;P.age=a;if(!$('wa-nm').value)$('wa-nm').value=n;if(!$('wa-ag').value)$('wa-ag').value=a;saveP();renderAll();$('std').close();if(stGo)location.hash='#home';else toast('Saved.')});
+  if(DEMO)return $('std').close();if(stGo)wKeep();P.name=n;P.age=a;if(!$('wa-nm').value)$('wa-nm').value=n;if(!$('wa-ag').value)$('wa-ag').value=a;saveP();renderAll();$('std').close();if(stGo)location.hash='#home';else toast('Saved.')});
 function aiReset(){}
 
 
