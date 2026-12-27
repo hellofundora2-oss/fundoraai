@@ -1,0 +1,10 @@
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-xVpXA71NpNeh4dFGuOJwdmafIX/hKYSvXwKlBm5nRkM=' 'sha256-3h/OMiSVQKAlMZFud0bDSfTF7c+VvyOL+hceN2DLTS0=' 'sha256-0Rm3QjM7CBPFYjbxhfImUYeGkfts4cbm5tAQlE9+Sgg=' 'sha256-K9HFvbTk9jdXY/jTbWvCC2xYrKaQ352EkNMOwZqZVQ4=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' 'sha256-KuASVIYnfHKnAXC6/eGdvqEx5LOILou7TfKw3cRCqf0='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  X-Permitted-Cross-Domain-Policies: none
+  Referrer-Policy: no-referrer
+  Permissions-Policy: accelerometer=(), autoplay=(), bluetooth=(), browsing-topics=(), camera=(), display-capture=(), encrypted-media=(), gamepad=(), geolocation=(), gyroscope=(), hid=(), idle-detection=(), local-fonts=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
