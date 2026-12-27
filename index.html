@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xVpXA71NpNeh4dFGuOJwdmafIX/hKYSvXwKlBm5nRkM=' 'sha256-d/amU/bW6YMiIOcEWbgUcVuVjiO+Lu7Q4T5HnXTypxY=' 'sha256-0Rm3QjM7CBPFYjbxhfImUYeGkfts4cbm5tAQlE9+Sgg=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' 'sha256-H2XdNzXnSTxl5JcURWUqVek9Co5MW911d9Dx/SEpvHQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xVpXA71NpNeh4dFGuOJwdmafIX/hKYSvXwKlBm5nRkM=' 'sha256-d/amU/bW6YMiIOcEWbgUcVuVjiO+Lu7Q4T5HnXTypxY=' 'sha256-0Rm3QjM7CBPFYjbxhfImUYeGkfts4cbm5tAQlE9+Sgg=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' 'sha256-FvIQdoI8GgF5ZukLjfVvOz770pgOfg4hFCUphzmYF3w='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -180,7 +180,7 @@ if(!still)requestAnimationFrame(loop);
   <div class="top">
     <a class="logo" aria-label="Fundora welcome page" title="Welcome page" href="#welcome"><svg viewBox="284 288 708 642" width="44" height="40" aria-hidden="true"><defs><linearGradient id="flg1" gradientUnits="userSpaceOnUse" x1="0" y1="288" x2="0" y2="930"><stop offset="0" stop-color="#00868c"/><stop offset=".55" stop-color="#00757a"/><stop offset="1" stop-color="#005557"/></linearGradient></defs><path fill="url(#flg1)" d="M284 707 396 607V930H284Z M438 562 550 461V930H438Z M592 390 694 288H991L921 401H704V522H884L816 634H704V930H592Z"/></svg></a>
     <nav class="tabs" aria-label="Sections">
-      <a href="#home" data-sec="home">Home</a><a href="#salary" data-sec="dashboard">Dashboard</a><a href="#news" data-sec="news">News</a>
+      <a href="#home" data-sec="home">Home</a><a href="#salary" data-sec="dashboard">Dashboard</a><a href="#sheet" data-sec="sheet">Balance sheet</a><a href="#news" data-sec="news">News</a>
     </nav>
     
     <a class="clink" href="#connect">Let's connect</a>
@@ -189,15 +189,14 @@ if(!still)requestAnimationFrame(loop);
     <button type="button" class="icb" id="h-lock" aria-label="Lock Fundora now" title="Lock now" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
     <button type="button" class="icb" id="h-eye" aria-pressed="false" aria-label="Hide amounts" title="Hide amounts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button>
     <button type="button" class="icb" data-thm aria-label="Switch between day and night colours"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mn" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/><g class="sn"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M2.500 12h2M19.500 12h2M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g></svg></button>
-    <span id="sync"></span>
-    <button type="button" id="h-me" aria-label="Your account"><span></span></button>
+    <button type="button" id="h-me" aria-label="Your account"><span></span><img id="h-pic" alt="" hidden></button>
     <a class="btn coral" id="h-in" href="#login">Log in</a>
   </div>
   <div class="subnav" id="subnav" hidden></div>
   <div class="partnav" id="partnav" hidden></div>
   <div id="nightbar"></div>
   <div id="demobar" hidden><span><b>Sample data.</b> These figures are made up and are not saved.</span><button type="button" data-demo="off">Clear sample data</button></div>
-  <div id="vbar" hidden><span><b>Confirm your email.</b> Press the link we sent to <span id="vb-e" style="flex:none"></span>. Until then your entries are only on this device.</span><div><button type="button" id="vb-ok">I have pressed it</button><button type="button" id="vb-re">Send it again</button></div></div>
+  <div id="vbar" hidden><span><b>Confirm your email.</b> <span id="vb-t"></span><span id="vb-e"></span>. Until then your entries are only on this device.</span><div><button type="button" id="vb-g" hidden>Confirm with Google</button><button type="button" id="vb-ok">I have pressed it</button><button type="button" id="vb-re">Send it again</button></div></div>
 </header>
 
 
@@ -627,8 +626,8 @@ dialog.dl{border:1px solid var(--line);border-radius:24px;background:var(--card)
 .bsff{display:grid;gap:14px}.bsff input,.bsff select{min-height:48px}.bur{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:12px;align-items:center}.bur label{margin:0;font-weight:500;font-size:16px;overflow-wrap:anywhere}.bur small{display:block;color:var(--soft);font-weight:400}
 @media(max-width:900px){.bsg{grid-template-columns:minmax(0,1fr)}.bst{grid-template-columns:minmax(0,1fr)}#bs-sc{max-width:460px;margin:0 auto}}
 @media(max-width:560px){.bsp{display:grid;gap:14px;justify-content:stretch}.bsp .chips{display:grid;grid-template-columns:repeat(4,auto);gap:6px}.bsp .chips button{padding:6px 4px;font-size:14px}.bsn{justify-content:space-between}.bsc{display:none}.bsr{grid-template-columns:minmax(0,1fr) auto}.bsr .s{display:none}.bsd .btn{flex:1 1 100%;justify-content:center}#bsd-k.one button:not([aria-pressed=true]){display:none}.bs3{display:grid;grid-template-columns:repeat(3,auto);gap:12px}.bs3 div{min-width:0}.bs3 b{font-size:18px}.bur{grid-template-columns:minmax(0,1fr) 120px}}
-/* four parts in the Dashboard: on a phone they share the width, so none is out of sight */
-@media(max-width:560px){#subnav{gap:4px;padding-inline:12px}#subnav a{flex:1 1 auto;text-align:center;font-size:13px;padding:7px 4px;letter-spacing:-.01em;white-space:nowrap}}@media(max-width:350px){#subnav a{font-size:12px;padding-inline:2px}}
+/* on a phone the pages at the top and the parts of the Dashboard share the width, so none is out of sight */
+@media(max-width:560px){header.cp .tabs{gap:2px}header.cp .tabs a{flex:1 1 auto;text-align:center;font-size:14px;padding:9px 6px;letter-spacing:-.01em}#subnav{gap:4px;padding-inline:12px}#subnav a{flex:1 1 auto;text-align:center;font-size:13px;padding:7px 4px;letter-spacing:-.01em;white-space:nowrap}}@media(max-width:350px){header.cp .tabs a{font-size:13px;padding-inline:3px}#subnav a{font-size:12px;padding-inline:2px}}
 #v-sheet{--bso:#F4B544}:root[data-fnd=light] #v-sheet{--bso:#E0A02E}
 @media print{html:has(#v-sheet.on){background:#fff!important;color-scheme:light!important}#v-sheet{zoom:.76}body:has(#v-sheet.on){--bg:#fff;--card:#fff;--ink:#000;--soft:#444;--line:#ccc;--edge:#999;--note:#f3f3f3;--field:#fff;--mint:#000;--ok:#0a5c3c;--no:#8f1d27;--amb:#c98a10;background:#fff}body:has(#v-sheet.on) :is(header,footer,#connect,#fab,#ai-b,#ai,#toast,#vbar,#nightbar,#demobar,#intro,.bsp .chips,.bsn button,.bsa,.bsd,.bsk,canvas,dialog,#bs-tip){display:none!important}body:has(#v-sheet.on) .band{padding:0;max-width:none}.bsg{grid-template-columns:1fr 1fr}.bst{grid-template-columns:1fr 300px}.card{box-shadow:none}.bsr{min-height:0;padding:5px 0;break-inside:avoid}.bsc,.bsr{grid-template-columns:minmax(0,1fr) 80px 90px;gap:8px}#v-sheet,#v-sheet *{background-image:none!important}}
 </style>
@@ -914,15 +913,15 @@ body:has(#v-welcome.on) :is(#connect,#fab,#sc-b,#sync){display:none!important}
 <style>
 /* ---------- log in and create an account ---------- */
 body:has(#v-login.on) :is(#connect,#fab,#ai-b,#ai){display:none!important}
-.out :is(header.cp .tabs,header.cp .clink,#subnav,#partnav,#h-eye,#h-lock,#sync,#h-me,#fab,#ai-b,#ai,#vbar,#nightbar,#demobar,#f-lock,#f-erase,[data-w=demo]),html:not(.out) #h-in,body:has(#v-login.on) #h-in{display:none!important}
-header.cp #sync{margin-left:0}#h-in{flex:none;margin-left:auto;min-height:40px;padding:8px 20px;font-size:15px}.out header.cp [data-thm]{order:1;margin-left:auto}.out #h-in{order:2;margin-left:0}
-#h-me{flex:none;position:relative;width:38px;height:38px;border-radius:50%;border:0;padding:0;background:var(--coral);color:#fff;font:700 16px/38px Inter,sans-serif;cursor:pointer}#h-me::after{content:"";position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;border:2px solid var(--head);background:var(--ok)}#h-me[data-s=busy]::after{background:var(--soft)}#h-me:is([data-s=off],[data-s=mail],[data-s=err],[data-s=part])::after{background:var(--amb)}
+.out :is(header.cp .tabs,header.cp .clink,#subnav,#partnav,#h-eye,#h-lock,#h-me,#fab,#ai-b,#ai,#vbar,#nightbar,#demobar,#f-lock,#f-erase,[data-w=demo]),html:not(.out) #h-in,body:has(#v-login.on) #h-in{display:none!important}
+#h-in{flex:none;margin-left:auto;min-height:40px;padding:8px 20px;font-size:15px}.out header.cp [data-thm]{order:1;margin-left:auto}.out #h-in{order:2;margin-left:0}
+#h-me{flex:none;position:relative;width:38px;height:38px;border-radius:50%;border:0;padding:0;background:var(--coral);color:#fff;font:700 16px/38px Inter,sans-serif;cursor:pointer}#h-me:is([data-s=off],[data-s=mail],[data-s=err],[data-s=part])::after{content:"";position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;border:2px solid var(--head);background:var(--amb)}:is(#h-me,#me-i) img{position:absolute;inset:0;width:100%;height:100%;max-width:none;border-radius:50%;object-fit:cover}
 @media(max-width:760px){header.cp .logo{margin-right:auto}.out header.cp [data-thm]{margin-left:0}}
-#vbar{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px max(3vw,16px);font-size:14px;line-height:1.45;background:var(--sel);border-top:1px solid var(--line)}#vbar span{flex:1 1 300px}#vbar div{display:flex;gap:8px;flex-wrap:wrap}#vbar button{min-height:36px;padding:5px 14px;border-radius:999px;border:1.5px solid var(--edge);background:none;color:var(--ink);font-size:14px;cursor:pointer}#vbar button:first-child{background:var(--coral);border-color:var(--coral);color:#fff}
+#vbar{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px max(3vw,16px);font-size:14px;line-height:1.45;background:var(--sel);border-top:1px solid var(--line)}#vbar span{flex:1 1 300px}#vbar div{display:flex;gap:8px;flex-wrap:wrap}#vbar button{min-height:36px;padding:5px 14px;border-radius:999px;border:1.5px solid var(--edge);background:none;color:var(--ink);font-size:14px;cursor:pointer}#vbar button:first-child,#vbar button[hidden]+button{background:var(--coral);border-color:var(--coral);color:#fff}
 .lg{--b:calc(max(0px,(100vw - 1320px)/2) + max(3vw,16px));max-width:1320px;margin:0 auto;padding:clamp(22px,3.4vw,44px) max(3vw,16px) 0;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(28px,6vw,90px)}#v-login{overflow-x:clip}
 .lgc{display:grid;gap:16px;align-content:start;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2.4vw,32px);margin-bottom:clamp(28px,4vw,52px);box-shadow:inset 0 1px 0 var(--hi),var(--sh)}
 .lgc h1{font-size:clamp(26px,2.2vw,29px);letter-spacing:-.025em;margin:0}.lgc p{margin:0}.lgp{color:var(--soft)}.lgp:empty,.lgc .err:empty{display:none}.lgc form{display:grid;gap:14px}.lgc input:not([type=checkbox]){min-height:48px}.lgc .btn{justify-content:center;min-height:50px;font-size:17px}.lgc .btn:disabled,.gbt:disabled{opacity:.6;cursor:default}
-.lgc .err{font-size:15px;line-height:1.45}.lgg{display:grid;gap:10px}
+.lgc .err{font-size:15px;line-height:1.45}.lgc .err[data-ok]{color:var(--ok)}.lgg{display:grid;gap:10px}
 .gbt{min-height:50px;border-radius:999px;border:1px solid #747775;background:#fff;color:#1f1f1f;font-size:17px;font-weight:600;cursor:pointer}@media(hover:hover){.gbt:hover:not(:disabled){background:#EEF2F6}}
 .lgor{display:flex;gap:14px;align-items:center;color:var(--soft);font-size:14px}.lgor::before,.lgor::after{content:"";flex:1;height:1px;background:var(--line)}
 .lg2{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:12px}
@@ -930,14 +929,16 @@ header.cp #sync{margin-left:0}#h-in{flex:none;margin-left:auto;min-height:40px;p
 #lg-st{margin-top:7px;min-height:20px}#lg-st[data-s="1"]{color:var(--amb)}#lg-st:is([data-s="2"],[data-s="3"],[data-s="4"]){color:var(--ok)}
 label.ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;margin:0;padding:13px 14px;border-radius:12px;background:var(--note);font-weight:400;font-size:15px;line-height:1.45;cursor:pointer}
 .lk{border:0;background:none;padding:9px 3px;margin:-9px -3px;font:inherit;font-weight:600;color:var(--mint);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.lgc .small,.dlb .small{font-size:14px;line-height:1.5}
-.lgs{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;font-size:15px;padding-top:2px}.lgm{display:grid;gap:14px}.lgm .btn{justify-self:stretch}.lgm b{overflow-wrap:anywhere}
+.spm summary{cursor:pointer;font-weight:600;color:var(--mint);padding:6px 0;font-size:15px}.spm ol{margin:6px 0 0;padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.5}.spm a{color:var(--mint)}.lgh{padding:12px 14px;border-radius:12px;background:var(--note);font-size:15px;line-height:1.45}.lgs{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;font-size:15px;padding-top:2px}.lgm{display:grid;gap:14px}.lgm .btn{justify-self:stretch}.lgm b{overflow-wrap:anywhere}
 .lgv{display:grid;grid-template-rows:1fr auto;gap:20px;min-width:0;align-self:start;position:sticky;top:61px;height:calc(100dvh - 61px - clamp(22px,3.4vw,44px));min-height:500px;max-height:860px}.lgv h2{font-size:clamp(34px,4.6vw,62px);line-height:1.04;letter-spacing:-.03em;margin:clamp(6px,2vw,26px) 0 0;max-width:10.5em;text-wrap:balance}.lgv .cty{margin-right:calc(var(--b)*-1)}.lgv .cty .bl{cursor:default}
 .lgw{width:26px;height:26px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--mint);animation:lgw .9s linear infinite}@keyframes lgw{to{transform:rotate(360deg)}}.lgc[data-err] .lgw{display:none}
 @media(max-width:900px){.lg{grid-template-columns:minmax(0,1fr);gap:0;padding-top:24px}.lgc{background:none;border:0;box-shadow:none;border-radius:0;padding:0;margin-bottom:44px;width:min(460px,100%);justify-self:center}.lgv{gap:26px;position:static;height:auto;min-height:0;max-height:none}.lgv h2{font-size:clamp(28px,7.6vw,44px);margin:0}.lgv .cty{margin-left:calc(var(--b)*-1)}}
 @media(max-width:400px){.lg2{grid-template-columns:minmax(0,1fr) 88px}}
 @media(min-width:901px){.lgv .cty svg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 70px);mask-image:linear-gradient(90deg,transparent,#000 70px)}}
 /* the account window, the privacy note, and what to do with older entries */
-.mew{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}.mew i{width:46px;height:46px;border-radius:50%;background:var(--coral);color:#fff;font:700 20px/46px Inter,sans-serif;text-align:center}.mew b{display:block;font-size:18px}.mew .small{display:block;overflow-wrap:anywhere}
+.mew{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}#me-i{position:relative;width:76px;height:76px;padding:0;border:0;border-radius:50%;background:var(--coral);color:#fff;font:700 32px/76px Inter,sans-serif;cursor:pointer}.mew b{display:block;font-size:18px}.mew .small{display:block;overflow-wrap:anywhere}.mep{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:8px;font-size:15px}
+/* the photo: drag it and choose the size. The round window shows exactly what the corner will show */
+#ph-c{display:block;width:min(260px,68vw);height:auto;aspect-ratio:1;margin:0 auto;border-radius:50%;background:var(--field);border:1px solid var(--edge);cursor:grab;touch-action:none}#ph-c:active{cursor:grabbing}.phz{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin:0}.phz input{padding:0;border:0;background:none!important;accent-color:var(--coral);min-height:44px}
 .mel{display:grid;margin:-4px 0}.mel button{min-height:50px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;font-size:16px;font-weight:500;cursor:pointer;padding:8px 2px}.mel button:last-child{color:var(--no)}@media(hover:hover){.mel button:hover{color:var(--mint)}.mel button:last-child:hover{color:var(--no);text-decoration:underline}}
 .pvn{display:grid;gap:14px}.pvn p{margin:0;font-size:15px}.pvn b{display:block}.acts{display:flex;gap:10px;flex-wrap:wrap}
 
@@ -955,17 +956,25 @@ label.ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-it
       </div>
       <label class="ck" id="lg-gl" hidden><input type="checkbox" id="lg-gd"><span>My parent or guardian knows about this account and agrees to it.</span></label>
       <div data-m="in up forgot"><label for="lg-e">Email</label><input id="lg-e" type="email" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" enterkeyhint="next"></div>
+      <p class="lgh" id="lg-gh" hidden><span id="lg-gt"></span> <button type="button" class="lk" id="lg-gk">Continue with Google</button></p>
       <div id="lg-wd" data-m="in up again"><label for="lg-w">Password</label><div class="pw"><input id="lg-w" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="128" enterkeyhint="go"><button type="button" id="lg-s" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button></div><p class="small" id="lg-st" data-m="up" aria-live="polite"></p></div>
       <p class="err" id="lg-x" role="alert"></p>
       <button class="btn coral" type="submit" id="lg-b">Create account</button>
       <p class="small" data-m="up new">Fundora keeps your name, age, email and entries to run your account. <button type="button" class="lk" data-pv>Read the privacy note</button></p>
     </form>
     <div class="lgm" data-m="mail">
-      <p>We sent a link to <b id="lg-me"></b>. Press the link, then come back here.</p>
+      <p id="lg-mt"></p>
+      <button type="button" class="gbt" id="lg-mg" hidden>Confirm with Google</button>
+      <p class="lgor" id="lg-mor" hidden>or</p>
       <button type="button" class="btn coral" id="lg-mo">I have pressed the link</button>
+      <button type="button" class="btn ghost" id="lg-ms" hidden>Send me a link by email</button>
       <button type="button" class="btn ghost" id="lg-mh">Open Fundora first</button>
       <p class="err" id="lg-mx" role="alert"></p>
-      <p class="small">The email can take a few minutes. Look in the spam folder too. Until you press the link, your entries stay on this device only.</p>
+      <details class="spm" id="lg-sp"><summary>I can't find the email</summary><ol>
+        <li>Wait two minutes. Then open the <b>Spam</b> or <b>Junk</b> folder of your email. <a id="lg-sl" href="https://mail.google.com/mail/#spam" target="_blank" rel="noopener noreferrer" hidden>Open my Gmail spam folder</a></li>
+        <li>Open the email "Verify your email for Fundora". It comes from noreply@fundoraai.firebaseapp.com.</li>
+        <li>Press <b>Not spam</b>, then press the link in the email.</li></ol></details>
+      <p class="small">Until your email is confirmed, your entries stay on this device only.</p>
       <p class="lgs"><button type="button" class="lk" id="lg-mr">Send it again</button><button type="button" class="lk" id="lg-mw">Wrong email? Change it</button></p>
     </div>
     <div class="lgm" data-m="load"><div class="lgw" id="lg-lw" aria-hidden="true"></div><p class="err" id="lg-lx" role="alert"></p><button type="button" class="btn coral" id="lg-lr" hidden>Try again</button></div>
@@ -1149,9 +1158,16 @@ footer p{margin:0 0 8px;font-size:14px;color:var(--soft);max-width:90ch}
   <div class="tp"><button type="button" id="sty-p" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" id="sty-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <button type="button" class="zn b" aria-label="Go back"></button><button type="button" class="zn f" aria-label="Next"></button></dialog>
 <dialog class="dl" id="med" aria-labelledby="me-h"><div class="dlh"><h2 id="me-h">Your account</h2><button type="button" class="pill" data-dx>Close</button></div><div class="dlb">
-  <div class="mew"><i id="me-i" aria-hidden="true"></i><div><b id="me-n"></b><span class="small" id="me-e"></span></div></div>
-  <p class="note" id="me-s" style="margin:0"></p>
+  <div class="mew"><button type="button" id="me-i" data-me="photo" aria-labelledby="me-ph"><span></span><img id="me-pic" alt="" hidden></button><div><b id="me-n"></b><span class="small" id="me-e"></span><div class="mep"><button type="button" class="lk" id="me-ph" data-me="photo">Add a photo</button><button type="button" class="lk" id="me-px" data-me="nophoto" hidden>Remove photo</button></div></div></div>
+  <p class="note" id="me-s" style="margin:0" hidden></p>
   <div class="mel"><button type="button" data-me="name">Change name or age</button><button type="button" data-me="pass" id="me-p">Change password</button><button type="button" data-me="lock">Lock with a PIN</button><button type="button" data-me="priv">Privacy note</button><button type="button" data-me="out">Log out</button><button type="button" data-me="erase">Erase my data and close the account</button></div>
+</div></dialog>
+<input type="file" id="ph-f" accept="image/*" aria-label="Your photo" hidden>
+<dialog class="dl" id="phd" aria-labelledby="ph-h"><div class="dlh"><h2 id="ph-h">Your photo</h2><button type="button" class="pill" data-dx>Close</button></div><div class="dlb">
+  <canvas id="ph-c" width="520" height="520" tabindex="0" role="img" aria-label="Your photo. Drag it or use the arrow keys to move it"></canvas>
+  <label class="phz" for="ph-z">Size<input id="ph-z" type="range" min="1" max="4" step="0.01" value="1"></label>
+  <p class="small" style="margin:0">Drag the photo to move it. It stays on this device only. Fundora never gets it, and it goes away when you log out.</p>
+  <div class="acts"><button type="button" class="btn coral" id="ph-ok">Use this photo</button><button type="button" class="btn ghost" id="ph-n">Choose another</button></div>
 </div></dialog>
 <dialog class="dl" id="lod" aria-labelledby="lo-h"><div class="dlh"><h2 id="lo-h">Some entries are not saved online</h2></div><div class="dlb">
   <p style="margin:0" id="lo-t"></p><div class="acts"><button type="button" class="btn coral" data-dx>Stay logged in</button><button type="button" class="btn ghost" id="lo-go">Log out and lose them</button></div>
@@ -1160,7 +1176,7 @@ footer p{margin:0 0 8px;font-size:14px;color:var(--soft);max-width:90ch}
   <p style="margin:0" id="oe-t"></p><div class="acts"><button type="button" class="btn coral" id="oe-y">Yes, add them to my account</button><button type="button" class="btn ghost" id="oe-n">No, delete them</button></div>
 </div></dialog>
 <dialog class="dl" id="pvd" aria-labelledby="pv-h"><div class="dlh"><h2 id="pv-h">Privacy note</h2><button type="button" class="pill" data-dx>Close</button></div><div class="dlb pvn">
-  <p><b>What we keep</b>Your name, age and email, and what you enter: money that comes in, limits, spends, goals, your city, and what you own and owe on the balance sheet. If you are under 18, also that your parent or guardian agreed. If you log in with Google, we ask Google only for your email address.</p>
+  <p><b>What we keep</b>Your name, age and email, and what you enter: money that comes in, limits, spends, goals, your city, and what you own and owe on the balance sheet. If you are under 18, also that your parent or guardian agreed. If you log in with Google, we ask Google only for your email address. A profile photo stays on your own device. We never get it.</p>
   <p><b>Why</b>To run your account and show you the same plan on every phone and computer you use.</p>
   <p><b>Where</b>Your entries are in a Google Firebase database in Mumbai. Google checks your email and password in the United States and keeps a log of internet addresses for a few weeks to stop misuse. A copy of your entries stays in this browser until you log out.</p>
   <p><b>Who can open it</b>You can. Other people who use Fundora can't. The Fundora team runs the database, so the team is able to open it.</p>
@@ -1282,7 +1298,7 @@ const jp=t=>{try{return JSON.parse(t)}catch(e){return null}};
 const rawGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},rawDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
 let sayFull=0;const rawSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){if(Date.now()-sayFull>6e4){sayFull=Date.now();setTimeout(()=>toast('This browser could not save your last change.'),0)}return false}};
 /* With a PIN set, the records on this device are kept scrambled (AES-GCM, key from the PIN by PBKDF2). VM is the open copy, in memory only; it goes when the page closes or locks */
-const VITER=600000,VKEYS=['p','days','goals','own','ai','acc','sy','old'];
+const VITER=600000,VKEYS=['p','days','goals','own','ai','acc','sy','old','pic'];
 let LOCKED=!!rawGet('fdr:vault'),VK=null,VM=null,VS='',VN=0,VC=null,vDirty=false,vRun=null;
 const LS={get(k){if(LOCKED)return null;if(VM)return VM[k]==null?null:clone(VM[k]);return jp(rawGet('fundora:'+k))},
   set(k,v){if(LOCKED)return;if(VM){VM[k]=clone(v);vSave()}else rawSet('fundora:'+k,JSON.stringify(v))},
@@ -1343,7 +1359,7 @@ function saveP(){if(DEMO)return;LS.set('p',P);queueShare();clearTimeout(pTimer);
 const dBusy={};
 function saveDay(d){if(DEMO)return;LS.set('days',DAYS);queueShare();if(dCol&&rd.d){const items=DAYS[d]||[];dBusy[d]=(dBusy[d]||Promise.resolve()).then(()=>items.length?dCol.doc(d).set({items}):dCol.doc(d).delete()).catch(()=>{})}}
 function saveGoal(id){if(DEMO)return;LS.set('goals',GOALS);queueShare();if(gCol&&rd.g){const g=GOALS[id];(g?gCol.doc(id).set(clone(g)):gCol.doc(id).delete()).catch(()=>{})}}
-function setSync(t){$('sync').textContent=t}
+function setSync(){}
 
 /* Visitors from outside the owner's organization can read this page's database but not write to it. Claude shows such a write and then takes it back,
    which would wipe what they just logged. So we try one harmless write first; if it is refused, everything stays in the browser. */
@@ -2957,8 +2973,9 @@ async function syPush(ids,keep){
   let r;try{r=await fs(':commit',{writes:W},{keep:keep&&JSON.stringify(W).length<5e4})}catch(e){if(/^(FAILED_PRECONDITION|ALREADY_EXISTS|ABORTED|NOT_FOUND|PERMISSION_DENIED|INVALID_ARGUMENT|UNAUTHENTICATED|RESOURCE_EXHAUSTED)$/.test(e.code)){const z=syGet();L.forEach(q=>{if(q.old||!z.f[q.id])return;z.f[q.id]=z.f[q.id].filter(x=>x!==q.x);if(!z.f[q.id].length)delete z.f[q.id]});syPut(z)}throw e}
   const z=syGet();
   L.forEach((q,i)=>{const w=r.writeResults[i];z.t[q.id]=w.updateTime||r.commitTime;delete z.f[q.id];const u=w.transformResults?.[0]?.timestampValue||'';if(u>z.s)z.s=u;if(canon(here(q.id))===q.x)delete z.b[q.id];else z.b[q.id]=q.x});syPut(z)}
-const SYT={ok:'Saved in your account',busy:'Saving…',off:'No internet. Saved on this device',mail:'Confirm your email to save online',err:'Saved on this device. Trying again',part:'Some entries are only on this device'};
-function syShow(t){sySt=t;setSync(SYT[t]);$('h-me').dataset.s=t;if($('med').open)meShow()}
+/* while everything is saved the circle at the top is plain. Only when something is not saved online yet does it carry a small mark */
+const SYT={off:'No internet. Saved on this device',mail:'Confirm your email to save online',err:'Saved on this device. Trying again',part:'Some entries are only on this device'};
+function syShow(t){sySt=t;const b=$('h-me');b.dataset.s=t;b.setAttribute('aria-label','Your account'+(SYT[t]?'. '+SYT[t]:''));b.title=SYT[t]||(AU?'Your account: '+AU.em:'');if($('med').open)meShow()}
 const sySoon=(ms=2000)=>{if(SYX||!inside())return;clearTimeout(syT);syT=setTimeout(syRun,ms)};
 async function syRun(keep){
   clearTimeout(syT);if(!inside()||LOCKED||SYX)return;if(syOn)return sySoon(1500);if(!AU.vf)return syShow('mail');if(navigator.onLine===false)return syShow('off');
@@ -2977,7 +2994,7 @@ async function syRun(keep){
 addEventListener('online',()=>{syPl=true;sySoon(300)});addEventListener('offline',()=>{if(inside()&&AU.vf)syShow('off')});
 document.addEventListener('visibilitychange',()=>{if(!inside())return;if(document.hidden){if(AU.vf&&syIds().length)syRun(true)}else{if(!AU.vf)vCheck();if(Date.now()-syAt>2e4){syPl=true;sySoon(200)}}});
 /* the same browser with Fundora open twice: logging in or out in one tab counts for the others too */
-addEventListener('storage',e=>{if(e.key!=='fundora:acc'||VM||LOCKED)return;const n=jp(e.newValue);if(!n||!AU||n.uid!==AU.uid||(n.st||'')!==(AU.st||''))return location.reload();AU=n;vBar()});
+addEventListener('storage',e=>{if(e.key==='fundora:pic'&&!VM&&!LOCKED)return picUI();if(e.key!=='fundora:acc'||VM||LOCKED)return;const n=jp(e.newValue);if(!n||!AU||n.uid!==AU.uid||(n.st||'')!==(AU.st||''))return location.reload();AU=n;vBar()});
 
 /* ---------- the login page ---------- */
 let wasHere=!!rawGet('fdr:had'),LM=wasHere?'in':'up',NEXT='',GB=null,lgBusy=false,lgAll=false,vfAt=0;
@@ -2985,6 +3002,9 @@ const MAILRE=/^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;.]{2,}$/,finger=matchMedi
 const SS={get(k){try{return jp(sessionStorage.getItem('fdr:'+k))}catch(e){return null}},set(k,v){try{v==null?sessionStorage.removeItem('fdr:'+k):sessionStorage.setItem('fdr:'+k,JSON.stringify(v))}catch(e){}}};
 /* the address Google sends people back to: only Fundora's own */
 const HOME=()=>{const h=location.origin+location.pathname.replace(/[^/]*$/,'');return FB.homes.includes(h)?h:''};
+/* Gmail often puts our emails in spam. For a Gmail address Google itself can say that it is theirs, so no email is needed */
+const GMR=/@(gmail|googlemail)\.com$/i,inApp=()=>{const ua=navigator.userAgent;return/Instagram/.test(ua)?'Instagram':/FBAN|FBAV/.test(ua)?'Facebook':/Snapchat/.test(ua)?'Snapchat':/LinkedInApp/.test(ua)?'LinkedIn':/; wv\)|Line\/|MicroMessenger/.test(ua)||(/iPhone|iPad/.test(ua)&&/AppleWebKit/.test(ua)&&!/Safari\//.test(ua))?'this app':''};
+const gUse=em=>GMR.test(em||'')&&!!HOME()&&!inApp(),gWay=()=>!!AU&&gUse(AU.em),mailed=()=>!!AU&&(!gWay()||!!AU.ms);
 const BADLOG='That email or password is not right. If you joined with Google, press Continue with Google.';
 const LTX={EMAIL_EXISTS:'This email already has an account. Log in here, or reset the password.',INVALID_LOGIN_CREDENTIALS:BADLOG,INVALID_PASSWORD:BADLOG,EMAIL_NOT_FOUND:BADLOG,INVALID_EMAIL:'Write your full email, like name@gmail.com.',USER_DISABLED:'This account is switched off. Write to '+FMAIL+'.',TOO_MANY_ATTEMPTS_TRY_LATER:'Too many tries. Wait a few minutes, then try again.',WEAK_PASSWORD:'Use at least 8 characters for the password.',PASSWORD_DOES_NOT_MEET_REQUIREMENTS:'Use at least 8 characters for the password.',OPERATION_NOT_ALLOWED:'This way to log in is switched off right now.',QUOTA_EXCEEDED:'Fundora has sent too many emails today. Please try again tomorrow.',RESOURCE_EXHAUSTED:'Fundora is very busy right now. Please try again later.',NET:'No answer from the internet. Check your connection and try again.',OTHER:'That is a different account. Choose the one you are logged in with.',FEDERATED_USER_ID_ALREADY_LINKED:'That Google account is already used by another Fundora account.'};
 const ltx=e=>LTX[e&&e.code]||'Something went wrong. Please try again in a minute.';
@@ -3007,18 +3027,25 @@ function gate(h){
 /* the parts of the page that belong to a logged-in person */
 function outUI(){
   const on=inside(),b=$('h-me');document.documentElement.classList.toggle('out',!on);if(!on)return;
-  const n=(DEMO?DEMO.P:P).name||AU.em||'?';b.firstChild.textContent=([...String(n).trim()][0]||'?').toUpperCase();b.title='Your account: '+AU.em;vBar()}
-const lgE=(i,t)=>{$(i).textContent=t||''};
+  const n=(DEMO?DEMO.P:P).name||AU.em||'?';b.firstChild.textContent=([...String(n).trim()][0]||'?').toUpperCase();b.title=SYT[sySt]||'Your account: '+AU.em;picUI();vBar()}
+const lgE=(i,t)=>{$(i).textContent=t||''},lgX=(t,ok)=>{lgE('lg-mx',t);$('lg-mx').toggleAttribute('data-ok',!!ok)};
 const LMT={in:['Log in','Log in'],up:['Create your free account','Create account'],new:['One last step','Open Fundora'],forgot:['Reset your password','Send the link'],sent:['Check your email',''],again:['Log in again','Log in'],mail:['Confirm your email',''],load:['Opening your account','']};
 function lgMode(m,err){
   const typed=LM!==m;LM=m;const em=AU?AU.em:$('lg-e').value.trim();$('lg-h').textContent=LMT[m][0];$('lg-b').textContent=LMT[m][1];
   document.querySelectorAll('#v-login [data-m]').forEach(e=>e.hidden=!e.dataset.m.split(' ').includes(m));$('lgf').hidden=['mail','load','sent'].includes(m);
-  $('lg-p').textContent=m==='up'?'₹0. No card and no bank login.':m==='new'?'You are logged in as '+em+'.':m==='forgot'?'Write your email. We send you a link to choose a new password.':m==='sent'?'If '+em+' has an account, the link is on its way. It can take a few minutes. Look in the spam folder too.':m==='again'?'You were logged out to keep '+em+' safe. Your entries are still on this device.':'';
-  if(m==='again'){const pw=AU&&AU.pv==='password';$('lg-gw').hidden=pw;$('lgf').hidden=!pw}
+  $('lg-p').textContent=m==='up'?'₹0. No card and no bank login.':m==='new'?'You are logged in as '+em+'.':m==='forgot'?'Write your email. We send you a link to choose a new password.':m==='sent'?'If '+em+' has an account, the link is on its way. It can take a few minutes. Look in the spam folder too.'+(gUse(em)?' With Gmail you can also go back and press Continue with Google. Then you need no password.':''):m==='again'?'You were logged out to keep '+em+' safe. Your entries are still on this device.':'';
+  if(m==='again'){const pw=AU&&AU.pv==='password';$('lg-gw').hidden=pw&&!gWay();$('lgf').hidden=!pw}
   $('lg-w').autocomplete=m==='up'?'new-password':'current-password';$('lg-e').autocomplete=m==='up'?'email':'username';if(typed)$('lg-w').value='';
-  lgE('lg-me',em);lgE('lg-x',$('lgf').hidden?'':err);lgE('lg-mx');lgE('lg-lx',m==='load'?err:'');$('lg-lr').hidden=!(m==='load'&&err);$('lg-c').toggleAttribute('data-err',m==='load'&&!!err);if(err&&m==='again'&&$('lgf').hidden)$('lg-p').textContent=err;
+  if(m==='mail')lgMail();lgE('lg-x',$('lgf').hidden?'':err);lgE('lg-mx');lgE('lg-lx',m==='load'?err:'');$('lg-lr').hidden=!(m==='load'&&err);$('lg-c').toggleAttribute('data-err',m==='load'&&!!err);if(err&&m==='again'&&$('lgf').hidden)$('lg-p').textContent=err;
   if((m==='new'||m==='up')&&!$('lg-n').value){const o=LS.get('old')?.p||(AU?null:LS.get('p'));if(o){$('lg-n').value=clName(String(o.name||''));if(o.age>=13&&o.age<=100)$('lg-a').value=o.age}}
-  lgAge();lgSt();lgCity();if(typed&&!finger&&$('v-login').classList.contains('on')&&!$('lgf').hidden)[...$('lgf').querySelectorAll('input:not([type=checkbox])')].find(e=>e.offsetParent&&!e.value)?.focus()}
+  lgAge();lgSt();lgGm();lgCity();if(typed&&!finger&&$('v-login').classList.contains('on')&&!$('lgf').hidden)[...$('lgf').querySelectorAll('input:not([type=checkbox])')].find(e=>e.offsetParent&&!e.value)?.focus()}
+/* the hint under the email field */
+function lgGm(){const k=LM==='up'?'You use Gmail, so one press is enough: no password and no email to confirm.':LM==='forgot'?'With Gmail you can log in without a password.':'',on=!!k&&gUse($('lg-e').value.trim());$('lg-gh').hidden=!on;if(on&&$('lg-gt').textContent!==k)$('lg-gt').textContent=k}
+/* the page that asks to confirm the email. With Gmail an email goes out only when someone asks for it */
+function lgMail(){
+  const g=gWay(),m=mailed(),b=document.createElement('b');b.textContent=AU?AU.em:'';
+  $('lg-mt').replaceChildren(...(g&&!m?['Is ',b,' yours? Google can confirm it with one press. You need no email for it.']:['We sent a link to ',b,g?'. Gmail often puts it in the spam folder. Google can also confirm it with one press.':'. Press the link, then come back here.']));
+  for(const[i,on]of[['lg-mg',g],['lg-mor',g],['lg-mo',m],['lg-ms',!m],['lg-sp',m],['lg-mr',m],['lg-sl',!!AU&&GMR.test(AU.em)&&!finger]])$(i).hidden=!on}
 function lgAge(){const a=Math.round(+$('lg-a').value);$('lg-gl').hidden=!((LM==='up'||LM==='new')&&a>=13&&a<18)}
 function lgSt(){const q=pwInfo($('lg-w').value,$('lg-e').value,$('lg-n').value),e=$('lg-st');e.textContent=q.t;e.dataset.s=q.s;return q}
 /* the city beside the form: each box that is filled switches some lights on, and the tall tower shows how strong the password is */
@@ -3029,12 +3056,12 @@ new ResizeObserver(()=>lgCity()).observe($('lg-cty'));
 /* called when the login page opens */
 function lgShow(){
   if(AU)lgMode(AU.st==='new'?'new':AU.st==='out'?'again':LM==='mail'&&!AU.st?'mail':'load');else if(!['in','up','forgot'].includes(LM))lgMode(wasHere?'in':'up');else lgMode(LM);
-  const ua=navigator.userAgent,app=/Instagram/.test(ua)?'Instagram':/FBAN|FBAV/.test(ua)?'Facebook':/Snapchat/.test(ua)?'Snapchat':/LinkedInApp/.test(ua)?'LinkedIn':/; wv\)|Line\/|MicroMessenger/.test(ua)||(/iPhone|iPad/.test(ua)&&/AppleWebKit/.test(ua)&&!/Safari\//.test(ua))?'this app':'',no=app||!HOME();
+  const app=inApp(),no=app||!HOME();
   $('lg-g').disabled=!!no;$('lg-ia').hidden=!no;if(no)$('lg-ia').textContent=app?`Google login does not open inside ${app}. Open this page in Chrome or Safari, or use your email.`:'Google login works only on Fundora\'s own address. Use your email here.'}
-function lgWait(on){lgBusy=on;['lg-b','lg-g','lg-mo','lg-mr','lg-mw','lg-lr'].forEach(i=>$(i).disabled=on);if(on)$('lg-b').textContent='One moment…';else{$('lg-b').textContent=LMT[LM][1];if(!HOME())$('lg-g').disabled=true}}
+function lgWait(on){lgBusy=on;['lg-b','lg-g','lg-gk','lg-mg','lg-ms','lg-mo','lg-mr','lg-mw','lg-lr','vb-g'].forEach(i=>$(i).disabled=on);if(on)$('lg-b').textContent='One moment…';else{$('lg-b').textContent=LMT[LM][1];if(!HOME())$('lg-g').disabled=true}}
 
 /* clears this browser's records from the screen and the memory. What other people left here never shows in someone's account */
-function freshAll(){['p','days','goals','ai','sy'].forEach(k=>LS.del(k));localP=localDays=localGoals=null;if(DEMO){DEMO=null;$('demobar').hidden=true}P=load();DAYS={};GOALS={};WIF={};HWS={};FM=hSel=null;syBad.clear();syPl=true;['k1','k2','k3','k4','hs'].forEach(stopTw);aiReset();resetGF();$('s-tb').replaceChildren();$('b-lim').replaceChildren();fill();renderAll()}
+function freshAll(){['p','days','goals','ai','sy','pic'].forEach(k=>LS.del(k));localP=localDays=localGoals=null;if(DEMO){DEMO=null;$('demobar').hidden=true}P=load();DAYS={};GOALS={};WIF={};HWS={};FM=hSel=null;syBad.clear();syPl=true;['k1','k2','k3','k4','hs'].forEach(stopTw);aiReset();resetGF();$('s-tb').replaceChildren();$('b-lim').replaceChildren();fill();renderAll()}
 /* entries from before there were accounts wait here until the person says whose they are */
 function oldAside(){
   const p=LS.get('p'),days=full(LS.get('days')),goals=full(LS.get('goals')),ai=LS.get('ai'),own=!!p&&wSigOf(p)!==W0,was=LS.get('old');freshAll();
@@ -3064,14 +3091,14 @@ function emptied(){LS.del('own');oldAside();LS.set('own',AU.uid);AU.st='new';auS
 /* ---------- Google ---------- */
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),rnd=()=>hex(crypto.getRandomValues(new Uint8Array(20)));
 async function gGo(why){
-  const h=HOME();if(!h)return;const n=rnd(),g={s:rnd(),n,t:Date.now(),y:why,x:NEXT,w:wMoved?+$('w-inc').value:0};SS.set('g',g);SS.set('intro',1);if(!SS.get('g'))throw fail('NOSTORE');
+  const h=HOME();if(!h)return;const n=rnd(),g={s:rnd(),n,t:Date.now(),y:why,x:NEXT,w:wMoved?+$('w-inc').value:0,nm:$('lg-n').value.slice(0,24),ag:$('lg-a').value.slice(0,3)};SS.set('g',g);SS.set('intro',1);if(!SS.get('g'))throw fail('NOSTORE');
   const q=new URLSearchParams({client_id:FB.client,redirect_uri:h,response_type:'id_token',scope:'openid email',state:g.s,nonce:hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(n)))});if(AU&&AU.em)q.set('login_hint',AU.em);else q.set('prompt','select_account');
   location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+q)}
 /* back from Google: the answer stands behind the # of the address and is taken out of it at once */
 {const h=location.hash.slice(1);if(/(^|&)state=/.test(h)&&/(^|&)(id_token|error)=/.test(h)){const q=new URLSearchParams(h),g=SS.get('g');SS.set('g',null);history.replaceState(null,'',location.pathname+'#login');GB={g,tk:q.get('id_token')||'',no:q.get('error')||'',ok:!!g&&q.get('state')===g.s&&Date.now()-g.t<36e5};LM='load'}}
 async function gBack(){
   const {g,tk,no,ok}=GB;GB=null;const m=AU?(AU.st==='out'?'again':'load'):g&&g.y==='in'?'in':'up',stay=t=>{if(inside()){location.hash='#home';toast(t)}else lgMode(m,t)};
-  if(g){NEXT=g.x||'';if(g.w){$('w-inc').value=g.w;wMoved=true}}
+  if(g){NEXT=g.x||'';if(g.nm)$('lg-n').value=clName(String(g.nm));if(g.ag)$('lg-a').value=g.ag;if(g.w){$('w-inc').value=g.w;wMoved=true}}
   if(no==='access_denied')return stay('Google login was cancelled.');if(!ok||no||!tk)return stay('That login did not finish. Please try again.');
   const c=claims(tk);if(c.aud!==FB.client||c.nonce!==hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(g.n))))return stay('That login did not finish. Please try again.');
   lgMode('load');
@@ -3079,15 +3106,17 @@ async function gBack(){
     const ask=x=>idt('signInWithIdp',{postBody:'id_token='+encodeURIComponent(tk)+'&providerId=google.com'+x,requestUri:HOME()||FB.homes[0],returnIdpCredential:false,returnSecureToken:true});
     let j;try{j=await ask('')}catch(e){if(e.code!=='MISSING_OR_INVALID_NONCE')throw e;j=await ask('&nonce='+g.n)}
     if(!j.idToken){if(j.email)$('lg-e').value=j.email;return AU?stay(LTX.OTHER):lgMode('in','This email already has a password here. Log in with it.')}
-    if(AU&&j.localId!==AU.uid&&(g.y==='again'||g.y==='erase')){if(j.isNewUser)idt('delete',{idToken:j.idToken}).catch(()=>{});return stay(LTX.OTHER)}
+    if(AU&&j.localId!==AU.uid&&['again','erase','ok'].includes(g.y)){if(j.isNewUser)idt('delete',{idToken:j.idToken}).catch(()=>{});return stay(LTX.OTHER)}
     if(g.y==='erase'&&inside()){Object.assign(AU,{rt:j.refreshToken,it:j.idToken,ex:Date.now()+(+j.expiresIn||3600)*1000,at:Date.now()});auSave();location.hash='#home';syRun();return erOpen()}
+    if(g.y==='ok'&&inside()){Object.assign(AU,{rt:j.refreshToken,it:j.idToken,ex:Date.now()+(+j.expiresIn||3600)*1000,at:Date.now(),vf:claims(j.idToken).email_verified===true,pv:'google'});delete AU.ms;auSave();LM='in';outUI();syPl=true;syRun();return toast('Your email is confirmed. Next time, press Continue with Google.')}
     await enter(j,'google')}
   catch(e){lgMode(AU?'load':m,ltx(e))}}
-$('lg-g').addEventListener('click',()=>{if(lgBusy)return;lgWait(true);gGo(LM==='again'?'again':LM==='in'?'in':'up').catch(()=>{lgWait(false);lgE('lg-x','Your browser blocks what Google login needs. Use your email here.')})});
+const gStart=(why,say)=>{if(lgBusy)return;lgWait(true);gGo(why).catch(()=>{lgWait(false);say('Your browser blocks what Google login needs. Use your email here.')})};
+$('lg-g').addEventListener('click',()=>gStart(LM==='again'?'again':LM==='in'?'in':'up',t=>lgE('lg-x',t)));$('lg-gk').addEventListener('click',()=>gStart(LM==='forgot'?'in':'up',t=>lgE('lg-x',t)));$('lg-mg').addEventListener('click',()=>gStart('ok',lgX));$('vb-g').addEventListener('click',()=>gStart('ok',toast));
 addEventListener('pageshow',e=>{if(e.persisted&&lgBusy)lgWait(false)});
 
 /* ---------- the form ---------- */
-$('lgf').addEventListener('input',()=>{lgE('lg-x');lgAge();lgSt();lgCity()});
+$('lgf').addEventListener('input',()=>{lgE('lg-x');lgAge();lgSt();lgGm();lgCity()});
 $('lgf').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.type==='checkbox'||e.target.tagName!=='INPUT')return;const n=[...$('lgf').querySelectorAll('input:not([type=checkbox])')].filter(x=>x.offsetParent),k=n.slice(n.indexOf(e.target)+1).find(x=>!x.value);if(k){e.preventDefault();k.focus()}});
 $('lg-s').addEventListener('click',()=>{const w=$('lg-w'),on=w.type==='password';w.type=on?'text':'password';$('lg-s').setAttribute('aria-pressed',on);$('lg-s').setAttribute('aria-label',on?'Hide password':'Show password');w.focus()});
 $('lgf').addEventListener('submit',async e=>{
@@ -3100,7 +3129,7 @@ $('lgf').addEventListener('submit',async e=>{
   try{
     if(m==='forgot'){try{await idt('sendOobCode',{requestType:'PASSWORD_RESET',email:em,...(HOME()?{continueUrl:HOME()}:{})})}catch(x){if(x.code!=='EMAIL_NOT_FOUND')throw x}lgMode('sent')}
     else if(m==='new'){setMe({n,a,g});lights()}
-    else if(m==='up'){await enter(await idt('signUp',{email:em,password:w,returnSecureToken:true}),'password',{n,a,g});lgMode('mail');vSend().catch(x=>lgE('lg-mx',ltx(x)))}
+    else if(m==='up'){await enter(await idt('signUp',{email:em,password:w,returnSecureToken:true}),'password',{n,a,g});lgMode('mail');if(!gWay())vSend().catch(x=>lgE('lg-mx',ltx(x)))}
     else await enter(await idt('signInWithPassword',{email:m==='again'?AU.em:em,password:w,returnSecureToken:true}),'password')}
   catch(x){err=ltx(x);if(x.code==='EMAIL_EXISTS'){lgWait(false);const k=$('lg-w').value;lgMode('in',err);$('lg-w').value=k;return}if(AU&&AU.st==='load'){lgWait(false);return lgMode('load',err)}}
   lgWait(false);if(err){lgE('lg-x',err);if(!finger)$('lg-w').select?.()}});
@@ -3119,15 +3148,15 @@ async function logOut(){
   if(Object.keys(syGet().b).length)return loAsk();leave('out')}
 
 /* ---------- confirming the email ---------- */
-async function vSend(){if(Date.now()-vfAt<45e3)throw fail('SOON');await idt('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:await tok(),...(HOME()?{continueUrl:HOME()}:{})});vfAt=Date.now()}
+async function vSend(){if(Date.now()-vfAt<45e3)throw fail('SOON');await idt('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:await tok(),...(HOME()?{continueUrl:HOME()}:{})});vfAt=Date.now();if(AU){AU.ms=vfAt;auSave();vBar();if(LM==='mail')lgMail()}}
 async function vCheck(){
   if(!AU||AU.st)return false;if(AU.vf)return true;const j=await tok().then(t=>idt('lookup',{idToken:t})).catch(()=>null);if(!AU||!j?.users?.[0]?.emailVerified)return false;
   try{await tok(true)}catch(e){return false}AU.vf=true;auSave();vBar();toast('Your email is confirmed.');if(LM==='mail'&&$('v-login').classList.contains('on'))lights();else syRun();return true}
-function vBar(){const on=inside()&&!AU.vf;$('vbar').hidden=!on;if(on)$('vb-e').textContent=AU.em}
-const vAgain=async say=>{try{await vSend();say('Sent. Look in your inbox and in the spam folder.')}catch(e){say(e.code==='SOON'?'We just sent it. Please wait a minute.':ltx(e))}},vAsk=async say=>{if(!await vCheck())say('Not confirmed yet. Press the link in the email first.')};
-$('lg-mo').addEventListener('click',()=>vAsk(t=>lgE('lg-mx',t)));$('lg-mr').addEventListener('click',()=>vAgain(t=>lgE('lg-mx',t)));$('lg-mh').addEventListener('click',lights);$('vb-ok').addEventListener('click',()=>vAsk(toast));$('vb-re').addEventListener('click',()=>vAgain(toast));
+function vBar(){const on=inside()&&!AU.vf;$('vbar').hidden=!on;if(!on)return;const g=gWay(),m=mailed();$('vb-t').textContent=g&&!m?'Google can do it with one press for ':g?'Press Confirm with Google, or the link we sent to ':'Press the link we sent to ';$('vb-e').textContent=AU.em;$('vb-g').hidden=!g;$('vb-ok').hidden=!m;$('vb-re').textContent=m?'Send it again':'Send me a link instead'}
+const vAgain=async say=>{try{await vSend();say('Sent. Look in your inbox and in the spam folder.',1)}catch(e){say(e.code==='SOON'?'We just sent it. Please wait a minute.':ltx(e))}},vAsk=async say=>{if(!await vCheck())say('Not confirmed yet. Press the link in the email first.')};
+$('lg-mo').addEventListener('click',()=>vAsk(lgX));for(const i of['lg-mr','lg-ms'])$(i).addEventListener('click',()=>vAgain(lgX));$('lg-mh').addEventListener('click',lights);$('vb-ok').addEventListener('click',()=>vAsk(toast));$('vb-re').addEventListener('click',()=>vAgain(toast));
 $('lg-mw').addEventListener('click',async()=>{if(lgBusy)return;lgWait(true);let x='';try{await idt('delete',{idToken:await tok()})}catch(e){x=ltx(e)}lgWait(false);if(x)return lgE('lg-mx',x);const q={n:P.name,a:P.age,g:!!P.gu,o:LS.get('old')};freshAll();['own','acc'].forEach(k=>LS.del(k));AU=null;vfAt=0;lgMode('up');$('lg-n').value=q.n;$('lg-a').value=q.a;$('lg-gd').checked=q.g;lgAge();lgCity();$('lg-e').focus()});
-setInterval(()=>{if(!document.hidden&&LM==='mail'&&inside()&&!AU.vf&&$('v-login').classList.contains('on')&&Date.now()-AU.at<9e5)vCheck()},6000);
+setInterval(()=>{if(!document.hidden&&LM==='mail'&&mailed()&&inside()&&!AU.vf&&$('v-login').classList.contains('on')&&Date.now()-AU.at<9e5)vCheck()},6000);
 
 /* ---------- entries from before ---------- */
 function askOld(){
@@ -3140,12 +3169,36 @@ $('oe-y').addEventListener('click',()=>{
 $('oe-n').addEventListener('click',()=>{LS.del('old');$('oed').close();toast('Deleted from this browser.')});$('oed').addEventListener('cancel',e=>e.preventDefault());
 
 /* ---------- the account window ---------- */
-function meShow(){const n=(DEMO?DEMO.P:P).name||'';$('me-i').textContent=$('h-me').firstChild.textContent;lgE('me-n',n||'Your account');lgE('me-e',AU.em);$('me-p').hidden=AU.pv!=='password';
-  lgE('me-s',{ok:'Everything is saved in your account.',busy:'Saving…',off:'No internet right now. Your entries are safe on this device and go to your account when you are back online.',mail:'Confirm your email first. Until then your entries are only on this device.',err:'Your entries are safe on this device. We are trying to send them to your account again.',part:'Some entries could not be saved online. They are still on this device.'}[sySt])}
+function meShow(){const n=(DEMO?DEMO.P:P).name||'';$('me-i').firstChild.textContent=$('h-me').firstChild.textContent;picUI();lgE('me-n',n||'Your account');lgE('me-e',AU.em);$('me-p').hidden=AU.pv!=='password';
+  const t={off:'No internet right now. Your entries are safe on this device and go to your account when you are back online.',mail:'Confirm your email first. Until then your entries are only on this device.',err:'Your entries are safe on this device. We are trying to send them to your account again.',part:'Some entries could not be saved online. They are still on this device.'}[sySt]||'';lgE('me-s',t);$('me-s').hidden=!t}
 $('h-me').addEventListener('click',()=>{if(!inside())return;meShow();$('med').showModal()});
 $('med').addEventListener('click',async e=>{
-  const b=e.target.closest('[data-me]');if(!b)return;const k=b.dataset.me;$('med').close();if(k==='name')openStart(false);else if(k==='lock')openPin();else if(k==='priv')$('pvd').showModal();else if(k==='out')logOut();else if(k==='erase')erOpen();
+  const b=e.target.closest('[data-me]');if(!b)return;const k=b.dataset.me;if(k==='nophoto'){LS.del('pic');picUI();$('me-ph').focus();return toast('Your photo is removed.')}$('med').close();if(k==='photo')$('ph-f').click();else if(k==='name')openStart(false);else if(k==='lock')openPin();else if(k==='priv')$('pvd').showModal();else if(k==='out')logOut();else if(k==='erase')erOpen();
   else try{await idt('sendOobCode',{requestType:'PASSWORD_RESET',email:AU.em,...(HOME()?{continueUrl:HOME()}:{})});toast('We sent a link to '+AU.em+'. After you change the password, log in again.')}catch(x){toast(ltx(x))}});
+/* ---------- the photo in the corner. It lives in this browser only: it is not part of the plan, so it never goes to the account ---------- */
+const PICRE=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/,myPic=()=>{const v=LS.get('pic');return typeof v==='string'&&v.length<3e5&&PICRE.test(v)?v:''};
+function picUI(){const v=inside()?myPic():'';for(const i of['h-pic','me-pic']){const e=$(i);if(!v)e.removeAttribute('src');else if(e.getAttribute('src')!==v)e.src=v;e.hidden=!v}$('me-ph').textContent=v?'Change photo':'Add a photo';$('me-px').hidden=!v}
+let PH=null;const PHP=new Map(); /* PH: the photo in the window, its size z and the point x, y that is in the middle. PHP: the fingers on it */
+const phSide=()=>Math.min(PH.w,PH.h)/PH.z;
+function phDraw(){const c=$('ph-c'),g=c.getContext('2d'),S=c.width,k=phSide(),h=k/2;PH.x=Math.min(PH.w-h,Math.max(h,PH.x));PH.y=Math.min(PH.h-h,Math.max(h,PH.y));g.fillStyle='#fff';g.fillRect(0,0,S,S);g.imageSmoothingQuality='high';g.drawImage(PH.im,PH.x-h,PH.y-h,k,k,0,0,S,S)}
+function phZoom(z){PH.z=Math.min(4,Math.max(1,z));$('ph-z').value=PH.z}
+$('ph-f').addEventListener('change',async()=>{
+  const f=$('ph-f').files[0];$('ph-f').value='';if(!f||!inside())return;const u=URL.createObjectURL(f),im=new Image();
+  try{im.src=u;await im.decode();const w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)throw 0;
+    /* a big photo is made small first, which also leaves out the place and time that phones write into photos */
+    const k=Math.min(1,900/Math.min(w,h),Math.sqrt(12e6/(w*h))),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(im,0,0,c.width,c.height);
+    PH={im:c,w:c.width,h:c.height,z:1,x:c.width/2,y:c.height>c.width?c.width/2+(c.height-c.width)*.35:c.height/2}}
+  catch(e){PH=null;return toast('That file does not open as a photo. Choose a JPG or PNG.')}finally{URL.revokeObjectURL(u)}
+  phZoom(1);phDraw();if(!$('phd').open)$('phd').showModal()});
+$('ph-z').addEventListener('input',()=>{if(PH){phZoom(+$('ph-z').value);phDraw()}});
+$('ph-c').addEventListener('pointerdown',e=>{if(!PH)return;$('ph-c').setPointerCapture(e.pointerId);PHP.set(e.pointerId,[e.clientX,e.clientY])});
+$('ph-c').addEventListener('pointermove',e=>{
+  const a=PHP.get(e.pointerId);if(!a||!PH)return;const o=[...PHP].find(q=>q[0]!==e.pointerId)?.[1],n=[e.clientX,e.clientY],k=phSide()/$('ph-c').clientWidth/(o?2:1);PH.x-=(n[0]-a[0])*k;PH.y-=(n[1]-a[1])*k;
+  if(o){const d=Math.hypot(a[0]-o[0],a[1]-o[1]);if(d>10)phZoom(PH.z*Math.hypot(n[0]-o[0],n[1]-o[1])/d)}PHP.set(e.pointerId,n);phDraw()});
+for(const t of['pointerup','pointercancel','lostpointercapture'])$('ph-c').addEventListener(t,e=>PHP.delete(e.pointerId));
+$('ph-c').addEventListener('keydown',e=>{const d={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!d||!PH)return;e.preventDefault();const k=phSide()*.05;PH.x+=d[0]*k;PH.y+=d[1]*k;phDraw()});
+$('ph-n').addEventListener('click',()=>$('ph-f').click());$('phd').addEventListener('close',()=>{PH=null;PHP.clear()});
+$('ph-ok').addEventListener('click',()=>{if(!PH)return;const c=document.createElement('canvas'),k=phSide();c.width=c.height=200;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(PH.im,PH.x-k/2,PH.y-k/2,k,k,0,0,200,200);LS.set('pic',c.toDataURL('image/jpeg',.86));$('phd').close();picUI();if(myPic())toast('Your photo is in the corner now.')});
 /* erasing everything: first we make sure it is really them, then the records go, then the account */
 const erNew=()=>Date.now()-AU.at<24e4;
 function erOpen(){if(!inside())return;$('er-m').textContent=erNew()&&AU.pv==='google'?'It is you. Press Erase everything to finish.':'';$('er-go').disabled=false;$('er-w').value='';$('er-wd').hidden=AU.pv!=='password'||erNew();$('er-gt').hidden=AU.pv!=='google'||erNew();$('erd').showModal()}
@@ -3170,7 +3223,7 @@ function siteStart(){
 /* routing */
 const MV=[];
 const VIEWS=['welcome','home','track','salary','budget','health','sheet','goals','news','signin','login',...MV];
-const GROUPS=[['Budget plan',['salary','budget','goals']],['Daily tracker',['track']],['Health score',['health']],['Balance sheet',['sheet']]];
+const GROUPS=[['Budget plan',['salary','budget','goals']],['Daily tracker',['track']],['Health score',['health']]];
 const PARTL={salary:'Income',budget:'Expenses',goals:'Goals'};
 let routed=false;
 function route(){const h=gate(location.hash.slice(1));
