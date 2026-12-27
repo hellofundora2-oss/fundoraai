@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xVpXA71NpNeh4dFGuOJwdmafIX/hKYSvXwKlBm5nRkM=' 'sha256-3h/OMiSVQKAlMZFud0bDSfTF7c+VvyOL+hceN2DLTS0=' 'sha256-0Rm3QjM7CBPFYjbxhfImUYeGkfts4cbm5tAQlE9+Sgg=' 'sha256-K9HFvbTk9jdXY/jTbWvCC2xYrKaQ352EkNMOwZqZVQ4=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' 'sha256-KaU2CMTWx4VcQKOBO+NasqFPdG2/ORP4Egej5C97aZE='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xVpXA71NpNeh4dFGuOJwdmafIX/hKYSvXwKlBm5nRkM=' 'sha256-3h/OMiSVQKAlMZFud0bDSfTF7c+VvyOL+hceN2DLTS0=' 'sha256-0Rm3QjM7CBPFYjbxhfImUYeGkfts4cbm5tAQlE9+Sgg=' 'sha256-K9HFvbTk9jdXY/jTbWvCC2xYrKaQ352EkNMOwZqZVQ4=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' 'sha256-8vu8y/VVzeXIgf/KAdghMOsvCBirmnUCWxEaW4GdgHo='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -1123,7 +1123,7 @@ function planUp(v){
   if(v.did.inc&&!v.did.src)v.did.src=2;if(v.pv===2)return v;v.pv=2;
   const K=['rent','groc','trav','fun','shop','subs','emf','sip','goal'],O={std:'30,12,8,15,10,5,8,9,3',home:'15,8,7,15,10,5,12,20,8',saver:'30,12,8,10,6,4,10,15,5'},s=v.sal,n=k=>+s[k]||0,own=!!s&&K.map(n).join()!==O[v.salPre];
   if(!own){v.sal=null;if(v.did.inc&&v.stage!=='student'&&v.salPre==='home'&&v.income<10000)v.stage='student';if(v.stage==='student')v.salPre='std'}
-  else if(v.stage==='student'){v.pok={food:n('groc'),travel:n('trav'),phone:n('rent')+n('subs'),fun:n('fun'),shop:n('shop'),save:n('emf')+n('sip')+n('goal')};v.sal=null;v.salPre='std'}
+  else if(v.stage==='student'){if(Math.round(K.reduce((q,k)=>q+n(k),0))===100)v.pok={food:n('groc'),travel:n('trav'),phone:n('rent')+n('subs'),fun:n('fun'),shop:n('shop'),save:n('emf')+n('sip')+n('goal')};v.sal=null;v.salPre='std'}
   else v.sal={...s,ppf:n('ppf'),hs:n('hs'),hf:n('hf')};
   return v}
 const full=o=>o&&Object.keys(o).length?o:null;
