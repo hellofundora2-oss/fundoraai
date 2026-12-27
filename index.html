@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GJjQpGsbporjW9CTRqQUK3WlRHibSn/QF9h7Zo08SCU=' 'sha256-2eSVn17t+t+8IDiAkAZ5W37zcynZ/PDnfEbp5GcML0o=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-rdm0u+HJdjv1uNCyiNz+dhjVQsuoFNhSLXSPbuA5JfM=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-ViOZOHrOswI5jiOazCcOtJzqaMUXoy6KcL+4dS3vkZ8=' 'sha256-WnYrnaIGq4en4XtEFtEG9OZdENHTDkdSI6AFGvoCbs4=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GJjQpGsbporjW9CTRqQUK3WlRHibSn/QF9h7Zo08SCU=' 'sha256-UcOwq0v51ZFxYiXLTZlkiyUCNPADIWxu+g2oEz3E/tA=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-rdm0u+HJdjv1uNCyiNz+dhjVQsuoFNhSLXSPbuA5JfM=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-+dYJN/SNaSeGgiLhJmcSvqK1CSIfPGcKwSLm3HeEKPA=' 'sha256-WnYrnaIGq4en4XtEFtEG9OZdENHTDkdSI6AFGvoCbs4=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -21,7 +21,7 @@ const USUAL=new Set('a an and are as at be been before after but by can can\'t c
 function plainWords(t,own){
   return String(t==null?'':t).slice(0,500).replace(/\S*:\/\/\S*/g,'…').replace(/[A-Za-z_$][\w$]*(?:'t|'s)?|\d+(?:[.,:]\d+)*|[^\x20-\x7e]|["'`]/g,w=>/^\d/.test(w)?'#':/^[A-Za-z_$]/.test(w)?(USUAL.has(w.toLowerCase())||own(w)?w:'…'):/["'`]/.test(w)?"'":'…')
     .replace(/…(?:[\s'#.,:;()_-]*…)+/g,'…').replace(/\s+/g,' ').trim().slice(0,160)}
-const VER='2026-12-28.0108',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
+const VER='2026-12-28.0110',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
 const get=()=>{try{const v=JSON.parse(localStorage.getItem('fdr:bug'));return v&&Array.isArray(v.s)&&Array.isArray(v.q)?v:{d:0,s:[],q:[]}}catch(e){return ram}},put=v=>{ram=v;try{localStorage.setItem('fdr:bug',JSON.stringify(v))}catch(e){}},day=()=>Math.floor(Date.now()/864e5);
 let ram={d:0,s:[],q:[]},own=null,tm=0,busy=false;
 const mine=w=>{if(!own)own=new Set([].concat(...[...document.scripts].map(s=>s.textContent.match(/[A-Za-z_$][\w$]*/g)||[])));return own.has(w)};
@@ -64,7 +64,7 @@ addEventListener('load',()=>{if(get().q.length)setTimeout(send,4000);
   setTimeout(()=>{const n=performance.getEntriesByType('navigation')[0],t=self.fdT||(n?n.loadEventEnd-n.startTime:0);if(shown&&t>9000)note('slow',{code:t>25e3?'SLOW_25':t>15e3?'SLOW_15':'SLOW_9'},'opening')},300);
   setTimeout(()=>{if(!document.querySelector('.view.on')&&!document.getElementById('intro'))note('code',{code:'BLANK'},'start')},12000)})
 })()</script>
-<meta name="fundora-version" content="2026-12-28.0108">
+<meta name="fundora-version" content="2026-12-28.0110">
 <meta name="description" content="Fundora is a free money planner for students and first-time earners in India: a budget plan, a daily spend tracker, savings goals and a health score.">
 <meta property="og:title" content="Fundora"><meta property="og:description" content="Fundora is a free money planner for students and first-time earners in India: a budget plan, a daily spend tracker, savings goals and a health score."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -990,7 +990,7 @@ body:has(#v-welcome.on) :is(#connect,#fab,#sc-b,#sync){display:none!important}
 .a-set input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:6px solid var(--led)}
 /* the words */
 .a-tx{position:absolute;z-index:3;left:18px;right:18px;top:0}
-.a-cp{position:absolute;left:0;right:0;top:0;display:grid;gap:8px;opacity:0;transition:opacity .22s;pointer-events:none}.a-cp.a-up{opacity:1;pointer-events:auto}
+.a-cp{position:absolute;left:0;right:0;top:0;display:grid;gap:8px;opacity:0;transition:opacity .1s;pointer-events:none}.a-cp.a-up{opacity:1;transition:opacity .22s .1s;pointer-events:auto}
 .a-in{gap:10px;gap:clamp(8px,1.500svh,14px)}.a-in .act{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:2px}
 .ride .btn{min-height:48px;padding:11px 24px;font-size:17px;white-space:nowrap}
 .a-sk{border:1.5px solid var(--edge);border-radius:999px;background:var(--bg);color:var(--ink);font:600 16px Inter,sans-serif;min-height:48px;padding:0 20px;cursor:pointer}.a-sk:hover{border-color:var(--mint)}
@@ -2437,7 +2437,7 @@ const ride=(()=>{
   function size(){
     flat=calm||innerHeight<430;box.classList.toggle('still',flat);const hd=document.querySelector('header.cp');hh=hd?hd.offsetHeight:61;box.style.setProperty('--hh',hh+'px');W=st.clientWidth;H=st.clientHeight;if(!W)return false;box.classList.toggle('a-lw',H<560);box.classList.toggle('a-ti',H<450);
     const ph=W<861,rh=flat?0:ph?cut(H*.135,56,92):cut(H*.155,80,138),G=H-rh,wall=cut(H*(ph?.27:.4),110,380),u=ph?15:22;
-    aw=flat?260:ph?cut(Math.min(W*.5,H*.33),132,300):cut(Math.min(W*.25,H*.43),210,380);const ah=aw*240/340,ax=ph?12:Math.max(W*.03,W/2-604)+6,sw=aw*(ph?.85:.82);
+    aw=flat?260:ph?cut(Math.min(W*.5,H*.33),132,300):cut(Math.min(W*.25,H*.43),210,380);const lh_=px(Math.min(cut(innerHeight*.074,ph?38:44,ph?56:62),(mt.clientWidth-parseFloat(getComputedStyle(mt).paddingLeft)*2-12)/278*46));$('a-ld').style.height=$('a-lm').style.height=lh_;const ah=aw*240/340,ax=ph?12:Math.max(W*.03,W/2-604)+6,sw=aw*(ph?.85:.82);
     Object.assign(au.style,{width:px(aw),height:px(ah),left:px(ax),top:px(H-rh*.3-ah)});
     [[78,208,28],[274,210,26]].forEach(([x,y,r],i)=>Object.assign(wh[i].style,{left:(x-r)/3.4+'%',top:(y-r)/2.4+'%',width:r/1.7+'%'}));
     cw=[.13,.105,.092].map(q=>q*aw);cs.forEach((c,i)=>{c.children[0].style.height=c.children[1].style.height=px(cw[i])});
