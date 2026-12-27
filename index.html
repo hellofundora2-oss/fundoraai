@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xVpXA71NpNeh4dFGuOJwdmafIX/hKYSvXwKlBm5nRkM=' 'sha256-d/amU/bW6YMiIOcEWbgUcVuVjiO+Lu7Q4T5HnXTypxY=' 'sha256-0Rm3QjM7CBPFYjbxhfImUYeGkfts4cbm5tAQlE9+Sgg=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' 'sha256-iGQXgZCXmYSJ98st4p0bSwrEUPYnzNRz79oKs56pkbs='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xVpXA71NpNeh4dFGuOJwdmafIX/hKYSvXwKlBm5nRkM=' 'sha256-MkbTrCLHt54JXu9+gE/o+EWYbTqZXxmaMu8DjdPcWgE=' 'sha256-d/amU/bW6YMiIOcEWbgUcVuVjiO+Lu7Q4T5HnXTypxY=' 'sha256-0Rm3QjM7CBPFYjbxhfImUYeGkfts4cbm5tAQlE9+Sgg=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' 'sha256-/CcECIdQ9DhpOEohhdwDwajuexDF1zSo6GXXI4H82hM='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -13,6 +13,58 @@ const clean=s=>{if(busy||!hint.test(s))return s;busy=true;try{const t=document.c
     for(const a of[...e.attributes]){const n=a.name.toLowerCase();if(/^on/.test(n)||n==='srcdoc'||n==='formaction'||n==='action'||(/^(href|src|xlink:href|poster|data)$/.test(n)&&!okUrl.test(a.value.trim())))e.removeAttribute(a.name)}}
   return t.innerHTML}catch(x){return ''}finally{busy=false}};
 try{trustedTypes.createPolicy('default',{createHTML:clean})}catch(x){}})()</script>
+<script>/* when something breaks, the team gets a short note, so that it can be repaired: what broke, on which page and in which browser.
+   The note holds no name, no account, no amount and nothing that was typed. This part stands alone, so it also works when the rest does not start */
+(()=>{
+/* a message from a browser can carry a piece of what someone typed. Only words from our own code and the usual words of browsers stay, everything else becomes … */
+const USUAL=new Set('a an and are as at be been before after but by can can\'t cannot could did does error expected expression failed find for from got has have if in initialization initialized input into invalid is it iterable its json line column load loaded match maximum must name no node non not null number object of on operation or out over parameter pattern position property properties property\'s provided read reading reached reference string stack size exceeded call callback set setting should state such syntax syntaxerror referenceerror typeerror rangeerror domexception notfounderror invalidstateerror quotaexceedederror securityerror dataerror datacloneerror the that this to token type undefined unexpected end value values variable was while with without access accessed assignment constant constructor const let function defined declared evaluating execute executed exist exists available allowed permission denied quota storage window document element html import module memory network argument arguments array index length date time took opening more than valid selector instance'.split(' '));
+function plainWords(t,own){
+  return String(t==null?'':t).slice(0,500).replace(/\S*:\/\/\S*/g,'…').replace(/[A-Za-z_$][\w$]*(?:'t|'s)?|\d+(?:[.,:]\d+)*|[^\x20-\x7e]|["'`]/g,w=>/^\d/.test(w)?'#':/^[A-Za-z_$]/.test(w)?(USUAL.has(w.toLowerCase())||own(w)?w:'…'):/["'`]/.test(w)?"'":'…')
+    .replace(/…(?:[\s'#.,:;()_-]*…)+/g,'…').replace(/\s+/g,' ').trim().slice(0,160)}
+const VER='2026-12-27.2215',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
+const get=()=>{try{const v=JSON.parse(localStorage.getItem('fdr:bug'));return v&&Array.isArray(v.s)&&Array.isArray(v.q)?v:{d:0,s:[],q:[]}}catch(e){return ram}},put=v=>{ram=v;try{localStorage.setItem('fdr:bug',JSON.stringify(v))}catch(e){}},day=()=>Math.floor(Date.now()/864e5);
+let ram={d:0,s:[],q:[]},own=null,tm=0,busy=false;
+const mine=w=>{if(!own)own=new Set([].concat(...[...document.scripts].map(s=>s.textContent.match(/[A-Za-z_$][\w$]*/g)||[])));return own.has(w)};
+function browser(){
+  const u=navigator.userAgent,os=/iPhone|iPod/.test(u)?'iPhone':/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Mac OS X/.test(u)?'Mac':/Linux/.test(u)?'Linux':'an unknown system';
+  for(const x of[[/Instagram/,'Instagram'],[/FBAN|FBAV/,'Facebook'],[/Snapchat/,'Snapchat'],[/LinkedInApp/,'LinkedIn'],[/SamsungBrowser\/(\d+)/,'Samsung Internet'],[/OPR\/(\d+)/,'Opera'],[/Edg(?:A|iOS)?\/(\d+)/,'Edge'],[/F(?:irefox|xiOS)\/(\d+)/,'Firefox'],[/; wv\)/,'A browser inside an app'],[/(?:Chrome|CriOS)\/(\d+)/,'Chrome'],[/Version\/(\d+)[\d.]*.* Safari/,'Safari']]){const m=x[0].exec(u);if(m)return(x[1]+(m[1]?' '+m[1]:'')+' on '+os).slice(0,60)}
+  return('Another browser on '+os).slice(0,60)}
+/* the names and lines of our own functions that were running. When the first one is not ours, for example from a browser extension, there is nothing for us to repair */
+function where(e){
+  const o=[];let first=true;
+  for(const q of String(e&&e.stack||'').split('\n')){const l=q.trim(),m=/([a-z-]+:\/\/[^\s)]*?):(\d+):(\d+)\)?$/.exec(l);if(!m)continue;const us=m[1].split(/[#?]/)[0]===ME;if(first&&!us)return null;first=false;if(!us)continue;
+    const f=(/^at (?:async |new )?(.+?) \(/.exec(l)||/^([^@]*)@/.exec(l)||['',''])[1].replace(/[^\w$.]/g,'').slice(0,40);o.push((f||'start')+':'+m[2]+':'+m[3]);if(o.length>3)break}
+  return o.join(' < ').slice(0,200)}
+function note(k,what,w){
+  try{
+    const er=what&&typeof what==='object'?what:null,code=er&&typeof er.code==='string'?er.code:'';let m,at=w||'';
+    if(er&&!code){if(SKIP.test(er.name+': '+er.message)||SKIP.test(er.name)||SKIP.test(er.message))return;const f=where(er);if(f===null)return;k=k==='login'||k==='save'?'code':k;at=f||at;m=(er.name||'Error')+': '+plainWords(er.message,mine)}
+    else m=code?(/^[A-Z][A-Z0-9_]{1,60}$/.test(code)?code:'OTHER'):plainWords(what,mine);
+    if(!m||SKIP.test(m))return;const s=get(),t=day(),id=[k,m,at.split(':')[0]].join('|');if(s.d!==t){s.d=t;s.s=[]}if(s.s.includes(id)||s.s.length>4)return;
+    s.s.push(id);s.q=s.q.slice(-3);s.q.push({k,m:m.slice(0,200),w:at.slice(0,200),p:(/^#([a-z]{1,12})/.exec(location.hash)||['',''])[1],b:browser(),v:VER});put(s);clearTimeout(tm);tm=setTimeout(send,2500)}
+  catch(x){}}
+/* sends what is waiting. Without internet it waits for the next time */
+async function send(keep){
+  clearTimeout(tm);if(busy||navigator.onLine===false)return;busy=true;
+  try{for(let i=0;i<4;i++){
+    const s=get(),n=s.q[0];if(!n)break;let ok=false;
+    for(let j=0;j<5&&!ok;j++){
+      const d=day(),f={d:{integerValue:String(d)}};for(const k in n)f[k]={stringValue:n[k]};
+      const r=await fetch(TO+':commit',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',cache:'no-store',redirect:'error',keepalive:keep===true,body:JSON.stringify({writes:[{update:{name:TO.slice(TO.indexOf('projects/'))+'/bugs/'+d+'_'+('00'+Math.floor(Math.random()*200)).slice(-3),fields:f},updateTransforms:[{fieldPath:'t',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]})});
+      ok=r.ok;if(!ok&&r.status!==403&&r.status!==409)return}
+    const z=get();z.q=z.q.filter(q=>JSON.stringify(q)!==JSON.stringify(n));put(z)}}
+  catch(e){}finally{busy=false}}
+Object.defineProperty(self,'fdNote',{value:note});
+addEventListener('error',e=>{if(e.target&&e.target!==self)return;const f=String(e.filename||'').split(/[#?]/)[0];if(f&&f!==ME)return;if(!e.error&&!f)return;note('code',e.error||e.message,e.lineno?'start:'+e.lineno+':'+e.colno:'')},true);
+addEventListener('unhandledrejection',e=>{const r=e.reason;if(r instanceof Error||(r&&typeof r==='object'&&r.stack))note('code',r)});
+addEventListener('securitypolicyviolation',e=>{if(e.effectiveDirective==='connect-src'&&String(e.sourceFile||'').split(/[#?]/)[0]===ME)note('block',{code:'CONNECT_BLOCKED'},'start:'+e.lineNumber+':'+e.columnNumber)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&get().q.length)send(true)});addEventListener('online',()=>{if(get().q.length)setTimeout(send,1500)});
+let shown=!document.hidden;document.addEventListener('visibilitychange',()=>{shown=false});
+addEventListener('load',()=>{if(get().q.length)setTimeout(send,4000);
+  setTimeout(()=>{const n=performance.getEntriesByType('navigation')[0],t=n?n.loadEventEnd-n.startTime:0;if(shown&&t>9000)note('slow',{code:t>25e3?'SLOW_25':t>15e3?'SLOW_15':'SLOW_9'},'opening')},300);
+  setTimeout(()=>{if(!document.querySelector('.view.on')&&!document.getElementById('intro'))note('code',{code:'BLANK'},'start')},12000)})
+})()</script>
+<meta name="fundora-version" content="2026-12-27.2215">
 <meta name="description" content="Fundora is a free money planner for students and first-time earners in India: a budget plan, a daily spend tracker, savings goals and a health score.">
 <meta property="og:title" content="Fundora"><meta property="og:description" content="Fundora is a free money planner for students and first-time earners in India: a budget plan, a daily spend tracker, savings goals and a health score."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -505,7 +557,7 @@ dialog.dl{border:1px solid var(--line);border-radius:24px;background:var(--card)
 #s-tip span{display:block}#s-tip span+span{margin-top:8px}
 /* ---------- your city: what a month costs there ---------- */
 .ctx{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(14px,1.8vw,22px);margin:0 0 22px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:14px clamp(16px,2.4vw,30px);align-items:end}.ctr{grid-column:1/-1;display:grid;gap:22px;margin-top:8px}
-.ctt{min-height:44px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:15px;line-height:1.45;color:var(--soft)}.ctt b{color:var(--ink);font-size:20px;letter-spacing:-.01em}.ctt i{font-style:normal;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--sel);color:var(--mint)}.ctt span{flex:1 1 240px}.ctt #ct-x{margin-left:auto}.ctt button{border:0;background:none;color:var(--mint);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:9px 2px}
+.ctt{min-height:44px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:15px;line-height:1.45;color:var(--soft)}.ctt b{color:var(--ink);font-size:20px;letter-spacing:-.01em}.ctt span:empty{display:none}.ctt span{flex:1 1 240px}.ctt #ct-x{margin-left:auto}.ctt button{border:0;background:none;color:var(--mint);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:9px 2px}
 .ctg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3.4vw,52px);align-items:end}
 .ctcs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,22px);align-items:end}
 .ctc{margin:0;font-weight:400;display:grid;gap:8px;justify-items:center;text-align:center;cursor:pointer;border-radius:14px;padding:6px 4px 10px;position:relative}.ctc input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;border:0}
@@ -535,7 +587,7 @@ dialog.dl{border:1px solid var(--line);border-radius:24px;background:var(--card)
         <div class="ctd"><p class="cts" id="ct-s"></p><div class="ctl" id="ct-b"></div><div class="ctv" id="ct-v" role="status"></div></div>
       </div>
       <div class="cto"><div class="lb" id="ct-oh"></div><div id="ct-o"></div></div>
-      <p class="small" style="margin:0">Estimates for one person in 2026, with rents and prices from the middle of public city comparisons (<a href="https://kaafihai.in/blog-cost-of-living-50-cities-ranked" target="_blank" rel="noopener noreferrer">Kaafi Hai</a>, <a href="https://niptao.app/en/blog/cost-of-living-india-2026-complete-guide" target="_blank" rel="noopener noreferrer">Niptao</a>, <a href="https://calcwise.finance/cost-of-living-comparison-calculator/" target="_blank" rel="noopener noreferrer">Calcwise</a>). Small places use a typical amount. Your area can cost more or less. T1, T2 and T3 follow the X, Y and Z classes in the Finance Ministry's <a href="https://www.mod.gov.in/sites/default/files/hra.pdf" target="_blank" rel="noopener noreferrer">house rent list</a>.</p>
+      <p class="small" style="margin:0">Estimates for one person in 2026, with rents and prices from the middle of public city comparisons (<a href="https://kaafihai.in/blog-cost-of-living-50-cities-ranked" target="_blank" rel="noopener noreferrer">Kaafi Hai</a>, <a href="https://niptao.app/en/blog/cost-of-living-india-2026-complete-guide" target="_blank" rel="noopener noreferrer">Niptao</a>, <a href="https://calcwise.finance/cost-of-living-comparison-calculator/" target="_blank" rel="noopener noreferrer">Calcwise</a>). Small places use a typical amount. Your area can cost more or less.</p>
     </div>
   </div>
   <div class="split" id="s-plan" hidden>
@@ -754,20 +806,27 @@ body:has(#v-home.on) #ai-b{display:grid}body.mm :is(#ai-b,#ai){display:none!impo
 @keyframes aihl{0%{opacity:0;visibility:visible}7%,88%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}@keyframes aipop{0%{transform:scale(.6)}100%{transform:none}}
 #ai{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:92px;z-index:30;width:min(430px,calc(100vw - 36px));height:min(720px,calc(100dvh - 112px));display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 40px 90px -20px rgba(0,0,0,.75);overflow:hidden}
 #ai>header{display:flex;gap:10px;align-items:center;padding:16px 16px 6px 20px;background:none;position:static;border:0;box-shadow:none}#ai>header>div{flex:1;min-width:0}#ai h2{font-size:20px;margin:0;letter-spacing:-.01em}#ai>header p{margin:2px 0 0;font-size:13px;color:var(--soft)}
-#ai .tok{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;padding:6px 20px 12px;font-size:14px;font-weight:600;border-bottom:1px solid var(--line)}
-.coins{display:flex;gap:5px}.coins i{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE7AE,#F4B544 55%,#C98118);box-shadow:inset 0 0 0 1.5px rgba(120,70,0,.35);transition:transform .28s cubic-bezier(.3,1.5,.5,1),opacity .28s}.coins i.o{background:none;box-shadow:inset 0 0 0 1.5px var(--edge)}.coins i.u{transform:translateY(-4px) scale(1.12)}
+/* the bar: full in the morning. Each question takes a piece of it, long ones a bigger piece. The piece that is lost stays pale for a moment, then it goes */
+#ai .tok{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 20px 14px;font-size:14px;border-bottom:1px solid var(--line);--pw:var(--mint);--pd:var(--coral)}#ai .tok[data-s=mid]{--pw:#F4B544;--pd:#D9901F}#ai .tok[data-s=low]{--pw:#FF7A83;--pd:#D8434F}
+#ai .tok svg{width:19px;height:19px;fill:var(--pw);transition:fill .4s}.tok b{min-width:4ch;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.pwr{position:relative;height:14px;border-radius:9px;background:var(--cell);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}.pwr i{position:absolute;inset:0;border-radius:9px;clip-path:inset(0 0 0 0 round 9px)}
+.pwr .fl{background:linear-gradient(90deg,var(--pd),var(--pw));transition:clip-path .35s cubic-bezier(.3,.9,.3,1)}.pwr .fl::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);transform:translateX(-100%)}.pwr .gh{background:var(--ink);opacity:.62;transition:clip-path .7s cubic-bezier(.4,0,.2,1) .4s}
+.dlt{position:absolute;right:20px;top:-11px;font-size:14px;font-weight:700;color:var(--pw);opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.pwr .fl::after{animation:pwsh 5.5s ease-in-out infinite}.dlt.go{animation:dlt 1.5s cubic-bezier(.2,.8,.3,1)}.tok.hit .pwr{animation:pwhit .4s}}@media(prefers-reduced-motion:reduce){.pwr i{transition:none!important}}
+@keyframes pwsh{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}@keyframes dlt{0%{opacity:0;transform:translateY(12px)}20%,65%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}@keyframes pwhit{25%{transform:translateX(-3px)}50%{transform:translateX(3px)}75%{transform:translateX(-2px)}}
 .abd{overflow:auto;overscroll-behavior:contain;padding:18px 20px;display:grid;gap:18px;align-content:start}.abd:focus{outline:none}.abd p{margin:0}.abd h3{font-size:19px;margin:0}
 .abd .small{font-size:14px;color:var(--soft)}.abd form{display:grid;gap:16px}.abd .six{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;align-items:end}.abd .six label{font-size:14px}
-.abd .rq{display:grid;gap:8px}.abd .rq button{display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:left;width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:500 15px/1.35 Inter,sans-serif;cursor:pointer}.abd .rq button:hover{border-color:var(--mint)}.abd .rq button:disabled{opacity:.5;cursor:default}.abd .rq .coins{flex:none}
+.abd .rq{display:grid;gap:8px}.abd .rq button{display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:left;width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:500 15px/1.35 Inter,sans-serif;cursor:pointer}.abd .rq button:hover{border-color:var(--mint)}.abd .rq button:disabled{opacity:.5;cursor:default}.abd .rq svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .abt{font-size:14px;color:var(--soft);display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:14px;background:var(--field)}.abt span{flex:1;min-width:180px}
-.um{justify-self:end;max-width:86%;background:#0E7564;color:#fff;border-radius:18px 18px 4px 18px;padding:10px 15px;white-space:pre-wrap;overflow-wrap:anywhere}.uc{justify-self:end;font-size:13px;color:var(--soft);margin-top:-12px!important}
+.um{justify-self:end;max-width:86%;background:#0E7564;color:#fff;border-radius:18px 18px 4px 18px;padding:10px 15px;white-space:pre-wrap;overflow-wrap:anywhere}
 .am{display:grid;gap:10px;font-size:16px;line-height:1.55;overflow-wrap:anywhere}.am ul{margin:0;padding-left:20px;display:grid;gap:6px}.am .ft2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.am .gi{font-size:13px;color:var(--soft)}
-.wt{display:flex;gap:12px;align-items:center;color:var(--soft)}.wt i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE7AE,#F4B544 55%,#C98118);box-shadow:inset 0 0 0 2px rgba(120,70,0,.35);animation:flip 1.1s cubic-bezier(.5,0,.5,1) infinite}@keyframes flip{to{transform:rotateY(360deg)}}
+/* while the answer is on its way: the three parts of the logo go up and down */
+.wt{display:flex;gap:12px;align-items:center;color:var(--soft)}.wt i{display:flex;gap:4px;align-items:flex-end;height:24px}.wt i u{width:6px;height:100%;border-radius:2px;background:var(--mint);transform-origin:50% 100%;transform:scaleY(.4);animation:wtb 1s ease-in-out infinite}.wt i u:nth-child(2){animation-delay:.14s}.wt i u:nth-child(3){animation-delay:.28s}@keyframes wtb{0%,70%,100%{transform:scaleY(.35)}35%{transform:scaleY(1)}}
 .anote{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px;background:var(--field)}.anote.sos{border-color:var(--bad);border-width:1.5px}.anote .btn{justify-self:start}.am .ft2 .btn{min-height:40px;padding:8px 18px;font-size:15px}
-#ai-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;padding:12px 16px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}#ai-i{resize:none;min-height:48px;max-height:132px;padding:12px 15px;border-radius:16px;border:1.5px solid var(--edge);color:var(--ink);line-height:1.4;overflow:auto}#ai-s{min-height:48px;min-width:78px;justify-content:center}#ai-s:disabled{opacity:.45;cursor:default}#ai-c{grid-column:1/-1;margin:0;font-size:13px;color:var(--soft);min-height:18px}#ai-c.no{color:var(--bad);font-weight:600}
+#ai-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;padding:12px 16px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}#ai-i{resize:none;min-height:48px;max-height:132px;padding:12px 15px;border-radius:16px;border:1.5px solid var(--edge);color:var(--ink);line-height:1.4;overflow:auto}#ai-s{min-height:48px;min-width:78px;justify-content:center}#ai-s:disabled{opacity:.45;cursor:default}#ai-c{grid-column:1/-1;margin:0;font-size:13px;color:var(--soft)}#ai-c:empty{display:none}#ai-c.no{color:var(--amb);font-weight:600}
 #ai :focus-visible,#ai-b:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 @media(max-width:600px){#ai{inset:var(--vt,0px) 0 auto;width:100vw;height:var(--vh,100dvh);border:0;border-radius:0;z-index:50}html:has(#ai:not([hidden])){overflow:hidden}#ai-x{width:46px;height:46px}}
-@media(prefers-reduced-motion:reduce){.wt i{animation:none}.coins i{transition:none}#ai-b{transition:none}}
+@media(prefers-reduced-motion:reduce){.wt i u{animation:none;transform:none}#ai-b{transition:none}}
 .mtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
 .mtools input{width:min(100%,280px)}
 .mtable{width:100%;font-size:14px}.mtable th,.mtable td{white-space:nowrap}
@@ -957,7 +1016,7 @@ label.ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-it
       <label class="ck" id="lg-gl" hidden><input type="checkbox" id="lg-gd"><span>My parent or guardian knows about this account and agrees to it.</span></label>
       <div data-m="in up forgot"><label for="lg-e">Email</label><input id="lg-e" type="email" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" enterkeyhint="next"></div>
       <p class="lgh" id="lg-gh" hidden><span id="lg-gt"></span> <button type="button" class="lk" id="lg-gk">Continue with Google</button></p>
-      <div id="lg-wd" data-m="in up again"><label for="lg-w">Password</label><div class="pw"><input id="lg-w" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="128" enterkeyhint="go"><button type="button" id="lg-s" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button></div><p class="small" id="lg-st" data-m="up" aria-live="polite"></p></div>
+      <div id="lg-wd" data-m="in up again newpw"><label for="lg-w" id="lg-wl">Password</label><div class="pw"><input id="lg-w" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="128" enterkeyhint="go"><button type="button" id="lg-s" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button></div><p class="small" id="lg-st" data-m="up newpw" aria-live="polite"></p></div>
       <p class="err" id="lg-x" role="alert"></p>
       <button class="btn coral" type="submit" id="lg-b">Create account</button>
       <p class="small" data-m="up new">Fundora keeps your name, age, email and entries to run your account. The Fundora team can open them. <button type="button" class="lk" data-pv>Read the privacy note</button></p>
@@ -972,7 +1031,7 @@ label.ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-it
       <p class="err" id="lg-mx" role="alert"></p>
       <details class="spm" id="lg-sp"><summary>I can't find the email</summary><ol>
         <li>Wait two minutes. Then open the <b>Spam</b> or <b>Junk</b> folder of your email. <a id="lg-sl" href="https://mail.google.com/mail/#spam" target="_blank" rel="noopener noreferrer" hidden>Open my Gmail spam folder</a></li>
-        <li>Open the email "Verify your email for Fundora". It comes from noreply@fundoraai.firebaseapp.com.</li>
+        <li id="lg-sb"></li>
         <li>Press <b>Not spam</b>, then press the link in the email.</li></ol></details>
       <p class="small">Until your email is confirmed, your entries stay on this device only.</p>
       <p class="lgs"><button type="button" class="lk" id="lg-mr">Send it again</button><button type="button" class="lk" id="lg-mw">Wrong email? Change it</button></p>
@@ -980,7 +1039,7 @@ label.ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-it
     <div class="lgm" data-m="load"><div class="lgw" id="lg-lw" aria-hidden="true"></div><p class="err" id="lg-lx" role="alert"></p><button type="button" class="btn coral" id="lg-lr" hidden>Try again</button></div>
     <p class="lgs" data-m="up"><span>Already have an account? <button type="button" class="lk" data-lm="in">Log in</button></span></p>
     <p class="lgs" data-m="in"><button type="button" class="lk" data-lm="forgot">Forgot your password?</button><span>New here? <button type="button" class="lk" data-lm="up">Create an account</button></span></p>
-    <p class="lgs" data-m="forgot sent"><button type="button" class="lk" data-lm="in">Back to log in</button></p>
+    <p class="lgs" data-m="forgot sent newpw"><button type="button" class="lk" data-lm="in">Back to log in</button></p>
     <p class="lgs" data-m="new again load"><button type="button" class="lk" id="lg-o">Use another account</button></p>
   </div>
   <div class="lgv"><h2>Your money plan, on every phone you use.</h2><figure class="cty"><svg id="lg-cty" aria-hidden="true"></svg></figure></div>
@@ -1127,7 +1186,7 @@ footer p{margin:0 0 8px;font-size:14px;color:var(--soft);max-width:90ch}
 <button type="button" id="ai-b" aria-label="Ask a money question" aria-expanded="false" aria-controls="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.500 8.500 0 0 1-12.400 7.600L3.500 21l1.400-5.100A8.500 8.500 0 1 1 21 12z"/><path d="M9.300 8.200h5.600M9.300 10.800h5.600M9.300 8.200h1.500a2.600 2.600 0 0 1 0 5.200H9.300l3.900 3.400"/></svg><span class="hl" aria-hidden="true">Ask a money question</span></button>
 <section id="ai" role="dialog" aria-labelledby="ai-h" hidden>
   <header><div><h2 id="ai-h">Ask Fundora</h2><p id="ai-p">Ready answers, not a live AI.</p></div><button type="button" class="pill" id="ai-n" hidden>New chat</button><button type="button" class="icb" id="ai-x" aria-label="Close the chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-  <div class="tok" id="ai-t" hidden><span class="coins" aria-hidden="true"></span><span id="ai-tl"></span></div>
+  <div class="tok" id="ai-t" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 2.500L5 13.500h5.500L9.500 21.500 19 10h-5.800z"/></svg><div class="pwr" id="ai-pw" role="progressbar" aria-label="Chat power left today" aria-valuemin="0" aria-valuemax="100"><i class="gh"></i><i class="fl"></i></div><b id="ai-tl"></b><span class="dlt" id="ai-dl" aria-hidden="true"></span></div>
   <div class="abd" id="ai-bd" tabindex="-1"></div>
   <form id="ai-f" hidden><textarea id="ai-i" rows="1" maxlength="600" aria-label="Your question" aria-describedby="ai-c" enterkeyhint="send" placeholder="Ask a money question"></textarea><button class="btn coral" id="ai-s" type="submit">Ask</button><p id="ai-c"></p></form>
   <p id="ai-l" class="sro" role="status"></p>
@@ -1184,10 +1243,12 @@ footer p{margin:0 0 8px;font-size:14px;color:var(--soft);max-width:90ch}
 <dialog class="dl" id="pvd" aria-labelledby="pv-h"><div class="dlh"><h2 id="pv-h">Privacy note</h2><button type="button" class="pill" data-dx>Close</button></div><div class="dlb pvn">
   <p><b>What we keep</b>Your name, age and email, and what you enter: money that comes in, limits, spends, goals, your city, and what you own and owe on the balance sheet. If you are under 18, also that your parent or guardian agreed. If you log in with Google, we ask Google only for your email address. A profile photo stays on your own device. We never get it.</p>
   <p><b>Why</b>To run your account and show you the same plan on every phone and computer you use.</p>
-  <p><b>Where</b>Your entries are in a Google Firebase database in Mumbai. Google checks your email and password in the United States and keeps a log of internet addresses for a few weeks to stop misuse. A copy of your entries stays in this browser until you log out.</p>
+  <p><b>Where</b>Your entries are in a Google Firebase database in Mumbai. Google checks your email and password in the United States and keeps a log of internet addresses for a few weeks to stop misuse. The emails that confirm your address or give you a new password come from our own Gmail account. A copy of your entries stays in this browser until you log out.</p>
   <p><b>Who can open it</b>You and the Fundora team. Other people who use Fundora can't. The team opens entries in its own admin portal, to help you and to make Fundora better. Each time, we write down who opened whose entries, and when. If you are under 18, the portal shows only your name, email and age.</p>
   <p><b>Your password</b>Fundora never stores it and nobody on the team can see it. Google keeps it in scrambled form.</p>
   <p><b>What you won't find here</b>No ads and no trackers. We never ask for a bank login, card number, UPI PIN or OTP, so please don't write them anywhere in Fundora.</p>
+  <p><b>The chat</b>If you are 18 or older, your questions and the six details you type for the chat go to an AI that runs at Cloudflare. It keeps nothing and does not learn from it. Your name, your email and the spends you log are never sent. If you are under 18, or press "Without AI", ready answers come from this page and nothing is sent.</p>
+  <p><b>If something breaks</b>Fundora sends the team a short note, so that we can repair it: what broke, on which page and in which browser. It holds no name, no account and no amount, and nothing that you typed. We delete these notes after 60 days.</p>
   <p><b>How to erase it</b>Press your initial at the top of the page, then "Erase my data and close the account". Google also removes it from its backups, within 180 days.</p>
   <p><b>Under 18</b>You need to be 13 or older. If you are under 18, ask your parent or guardian first.</p>
   <p><b>Questions or complaints</b>Write to <a href="mailto:hellofundora2@gmail.com" style="color:var(--mint)">hellofundora2@gmail.com</a>.</p>
@@ -1303,7 +1364,7 @@ const DEF={name:'',age:0,gu:0,pn:0,ns:[],chips:null,share:false,stage:'earner',i
 const clone=o=>JSON.parse(JSON.stringify(o));
 const jp=t=>{try{return JSON.parse(t)}catch(e){return null}};
 const rawGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},rawDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
-let sayFull=0;const rawSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){if(Date.now()-sayFull>6e4){sayFull=Date.now();setTimeout(()=>toast('This browser could not save your last change.'),0)}return false}};
+let sayFull=0;const rawSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){if(Date.now()-sayFull>6e4){sayFull=Date.now();setTimeout(()=>{toast('This browser could not save your last change.');if(self.fdNote)fdNote('save',{code:'STORAGE_FULL'},'browser')},0)}return false}};
 /* With a PIN set, the records on this device are kept scrambled (AES-GCM, key from the PIN by PBKDF2). VM is the open copy, in memory only; it goes when the page closes or locks */
 const VITER=600000,VKEYS=['p','days','goals','own','ai','acc','sy','old','pic'];
 let LOCKED=!!rawGet('fdr:vault'),VK=null,VM=null,VS='',VN=0,VC=null,vDirty=false,vRun=null;
@@ -2579,7 +2640,7 @@ function rdGoals(){
 /* id, question, words with their weight, a sure pattern, the answer, where it can be done in Fundora, what people ask next */
 const RD=[
 {id:'left',q:'How much can I spend today?',k:/how much (money )?(can|may|should) i spend|how much (money )?(is|do i have) (left|remaining)|(money|budget|paisa|paise) (is )?(left|bacha)\b|safe to spend|whats left|what is left|left in my (budget|account|wallet)|am i over (my )?budget|kitna (kharch|kharcha) kar sak|kitna (paisa )?bacha/,a:rdLeft,n:['spent','small','last']},
-{id:'city',q:'How much do I need to live in Mumbai?',k:{test:s=>!!rdCity(s)},a:(c,s)=>{const v=rdCity(s)||CTI.get('mumbai'),[h,f,a]=['h','s','a'].map(w=>ctSum(v,w)),fits=c.own&&(c.m>=a*1.25?'enough to live alone and still save':c.m>=a?'just enough to live alone':c.m>=f*1.25?'enough for a shared flat, and you can still save':c.m>=f?'just enough for a shared flat':c.m>=h?'enough only if you live with your parents':'not enough yet');return`In **${v.n}**, a T${v.t} city, one person needs about this much a month:\n- With parents: ${rup(h)}\n- Shared flat or PG: ${rup(f)}\n- Alone in a small flat: ${rup(a)}\nTo save 20% as well, aim for **${rup(ctAim(f))}** in hand for a shared flat, or ${rup(ctAim(a))} alone.${fits?`\nYour ${inr(c.m)} is ${fits}.`:''}\nThese are estimates for 2026.`},go:['See the chart for your city','#salary'],n:['split','rent','save']},
+{id:'city',q:'How much do I need to live in Mumbai?',k:{test:s=>!!rdCity(s)},a:(c,s)=>{const v=rdCity(s)||CTI.get('mumbai'),[h,f,a]=['h','s','a'].map(w=>ctSum(v,w)),fits=c.own&&(c.m>=a*1.25?'enough to live alone and still save':c.m>=a?'just enough to live alone':c.m>=f*1.25?'enough for a shared flat, and you can still save':c.m>=f?'just enough for a shared flat':c.m>=h?'enough only if you live with your parents':'not enough yet');return`In **${v.n}** one person needs about this much a month:\n- With parents: ${rup(h)}\n- Shared flat or PG: ${rup(f)}\n- Alone in a small flat: ${rup(a)}\nTo save 20% as well, aim for **${rup(ctAim(f))}** in hand for a shared flat, or ${rup(ctAim(a))} alone.${fits?`\nYour ${inr(c.m)} is ${fits}.`:''}\nThese are estimates for 2026.`},go:['See the chart for your city','#salary'],n:['split','rent','save']},
 {id:'spent',q:'Where did my money go this month?',k:/where (did|does|is|has) (all )?my (money|salary|pocket money) (go|gone|going)|how much (money )?(did|have) i (already )?spen[dt]|(total|my) spend(ing|s)? (this|last|today|yesterday|in)|how much[^.]*\bi (have )?(spent|wasted|used)|(show|tell|see)[^.]*my (spend|expens)|kitna (kharch|kharcha) (hua|kiya|ho)|paisa kaha(n)? (gaya|jata|ja raha)|what did i spend/,a:(c,s)=>rdSpent(s),go:['Open my daily tracker','#track'],n:['left','small','save']},
 {id:'networth',q:'What is my net worth?',k:/\bnet ?worth\b|balance ?sheet|what (do|all do) i own|how much (do|money do) i (own|owe)|\bmy (assets|liabilities)\b/,a:()=>{const A=bsSide('a',ymNow()),L=bsSide('l',ymNow());return A||L?`Your net worth is **${money(Math.round(A-L))}**.\n- You own ${inr(A)}\n- You owe ${inr(L)}\n${L>A?'You owe more than you own. Pay back the costliest loan first.':L?`For every ₹100 you own, you owe ₹${Math.round(L/A*100)}. Under ₹50 is comfortable.`:'You owe nothing. Very good.'}`+rdDemo():'Net worth is **what you own minus what you owe**.\n- You own: bank balance, cash, deposits, SIP, gold, your phone or bike\n- You owe: card bills, EMIs, loans, money from friends\nWrite both down once and look at it every month. If the number goes up, you are on the right way.'},go:['Open my balance sheet','#sheet'],n:['em','which','save']},
 {id:'goals',q:'How are my goals doing?',k:/(how )?(are|is) my goals?|my goals?( progress| status)?\s*$|goal progress/,a:rdGoals,go:['Open my goals','#goals'],n:['goal','save','left']},
@@ -2667,7 +2728,7 @@ const rdQ=id=>RDI[id].q;
 function rdPick(){
   const d=aiD(),L=[];if(okBud())L.push('left');if(Object.keys(DAYS).length)L.push('spent');
   L.push(d.w==='s'||(d.i!=null&&d.i<10000)?'last':'split',{save:'save',em:'em',loan:'extra',buy:'goal',inv:'invest',tax:'itr'}[d.g||'save'],d.e?'which':'emiok','em','sip','score','scam','small','nocost');return[...new Set(L)].slice(0,6)}
-/* ---------- your city: T1, T2 or T3, and what a month costs there ---------- */
+/* ---------- your city, and what a month costs there ---------- */
 /* T1, T2 and T3 are the classes X, Y and Z in the Finance Ministry's list for house rent (order of 7 July 2017, with its special orders for the towns around Delhi, for Navi Mumbai, Goa, Shillong and others).
    name, rent of a small flat in hundreds of rupees, price level, other names */
 const CT1='Mumbai,345,0,bombay;Delhi,245,2,new delhi/dilli/delhi ncr;Bengaluru,255,1,bangalore/banglore/bengalore/blr;Hyderabad,190,3,secunderabad/hyd;Chennai,190,3,madras;Pune,200,3,poona/pimpri chinchwad/pimpri/chinchwad/hinjewadi;Kolkata,150,4,calcutta/howrah/salt lake;Ahmedabad,150,4,ahmadabad/amdavad;Navi Mumbai,195,2,new bombay/vashi/kharghar/nerul;Thane,200,2,thana;Kalyan-Dombivli,130,4,kalyan/dombivli/dombivali/ulhasnagar;Mira-Bhayandar,170,3,mira road/bhayandar/bhayander;Gurugram,295,1,gurgaon;Noida,210,2,greater noida;Ghaziabad,160,4,;Faridabad,150,4,';
@@ -2680,7 +2741,6 @@ const ctKey=t=>String(t||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{
 const CTW={h:'With parents',s:'Shared flat or PG',a:'Alone'},CTP=[['Rent','#2E86C1'],['Food','#16A085'],['Travel','var(--k-tr)'],['Bills and phone','#F4B544'],['Everything else','#8FA3B8']],c100=x=>Math.round(x/100)*100;
 /* the five amounts for one way of living. In a shared flat rent is a bit under half, food is cooked for more people and bills are split */
 const ctCost=(c,w)=>{const l=CTL[c.v];return(w==='h'?[0,l[0]*.4,l[1],400,l[3]]:w==='s'?[Math.max(3000,c.r*.45),l[0]*.85,l[1],l[2]*.5,l[3]*.9]:[c.r,...l]).map(c100)},ctSum=(c,w)=>ctCost(c,w).reduce((a,b)=>a+b,0),ctAim=n=>Math.ceil(n/.8/500)*500;
-const ctAvg=(t,w)=>{const l=t===1?CTA[0].slice(0,8):t===2?CTA[1]:[{r:7000,v:6}];return c100(l.reduce((a,c)=>a+ctSum(c,w),0)/l.length)};
 /* what they typed: a known name, a near miss, or a place that is not in our list */
 function ctFind(t){const k=ctKey(t);if(k.length<2)return null;const c=CTI.get(k)||CTI.get(k.replace(/ (city|town|district)$/,''));if(c)return c;const n=clCity(t);return n?{n,t:3,r:7000,v:6,un:true}:null}
 const clCity=v=>{const n=String(v||'').normalize('NFKC').replace(/[^\p{L}\p{M} .'-]/gu,'').replace(/\s+/g,' ').trim().slice(0,30);return n.replace(/[^\p{L}]/gu,'').length<3?'':n.replace(/(^|[ -])\p{L}/gu,m=>m.toUpperCase())};
@@ -2693,7 +2753,7 @@ function renderCity(){
   const v=P.city&&P.city.n?ctFind(P.city.n):null,I=$('ct-n'),R=$('ct-r');if(document.activeElement!==I)I.value=v?v.n:'';R.hidden=!v;
   if(!v){$('ct-t').textContent='Mumbai, Jaipur or your own town: see what a month costs there and what you should earn.';ctOld='';return}
   const w=ctW(),T=$('ct-t');R.hidden=ctShut;
-  T.innerHTML=`<b>${esc(v.n)}</b> <i>T${v.t} ${v.un?'place':v.t===3?'town':'city'}</i> <span>${ctRead?`We read “${esc(ctRead)}” as ${esc(v.n)}. <button type="button" id="ct-k">No, use ${esc(ctRead)}</button>`:v.un?'This name is not on the big-city list, so it counts as T3: a smaller place where life costs less.':v.t===1?'T1: the biggest cities, and usually the costliest.':v.t===2?'T2: the next big cities. Rent is much lower than in a T1 city.':'T3: smaller places. Life costs less here.'}</span><button type="button" id="ct-x" aria-expanded="${!ctShut}" aria-controls="ct-r">${ctShut?'Show the chart':'Hide the chart'}</button>`;if(ctShut)return;
+  T.innerHTML=`<b>${esc(v.n)}</b> <span>${ctRead?`We read “${esc(ctRead)}” as ${esc(v.n)}. <button type="button" id="ct-k">No, use ${esc(ctRead)}</button>`:v.un?'We have no prices for this place yet, so this shows a typical smaller town.':''}</span><button type="button" id="ct-x" aria-expanded="${!ctShut}" aria-controls="ct-r">${ctShut?'Show the chart':'Hide the chart'}</button>`;if(ctShut)return;
   const S=Object.keys(CTW).map(k=>[k,ctCost(v,k),ctSum(v,k)]),M=okInc()?+P.income:0,top=S[2][2]*1.1,H=innerWidth<600?200:230,on=S.find(x=>x[0]===w),need=on[2],aim=ctAim(need),key=v.n+w,new_=ctOld.split('|')[0]!==v.n;
   $('ct-c').innerHTML=S.map(([k,c,s])=>`<label class="ctc${k===w?' on':''}"><input type="radio" name="ct-w" value="${k}"${k===w?' checked':''}><span class="ctz${new_?' gro':''}" style="--h:${H}px" aria-hidden="true">${c.map((x,i)=>x?`<u style="height:${(x/top*100).toFixed(2)}%;background:${CTP[i][1]}"></u>`:'').join('')}</span><b>${inr(s)}</b><span>${CTW[k]}</span></label>`).join('')+(M>0&&M<=top?`<div class="ctm" id="ct-m" style="bottom:0"><span>Your<b>${inr(M)}</b></span></div>`:'');
   $('ct-c').classList.toggle('ln',!!$('ct-m'));if($('ct-m')){const q=$('ct-c').querySelector('.ctz'),a=$('ct-c').getBoundingClientRect(),b=q.getBoundingClientRect();if(a.height)$('ct-m').style.bottom=(a.bottom-b.bottom+M/top*H).toFixed(1)+'px'}
@@ -2701,10 +2761,10 @@ function renderCity(){
   $('ct-b').innerHTML=on[1].map((x,i)=>x?`<div><u style="background:${CTP[i][1]}"></u><span>${CTP[i][0]}</span><b>${inr(x)}</b></div>`:'').join('');
   const left=M-need,pk=isPok(),wh=pk?'pocket money':'salary',alt=S.filter(x=>x[2]<=M&&x[2]<need).pop(),fit=!pk&&M>0&&left>=0&&ctFit(v,w);
   $('ct-v').innerHTML=`${pk?'When you start to earn, aim for':'Aim for a salary of'} <b>${inr(aim)}</b> in hand, about ${lakh(aim*12)} a year. Then you can also save 20%.<br>`+(M>0?left>=M*.2-1?`Your ${inr(M)} is enough: ${inr(left)} is left, ${Math.round(left/M*100)}% of it.`:left>=0?`Your ${inr(M)} is just enough. Only ${inr(left)} is left to save.`:`Your ${inr(M)} is <b>${inr(-left)} short</b> for this.${alt?` ${alt[0]==='h'?'With your parents':'A shared flat or PG'} it would fit.`:''}`:`Type your ${wh} below to see if it is enough.`)+(fit?`<br><button type="button" class="btn ghost" id="ct-f">Fit my plan to ${esc(v.n)}</button>`:'');
-  const A=[[v.n,need,1],...[1,2,3].map(t=>[`T${t} ${t===3?'towns':'cities'}`,ctAvg(t,w)])],mx=Math.max(...A.map(x=>x[1]));$('ct-oh').textContent='The same life in other places, on average';
+  const A=[[v.n,need,1],...['Mumbai','Bengaluru','Lucknow','Udaipur','Jaipur'].filter(n=>n!==v.n).slice(0,4).map(n=>[n,ctSum(CTI.get(ctKey(n)),w)])],mx=Math.max(...A.map(x=>x[1]));$('ct-oh').textContent='The same life in other cities';
   $('ct-o').innerHTML=A.map(([n,x,me])=>`<div${me?' class="me"':''}><span>${esc(n)}</span><u style="width:${(x/mx*100).toFixed(1)}%"></u><b>${inr(x)}</b></div>`).join('');ctOld=key+'|'}
 function ctSet(t,w,asIs){let v=ctFind(t);if(!w){ctRead='';if(v&&v.un&&!asIs){const q=ctNear(v.n);if(q){ctRead=v.n;v=q}}if(v&&ctShut&&(!P.city||P.city.n!==v.n)){ctShut=false;rawDel('fdr:cts')}}if(!v){if(!ctKey(t)&&P.city){P.city=null;saveP();renderCity()}return}const n={n:v.n,w:w||ctW()};if(JSON.stringify(n)===JSON.stringify(P.city)){renderCity();return}P.city=n;ctOld=w?v.n+'|':'';if(!DEMO)saveP();renderCity()}
-$('ct-l').innerHTML=CTA.flat().map(c=>`<option value="${c.n}">T${c.t}</option>`).join('');
+$('ct-l').innerHTML=CTA.flat().map(c=>`<option value="${c.n}"></option>`).join('');
 /* while typing, only a full name that we know counts. Any other name counts when they press Enter or leave the box */
 $('ct-n').addEventListener('input',e=>{const c=CTI.get(ctKey(e.target.value));if(c&&![...CTI.keys()].some(k=>k!==ctKey(e.target.value)&&k.startsWith(ctKey(e.target.value))&&CTI.get(k)!==c))ctSet(e.target.value)});
 $('ct-n').addEventListener('change',e=>{if(!P.city||ctKey(e.target.value)!==ctKey(P.city.n))ctSet(e.target.value)});$('ct-n').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ctSet(e.target.value);if(P.city)e.target.value=P.city.n;if(matchMedia('(pointer:coarse)').matches)e.target.blur()}});$('ct-n').addEventListener('blur',e=>{const v=P.city&&ctFind(P.city.n);e.target.value=v?v.n:''});
@@ -2719,17 +2779,17 @@ function ctFit(c,w){
 addEventListener('resize',()=>{if($('v-salary').classList.contains('on')&&P.city)renderCity()});
 /* ================================ the chat ================================
    The small circle on Home. Answers come from a real AI where one is connected and the person is 18 or older, and from the ready answers everywhere else.
-   The chat stays in memory and is never saved. Only the six details and the day's token count are kept, in this browser */
-const AIN=10,AIW=10,AIWHO={s:'Student',w:'Working',b:'Student and working',l:'Looking for work'},AIGO={save:'Save more every month',em:'Build an emergency fund',loan:'Clear a loan',buy:'Buy something big',inv:'Learn about investing',tax:'Understand tax'};
+   The chat stays in memory and is never saved. Only the six details and how full the bar is are kept, in this browser */
+const AIWHO={s:'Student',w:'Working',b:'Student and working',l:'Looking for work'},AIGO={save:'Save more every month',em:'Build an emergency fund',loan:'Clear a loan',buy:'Buy something big',inv:'Learn about investing',tax:'Understand tax'};
 let AIF=null,aiM=[],aiCtl=null,aiOff='',aiEdit=false,aiFirst=true;
-const aiCan=()=>!!AIF&&!aiOff,aiLive=()=>{const a=aiD().a;return aiCan()&&a!=null&&a>=18},aiNoTm=()=>document.body.classList.contains('nowa');
+const aiWeb=()=>AIF===1,aiCan=()=>!!AIF&&!aiOff,aiLive=()=>{const a=aiD().a;return aiCan()&&a!=null&&a>=18&&(!aiWeb()||(aiS().v===2&&!aiS().no))},aiNoTm=()=>document.body.classList.contains('nowa');
 const aiObj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},aiS=()=>aiObj(LS.get('ai')),aiPut=p=>LS.set('ai',{...aiS(),...p});
 const aiNum=(v,hi)=>v===''||v==null||!Number.isFinite(+v)?null:Math.min(hi,Math.max(0,Math.round(+v)));
 function aiD(){const s=aiS();return{a:myAge()||aiNum(s.a,100),w:Object.hasOwn(AIWHO,s.w)?s.w:'',i:aiNum(s.i,1e9),e:aiNum(s.e,1e9),s:aiNum(s.s,1e10),g:Object.hasOwn(AIGO,s.g)?s.g:''}}
-/* tokens: 10 a day, 1 for every 10 words. Text without spaces counts by its length, so it cannot slip through */
-const aiUsed=()=>{const s=aiS();return s.d===today()?Math.min(AIN,Math.max(0,Math.round(+s.u)||0)):0},aiLeft=()=>AIN-aiUsed(),aiSpend=n=>aiPut({d:today(),u:Math.min(AIN,Math.max(0,aiUsed()+n))});
-const aiCost=t=>{t=t.trim();return t?Math.max(1,Math.ceil(t.split(/\s+/).length/AIW),Math.ceil(t.length/80)):0},nTok=n=>n+' token'+(n===1?'':'s');
-/* someone who may be in danger gets the helpline at once, from this page itself, and pays no tokens */
+/* the bar: 100 each day. What a question takes goes by its length and the length of the answer, so it is a different piece each time */
+const aiLeft=()=>{const s=aiS();return s.d===today()?Math.round(Math.min(100,Math.max(0,100-(+s.pw||0)))*10)/10:100},aiSet=n=>aiPut({d:today(),pw:Math.min(100,Math.max(0,100-n))});let aiLast=0;
+function aiSpend(q,a){const w=t=>Math.min(150,String(t||'').length/6);let c=Math.min(13,Math.max(3,2.6+w(q)/8+w(a)/20+Math.random()*1.8));if(Math.abs(c-aiLast)<1)c+=c>7?-1.7:1.7;aiLast=c;aiSet(aiLeft()-c)}
+/* someone who may be in danger gets the helpline at once, from this page itself, and the bar stays as it is */
 const AISOS=/suicid|\bkill(ing)? my ?self\b|\bend(ing)? (my life|it all)\b|\bwan(t|na|ted)( to)? die\b|\bwish i (was|were) dead\b|\bbetter off dead\b|\b(don'?t|do not|dont) want to (live|be alive)\b|\bno reason to live\b|\bself[- ]?harm|\b(hurt|harm|cut)(ing|ting)? my ?self\b|khud ?kh?ushi|aa?tma ?hatya|\bmarna cha[ah]|\bmar ja(a?na|a?unga|a?ungi|a?u)\b|\bje?e?na nahi|\bjaan de d|आत्महत्या|खुदकुशी|ख़ुदकुशी|मरना चाह|मर जाऊ|जीना नहीं|जान दे द/i;
 
 /* ---------- drawing ---------- */
@@ -2739,32 +2799,33 @@ function aiText(box,text){
   const put=(el,s)=>s.split(/(\*\*[^*\n]{1,80}\*\*)/).forEach(x=>{if(!x)return;if(/^\*\*[^*]+\*\*$/.test(x))el.append(aiE('b','',x.slice(2,-2)));else el.append(x.replace(/\*\*/g,''))});
   const out=[];let ul=null;for(const l of text.slice(0,4000).split('\n')){const s=l.trim();if(!s){ul=null;continue}const li=s.match(/^(?:[-•*]|\d{1,2}[.)])\s+(.+)/);if(li){if(!ul){ul=aiE('ul');out.push(ul)}const e=aiE('li');put(e,li[1]);ul.append(e)}else{ul=null;const e=aiE('p');put(e,s.replace(/^#{1,6}\s+/,''));out.push(e)}}box.replaceChildren(...out)}
 function aiTeam(q,cls='pill'){if(aiNoTm())return '';const a=aiE('a',cls,'Ask our team on WhatsApp'),ok=/^[6-9]\d{9}$/.test(TEAM_WA);a.href=ok?'https://wa.me/91'+TEAM_WA+'?text='+encodeURIComponent('Hi Fundora, I have a question about my money: '+(q||'')):'#connect';if(ok){a.target='_blank';a.rel='noopener noreferrer'}else a.addEventListener('click',e=>{e.preventDefault();toast("Preview: the team's WhatsApp number isn't added yet.")});return a}
-function aiCoins(box,n){while(box.children.length<n)box.append(aiE('i'));while(box.children.length>n)box.lastChild.remove()}
+let aiSeen=null;
 function aiTok(){
-  const L=aiLeft(),c=aiCost($('ai-i').value),C=$('ai-t').querySelector('.coins');aiCoins(C,AIN);[...C.children].forEach((e,i)=>{e.className=i>=L?'o':i>=L-c&&c<=L&&!aiCtl?'u':''});
-  $('ai-tl').textContent=L+' of '+AIN+' tokens left today';const n=$('ai-c'),no=c>L;n.classList.toggle('no',no);
-  n.textContent=!c?'1 token for every 10 words.':no?`This needs ${nTok(c)} and you have ${L}. Make it shorter.`:`This question uses ${nTok(c)}.`;
-  const s=$('ai-s');s.textContent=aiCtl?'Stop':'Ask';s.disabled=!aiCtl&&(!c||no)}
+  const L=aiLeft(),T=$('ai-t'),n=$('ai-c'),low=L>0&&L<16,was=aiSeen;T.dataset.s=L>45?'':L>=16?'mid':'low';for(const e of T.querySelectorAll('.pwr i'))e.style.clipPath=`inset(0 ${(100-L).toFixed(1)}% 0 0 round 9px)`;
+  $('ai-tl').textContent=Math.ceil(L)+'%';$('ai-pw').setAttribute('aria-valuenow',Math.ceil(L));aiSeen=L;
+  if(was!=null&&was-L>=1&&!T.hidden){const d=$('ai-dl');d.textContent='−'+Math.round(was-L);for(const[e,c]of[[d,'go'],[T,'hit']]){e.classList.remove(c);e.offsetWidth;e.classList.add(c)}}
+  n.classList.toggle('no',low);n.textContent=low?'The bar is almost empty. It is full again tomorrow.':$('ai-i').value.length>220?'Long questions take more of the bar.':'';
+  const s=$('ai-s');s.textContent=aiCtl?'Stop':'Ask';s.disabled=!aiCtl&&(!$('ai-i').value.trim()||!L)}
 function aiForm(){
   const d=aiD(),S=aiS(),can=aiCan(),old=!!((d.w&&d.g)||S.k),T=!DEMO,f=aiE('form'),v=(x,y)=>x!=null?x:y??'',pre=!old&&(myAge()||(T&&P.did.inc)),opt=(o,s)=>'<option value="">Choose</option>'+Object.entries(o).map(([k,n])=>`<option value="${k}"${k===s?' selected':''}>${n}</option>`).join('');f.noValidate=true;
   f.innerHTML=`<div><h3>${old?'About you':'First, six things about you'}</h3><p class="small" style="margin-top:4px">${pre?'Some are filled in from your Fundora entries. Change anything you like.':can?'The answers then fit your life.':'The answers then use your own amounts. Leave empty what you don\'t want to say.'}</p></div><div class="six">
   <div><label for="ad-a">Your age</label><input id="ad-a" type="number" inputmode="numeric" min="10" max="100" value="${v(d.a)}"></div><div><label for="ad-w">You are</label><select id="ad-w">${opt(AIWHO,d.w)}</select></div>
   <div><label for="ad-i">Money each month, ₹</label><input id="ad-i" type="number" inputmode="numeric" min="0" value="${v(d.i,T&&P.did.inc?+P.income||'':'')}"></div><div><label for="ad-e">EMI or loans each month, ₹</label><input id="ad-e" type="number" inputmode="numeric" min="0" placeholder="0" value="${v(d.e,T&&okInc()?Math.round(emiNow().v)||'':'')}"></div>
   <div><label for="ad-s">Savings you have now, ₹</label><input id="ad-s" type="number" inputmode="numeric" min="0" value="${v(d.s,T&&(emGoals().length||emNow()>0)?Math.round(emNow()):'')}"></div><div><label for="ad-g">Main goal</label><select id="ad-g">${opt(AIGO,d.g)}</select></div></div>
-  <div class="err" role="alert"></div><p class="small">${can?'':'These stay in this browser. Nothing you type in this chat is sent anywhere.'}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn coral" type="submit">${old?'Save':'Start chat'}</button></div>`;
-  if(old)f.lastChild.append(aiBtn('Cancel',()=>{aiEdit=false;aiDraw()},'btn ghost'));else if(!can)f.lastChild.append(aiBtn('Skip',()=>{aiPut({k:1});aiDraw()},'btn ghost'));
+  <div class="err" role="alert"></div><p class="small">${can?'If you are 18 or older, these six details and your questions go to an AI that runs at Cloudflare. It keeps nothing. Your name, your email and the spends you log are never sent.':'These stay in this browser. Nothing you type in this chat is sent anywhere.'}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn coral" type="submit">${old?'Save':'Start chat'}</button></div>`;
+  if(old)f.lastChild.append(aiBtn('Cancel',()=>{aiEdit=false;aiDraw()},'btn ghost'));else if(!can)f.lastChild.append(aiBtn('Skip',()=>{aiPut({k:1});aiDraw()},'btn ghost'));if(can&&aiWeb()&&!(d.a<18))f.lastChild.append(aiBtn('Without AI',()=>{aiPut({k:1,no:1});aiEdit=false;aiDraw()},'btn ghost'));
   f.addEventListener('submit',e=>{e.preventDefault();const g=i=>f.querySelector('#ad-'+i),er=f.querySelector('.err'),ta=g('a').value.trim(),a=Math.round(+ta);er.textContent='';
     if((can||ta)&&!(a>=10&&a<=100)){er.textContent='Write your age in years, like 21.';g('a').focus();return}
     if(can&&a>=18&&(!g('w').value||!g('g').value)){er.textContent='Choose '+(!g('w').value?'whether you study or work.':'your main goal.');g(!g('w').value?'w':'g').focus();return}
     
-    aiPut({k:1,w:g('w').value,i:aiNum(g('i').value,1e9),e:aiNum(g('e').value,1e9),s:aiNum(g('s').value,1e10),g:g('g').value,...(ta?{a}:{})});aiEdit=false;aiDraw();if(!matchMedia('(pointer:coarse)').matches)$('ai-i').focus()});return f}
+    aiPut({k:1,v:2,no:0,w:g('w').value,i:aiNum(g('i').value,1e9),e:aiNum(g('e').value,1e9),s:aiNum(g('s').value,1e10),g:g('g').value,...(ta?{a}:{})});aiEdit=false;aiDraw();if(!matchMedia('(pointer:coarse)').matches)$('ai-i').focus()});return f}
 function aiAbout(){const d=aiD(),p=aiE('div','abt'),i=d.i!=null?d.i:okInc()?+P.income:null,l=[d.w?AIWHO[d.w].toLowerCase():'',i!=null?inr(i)+' a month':'',d.e?'EMI '+inr(d.e):'',d.s!=null?'savings '+inr(d.s):'',d.g?'goal: '+AIGO[d.g].toLowerCase():''].filter(Boolean),some=l.length>0;
   if(some&&d.a!=null)l.unshift('age '+d.a);const t=l.join(', ');p.append(aiE('span','',some?t[0].toUpperCase()+t.slice(1):'Add a few details, and the answers use your own amounts.'),aiBtn(some?'Change':'Add',()=>{aiEdit=true;aiDraw()}));return p}
 function aiAnswer(m,q){
   const b=aiE('div','am');
   if(m.sos){const s=aiE('div','anote sos');s.append(aiE('p','','This sounds very hard, and you matter more than any money problem. Please talk to someone now. Tele MANAS is free, open day and night, and speaks many Indian languages. If you are in danger, call 112.'));const w=aiE('div','ft2');[['Call 14416','14416'],['Call 112','112']].forEach(([t,n])=>{const a=aiE('a','btn '+(n==='112'?'ghost':'coral'),t);a.href='tel:'+n;w.append(a)});s.append(w);b.append(s)}
   const t=aiE('div','am');t.dataset.live='1';if(m.t)aiText(t,m.t);b.append(t);
-  if(m.st==='wait'){const w=aiE('div','wt');w.append(aiE('i'),aiE('span','',aiFirst?'Thinking. If Claude asks for permission, press Allow.':'Thinking'));b.append(w)}
+  if(m.st==='wait'){const w=aiE('div','wt'),i=aiE('i');i.append(aiE('u'),aiE('u'),aiE('u'));w.append(i,aiE('span','',aiWait()));b.append(w)}
   if(m.no)b.append(aiE('p','gi',m.no));
   if(m.near)b.append(aiReadyList(m.near.map(rdQ)));
   if(m.st==='ok'&&m.t&&!m.sos){const w=aiE('div','ft2'),own=/^(left|spent|goals)$/.test(m.id||'');
@@ -2774,18 +2835,18 @@ function aiAnswer(m,q){
     if(!m.near&&!(m.free&&!m.call))w.append(aiBtn('Copy',()=>navigator.clipboard?.writeText(m.t.replace(/\*\*/g,'')).then(()=>toast('Copied.'),()=>toast('Your browser did not allow copying.'))));
     w.append(aiTeam(q));if(w.childElementCount)b.append(w)}
   return b}
-function aiReadyList(l){const w=aiE('div','rq');l.forEach(q=>{const b=aiBtn('',()=>aiAsk(q),''),c=aiE('span','coins');b.append(aiE('span','',q),c);aiCoins(c,aiCost(q));c.setAttribute('aria-label',nTok(aiCost(q)));b.disabled=aiCost(q)>aiLeft()||!!aiCtl;w.append(b)});return w}
+function aiReadyList(l){const w=aiE('div','rq');l.forEach(q=>{const b=aiBtn('',()=>aiAsk(q,true),'');b.append(aiE('span','',q));b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>');b.disabled=!aiLeft()||!!aiCtl;w.append(b)});return w}
 function aiDraw(){
-  if($('ai').hidden)return;const had=$('ai').contains(document.activeElement),d=aiD(),S=aiS(),box=$('ai-bd'),live=aiLive(),L=aiLeft(),out=[],form=aiEdit||(aiCan()&&!(d.a!=null&&d.a<18)?d.a==null||!d.w||!d.g:!(S.k||S.w)),list=l=>out.push(aiReadyList(l));
+  if($('ai').hidden)return;const had=$('ai').contains(document.activeElement),d=aiD(),S=aiS(),box=$('ai-bd'),live=aiLive(),L=aiLeft(),out=[],form=aiEdit||(aiCan()&&!(d.a!=null&&d.a<18)&&!(aiWeb()&&S.no)?d.a==null||!d.w||!d.g||(aiWeb()&&S.v!==2):!(S.k||S.w)),list=l=>out.push(aiReadyList(l));
   $('ai-h').textContent=live?'Ask Fundora AI':'Ask Fundora';$('ai-p').textContent=live?'An AI, not a person. It can be wrong.':'Ready answers, not a live AI.';
   $('ai-t').hidden=form;$('ai-f').hidden=form||(!L&&!aiCtl);$('ai-n').hidden=form||!aiM.length||!!aiCtl;
   if(form)out.push(aiForm());
   else{
     out.push(aiAbout());
     if(!aiM.length){const n=myName(),h=aiE('div','am');h.append(aiE('h3','',(n?'Hi '+n+'. ':'')+'What would you like to know?'),aiE('p','small',live?'Ask about budgeting, saving, EMIs, loans or tax basics. I can explain investments, but I can\'t tell you which stock or fund to buy.':'Pick a question or write your own: budget, saving, EMIs, cards, loans, tax basics, scams, or your own spends.'));out.push(h);if(L)list(aiPick())}
-    aiM.forEach((m,i)=>{if(m.r==='u'){out.push(aiE('p','um',m.t));if(!aiM[i+1]?.sos)out.push(aiE('p','uc',m.c?nTok(m.c):'No tokens used'))}else out.push(aiAnswer(m,aiM[i-1].t))});
+    aiM.forEach((m,i)=>{if(m.r==='u')out.push(aiE('p','um',m.t));else out.push(aiAnswer(m,aiM[i-1].t))});
     if(aiOff&&aiM.length){const n=aiE('div','anote');n.append(aiE('p','',aiOff+' Until then you get ready answers here.'));out.push(n)}
-    if(!L&&!aiCtl){const n=aiE('div','anote');n.append(aiE('h3','','Today\'s 10 tokens are used'),aiE('p','','You get 10 new tokens tomorrow.'+(aiNoTm()?' Your budget plan, tracker and goals work as always.':' If it can\'t wait, our team can help you.')),aiTeam(aiM.length?aiM[aiM.length-2].t:'','btn coral'));out.push(n)}
+    if(!L&&!aiCtl){const n=aiE('div','anote');n.append(aiE('h3','','The bar is empty for today'),aiE('p','','It is full again tomorrow.'+(aiNoTm()?' Your budget plan, tracker and goals work as always.':' If it can\'t wait, our team can help you.')),aiTeam(aiM.length?aiM[aiM.length-2].t:'','btn coral'));out.push(n)}
     else if(aiM.length&&!aiCtl&&!aiM.some(m=>m.sos)&&!aiM[aiM.length-1].near){const m=aiM[aiM.length-1],was=aiM.filter(x=>x.r==='u').map(x=>x.t).concat(aiM.map(x=>x.id&&RDI[x.id].q)),l=[...(!live&&m.n?m.n.map(rdQ):[]),...aiPick()].filter((q,i,a)=>!was.includes(q)&&a.indexOf(q)===i).slice(0,3);if(l.length)list(l)}}
   box.replaceChildren(...out);aiTok();if(had&&!$('ai').contains(document.activeElement))box.focus({preventScroll:true})}
 const aiPick=()=>aiLive()?aiReady():rdPick().map(rdQ);
@@ -2793,12 +2854,14 @@ const aiPick=()=>aiLive()?aiReady():rdPick().map(rdQ);
 const aiEnd=()=>{const b=$('ai-bd'),q=[...b.querySelectorAll('.um')].pop();if(q)b.scrollTop+=q.getBoundingClientRect().top-b.getBoundingClientRect().top-14};
 
 /* ---------- asking ---------- */
-function aiAsk(t){
+function aiAsk(t,own){
   t=t.replace(/[\u0000-\u0008\u000b-\u001f\u200b\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,600);if(!t||aiCtl||$('ai-t').hidden)return;
-  const sos=AISOS.test(t);if(aiLive())return aiAskLive(t,sos);
-  const r=sos?{t:'',free:1}:rdAnswer(t),c=r.free?0:aiCost(t);if(c>aiLeft())return;if(c)aiSpend(c);
-  aiM.push({r:'u',t,c},{r:'a',st:'ok',sos,...r});$('ai-i').value='';aiGrow();if(matchMedia('(pointer:coarse)').matches)$('ai-i').blur();aiDraw();aiEnd();$('ai-l').textContent='Answer: '+(r.t||'Please talk to someone now. Tele MANAS, 14416, is free, day and night.').replace(/\*\*/g,'')}
-function aiReset(){aiCtl?.abort();aiCtl=null;aiM=[];aiEdit=false;$('ai-i').value='';aiGrow();$('ai').hidden=true;$('ai-b').setAttribute('aria-expanded','false');$('ai-bd').replaceChildren()}
+  const sos=AISOS.test(t);if(!sos&&!aiLeft())return;const r=sos?{t:'',free:1}:rdAnswer(t);if(aiLive()&&aiWants(r,sos,own))return aiAskLive(t,sos,r);
+  const m={r:'a',st:'ok',sos,...r};aiM.push({r:'u',t},m);$('ai-i').value='';aiGrow();if(matchMedia('(pointer:coarse)').matches)$('ai-i').blur();if(!r.free)aiSpend(t,r.t);aiDraw();aiEnd();if(!sos)aiType(m);
+  $('ai-l').textContent='Answer: '+(r.t||'Please talk to someone now. Tele MANAS, 14416, is free, day and night.').replace(/\*\*/g,'')}
+/* a ready answer is there at once. It appears line after line, so the eye can follow */
+function aiType(m){const b=[...$('ai-bd').querySelectorAll('.am>[data-live]')].pop();if(calm||!b||!m.t)return;[...b.querySelectorAll(':scope>p,li')].forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,delay:90*i,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'}))}
+function aiReset(){aiCtl?.abort();aiCtl=null;aiM=[];aiSeen=null;aiEdit=false;$('ai-i').value='';aiGrow();$('ai').hidden=true;$('ai-b').setAttribute('aria-expanded','false');$('ai-bd').replaceChildren()}
 const aiGrow=()=>{const i=$('ai-i');i.style.height='auto';if(i.value)i.style.height=Math.min(132,i.scrollHeight+3)+'px'};
 const aiShut=()=>{$('ai').hidden=true;$('ai-b').setAttribute('aria-expanded','false')};
 function aiOpen(o){
@@ -2815,7 +2878,37 @@ addEventListener('hashchange',()=>{$('ai-b').classList.remove('away','hi');if(!/
 function aiHint(){try{if(LOCKED||aiS().o||!$('v-home').classList.contains('on')||sessionStorage.getItem('fdr:hi'))return;if($('intro')){setTimeout(aiHint,1500);return}sessionStorage.setItem('fdr:hi','1');$('ai-b').classList.add('hi');setTimeout(()=>$('ai-b').classList.remove('hi'),8000)}catch(e){}}setTimeout(aiHint,1200);
 /* on a phone the chat follows the part of the screen that the keyboard leaves free */
 if(window.visualViewport){const f=()=>{const v=visualViewport,s=$('ai').style;s.setProperty('--vh',v.height+'px');s.setProperty('--vt',v.offsetTop+'px')};visualViewport.addEventListener('resize',f);visualViewport.addEventListener('scroll',f)}
-const aiReady=()=>[],aiAskLive=()=>{};
+/* ================================ the real AI, on the website ================================
+   It runs at Cloudflare behind a small service of our own (fundora-ai). What goes there: the question, the last messages of this chat, the six details
+   typed for it, and a checked note from Fundora's own answers. No name, no email, no spends, no goals. Nothing of it is kept.
+   For people aged 18 and over who are logged in and have seen the note about it. Everyone else gets the ready answers */
+const AIURL='https://fundora-ai.fundora-app.workers.dev/ask',AIOWN=/^(left|spent|goals|networth)$/;AIF=1;
+const aiReady=()=>rdPick().map(rdQ),aiWait=()=>'Thinking';
+/* ready questions that are pressed, and questions about the own entries, are answered right here: at once, and without sending anything */
+const aiWants=(r,sos,own)=>!own&&!sos&&!AIOWN.test(r.id||'')&&!(r.free&&!r.near)&&!!AU&&AU.vf&&navigator.onLine!==false;
+/* a checked answer of our own goes along as a note, so sums and facts are right. Amounts that were not typed for the chat stay here */
+const aiNote=r=>r.id&&!r.near&&r.t&&(aiD().i!=null||!r.t.includes('₹'))?r.t.replace(/\*\*/g,'').slice(0,1500):'';
+async function aiAskLive(t,sos,r){
+  const past=[];for(let i=0;i+1<aiM.length;i+=2)if(aiM[i+1].t&&!aiM[i+1].sos&&!AIOWN.test(aiM[i+1].id||''))past.push({r:'u',t:aiM[i].t},{r:'a',t:aiM[i+1].t.slice(0,900)});
+  const m={r:'a',t:'',st:'wait',ai:1},d=aiD();aiM.push({r:'u',t},m);$('ai-i').value='';aiGrow();const ctl=aiCtl=new AbortController();if(matchMedia('(pointer:coarse)').matches)$('ai-i').blur();aiDraw();aiEnd();
+  const mine=()=>aiM.includes(m),call=async()=>fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await tok()},body:JSON.stringify({q:t,h:past.slice(-6),d:{a:d.a,w:d.w,i:d.i,e:d.e,s:d.s,g:d.g},n:aiNote(r)}),signal:ctl.signal,credentials:'omit',cache:'no-store',redirect:'error'});
+  let left=null,late=setTimeout(()=>ctl.abort('late'),40000);
+  try{
+    let q=await call();if(q.status===429){const e=await q.json().catch(()=>({}));if(e.e==='empty'){left=0;throw fail('EMPTY')}await new Promise(f=>setTimeout(f,1400));q=await call()}
+    if(q.status===401){await tok(true);q=await call()}if(!q.ok||!q.body)throw fail('AI_'+q.status);
+    const rd=q.body.getReader(),D=new TextDecoder();let buf='',live=null;
+    for(;;){const{done,value}=await rd.read();if(done)break;buf+=D.decode(value,{stream:true});let i;
+      while((i=buf.indexOf('\n\n'))>=0){const x=jp(buf.slice(0,i).replace(/^data: /,''));buf=buf.slice(i+2);if(!isObj(x))continue;if(typeof x.left==='number')left=x.left;if(x.cut)m.no='The answer was cut short. Ask for a part of it.';if(typeof x.t!=='string'||!mine())continue;
+        m.t+=x.t;if(m.st==='wait'){m.st='on';aiDraw();live=null}live=live&&live.isConnected?live:[...$('ai-bd').querySelectorAll('[data-live]')].pop();if(live)aiText(live,m.t)}}
+    if(!m.t.trim())throw fail('AI_NONE');m.st='ok'}
+  catch(e){
+    if(mine()){
+      if(ctl.signal.aborted&&ctl.signal.reason!=='late'){m.st='end';m.no='Stopped.';if(m.t)aiSpend(t,m.t);else{$('ai-i').value=t;aiM.splice(aiM.indexOf(m)-1,2)}}
+      else if(left===0)aiM.splice(aiM.indexOf(m)-1,2);
+      else if(m.t.trim()){m.st='end';m.no='The internet broke off here. Ask again for the rest.'}
+      /* the AI does not answer: our own answer takes its place */
+      else{Object.assign(m,r,{st:'ok',ai:0},r.near?{t:'The AI is taking a short break. Ask again in a few minutes, or pick one of these:'}:{no:'The AI is taking a short break, so this is one of our ready answers.'});if(!r.free)aiSpend(t,r.t);if(e&&e.code&&/^AI_/.test(e.code))oops('code',{code:e.code},'chat')}}}
+  finally{clearTimeout(late);if(aiCtl===ctl)aiCtl=null;if(left!=null)aiSet(Math.min(aiLeft(),left));if(mine())$('ai-l').textContent=m.t?'Answer: '+m.t.replace(/\*\*/g,''):m.no||'';const b=$('ai-bd'),y=b.scrollTop;aiDraw();if(!b.contains(document.activeElement)||document.activeElement===b)b.scrollTop=y;if(y<4)aiEnd()}}
 
 
 /* ---------- PIN lock: opening, setting, changing, locking by itself ---------- */
@@ -2886,6 +2979,8 @@ let AU=null;
 const inside=()=>!!AU&&!AU.st,fail=c=>Object.assign(new Error(c),{code:c});
 function auLoad(){const a=LOCKED?null:LS.get('acc');AU=a&&typeof a==='object'&&typeof a.uid==='string'&&a.uid?a:null;if(inside())FIRST=false}
 function auSave(){AU?LS.set('acc',AU):LS.del('acc')}
+/* problems on our side are told to the team, see watch.js */
+const oops=(k,e,w)=>{if(self.fdNote)fdNote(k,e,w)};
 const claims=t=>{try{return JSON.parse(new TextDecoder().decode(b2u(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))))||{}}catch(e){return {}}};
 /* every message to Google goes through here. It carries no address of the page and no cookies */
 async function net(url,body,o={}){
@@ -2996,9 +3091,9 @@ async function syRun(keep){
       if(/^(FAILED_PRECONDITION|ALREADY_EXISTS|ABORTED|NOT_FOUND)$/.test(e.code)){syPl=true;await new Promise(r=>setTimeout(r,150+Math.random()*300*i));continue}
       if(!/^(PERMISSION_DENIED|INVALID_ARGUMENT)$/.test(e.code))throw e;
       if(claims(AU.it).email_verified!==true){await tok(true);if(claims(AU.it).email_verified!==true){AU.vf=false;auSave();vBar();return}continue}
-      if(ids.length===1){syBad.add(ids[0]);continue}for(const id of ids)try{await syPush([id])}catch(x){if(!/^(PERMISSION_DENIED|INVALID_ARGUMENT)$/.test(x.code))throw x;syBad.add(id)}}}};
+      if(ids.length===1){syBad.add(ids[0]);oops('save',{code:'REFUSED'},'entry');continue}for(const id of ids)try{await syPush([id])}catch(x){if(!/^(PERMISSION_DENIED|INVALID_ARGUMENT)$/.test(x.code))throw x;syBad.add(id);oops('save',{code:'REFUSED'},'entry')}}}};
   try{await(navigator.locks?navigator.locks.request('fundora-save',work):work());syBack=0;if(syBad.size)st='part';await syLine(keep)}
-  catch(e){st=e.code==='NET'?'off':'err';syBack=Math.min(3e5,(syBack||4e3)*2)}
+  catch(e){st=e.code==='NET'?'off':'err';if(inside())oops('save',e,'sync');syBack=Math.min(3e5,(syBack||4e3)*2)}
   finally{syOn=false}
   if(!inside()||SYX)return;if(!AU.vf)return syShow('mail');syShow(st);if(syIds().length)sySoon(syBack||400);else if(st==='ok')setTimeout(askNote,700)}
 addEventListener('online',()=>{syPl=true;sySoon(300)});addEventListener('offline',()=>{if(inside()&&AU.vf)syShow('off')});
@@ -3007,7 +3102,7 @@ document.addEventListener('visibilitychange',()=>{if(!inside())return;if(documen
 addEventListener('storage',e=>{if(e.key==='fundora:pic'&&!VM&&!LOCKED)return picUI();if(e.key!=='fundora:acc'||VM||LOCKED)return;const n=jp(e.newValue);if(!n||!AU||n.uid!==AU.uid||(n.st||'')!==(AU.st||''))return location.reload();AU=n;vBar()});
 
 /* ---------- the login page ---------- */
-let wasHere=!!rawGet('fdr:had'),LM=wasHere?'in':'up',NEXT='',GB=null,lgBusy=false,lgAll=false,vfAt=0;
+let wasHere=!!rawGet('fdr:had'),LM=wasHere?'in':'up',NEXT='',GB=null,CD=null,lgBusy=false,lgAll=false,vfAt=0;
 const MAILRE=/^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;.]{2,}$/,finger=matchMedia('(pointer:coarse)').matches;
 const SS={get(k){try{return jp(sessionStorage.getItem('fdr:'+k))}catch(e){return null}},set(k,v){try{v==null?sessionStorage.removeItem('fdr:'+k):sessionStorage.setItem('fdr:'+k,JSON.stringify(v))}catch(e){}}};
 /* the address Google sends people back to: only Fundora's own */
@@ -3015,9 +3110,9 @@ const HOME=()=>{const h=location.origin+location.pathname.replace(/[^/]*$/,'');r
 /* Gmail often puts our emails in spam. For a Gmail address Google itself can say that it is theirs, so no email is needed */
 const GMR=/@(gmail|googlemail)\.com$/i,inApp=()=>{const ua=navigator.userAgent;return/Instagram/.test(ua)?'Instagram':/FBAN|FBAV/.test(ua)?'Facebook':/Snapchat/.test(ua)?'Snapchat':/LinkedInApp/.test(ua)?'LinkedIn':/; wv\)|Line\/|MicroMessenger/.test(ua)||(/iPhone|iPad/.test(ua)&&/AppleWebKit/.test(ua)&&!/Safari\//.test(ua))?'this app':''};
 const gUse=em=>GMR.test(em||'')&&!!HOME()&&!inApp(),gWay=()=>!!AU&&gUse(AU.em),mailed=()=>!!AU&&(!gWay()||!!AU.ms);
-const BADLOG='That email or password is not right. If you joined with Google, press Continue with Google.';
-const LTX={EMAIL_EXISTS:'This email already has an account. Log in here, or reset the password.',INVALID_LOGIN_CREDENTIALS:BADLOG,INVALID_PASSWORD:BADLOG,EMAIL_NOT_FOUND:BADLOG,INVALID_EMAIL:'Write your full email, like name@gmail.com.',USER_DISABLED:'This account is switched off. Write to '+FMAIL+'.',TOO_MANY_ATTEMPTS_TRY_LATER:'Too many tries. Wait a few minutes, then try again.',WEAK_PASSWORD:'Use at least 8 characters for the password.',PASSWORD_DOES_NOT_MEET_REQUIREMENTS:'Use at least 8 characters for the password.',OPERATION_NOT_ALLOWED:'This way to log in is switched off right now.',QUOTA_EXCEEDED:'Fundora has sent too many emails today. Please try again tomorrow.',RESOURCE_EXHAUSTED:'Fundora is very busy right now. Please try again later.',NET:'No answer from the internet. Check your connection and try again.',OTHER:'That is a different account. Choose the one you are logged in with.',FEDERATED_USER_ID_ALREADY_LINKED:'That Google account is already used by another Fundora account.'};
-const ltx=e=>LTX[e&&e.code]||'Something went wrong. Please try again in a minute.';
+const OLDL='This link is too old, or it was used already.',BADLOG='That email or password is not right. If you joined with Google, press Continue with Google.';
+const LTX={EMAIL_EXISTS:'This email already has an account. Log in here, or reset the password.',INVALID_LOGIN_CREDENTIALS:BADLOG,INVALID_PASSWORD:BADLOG,EMAIL_NOT_FOUND:BADLOG,INVALID_EMAIL:'Write your full email, like name@gmail.com.',USER_DISABLED:'This account is switched off. Write to '+FMAIL+'.',TOO_MANY_ATTEMPTS_TRY_LATER:'Too many tries. Wait a few minutes, then try again.',WEAK_PASSWORD:'Use at least 8 characters for the password.',PASSWORD_DOES_NOT_MEET_REQUIREMENTS:'Use at least 8 characters for the password.',OPERATION_NOT_ALLOWED:'This way to log in is switched off right now.',QUOTA_EXCEEDED:'Fundora has sent too many emails today. Please try again tomorrow.',RESOURCE_EXHAUSTED:'Fundora is very busy right now. Please try again later.',NET:'No answer from the internet. Check your connection and try again.',OTHER:'That is a different account. Choose the one you are logged in with.',EXPIRED_OOB_CODE:OLDL,INVALID_OOB_CODE:OLDL,FEDERATED_USER_ID_ALREADY_LINKED:'That Google account is already used by another Fundora account.'};
+const ltx=e=>{const t=LTX[e&&e.code];if(!t||/^(OPERATION_NOT_ALLOWED|QUOTA_EXCEEDED|RESOURCE_EXHAUSTED)$/.test(e.code))oops('login',e,'login '+LM);return t||'Something went wrong. Please try again in a minute.'};
 const ageBad=(a,g)=>!(a>=1&&a<=100)?['Write your age in years, like 21.','a']:a<13?['You need to be 13 or older to have an account.','a']:a<18&&!g?['Under 18? Ask your parent or guardian, then tick the box.','gd']:null;
 const clName=v=>v.replace(/[<>\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim().slice(0,24);
 /* how easy a password is to guess. Length counts most */
@@ -3030,22 +3125,23 @@ function pwInfo(w,em='',n=''){
 
 /* which page may open: without an account only the welcome page and this one */
 function gate(h){
+  if(/^(v|pw)=[\w-]{20,400}$/.test(h)){location.reload();return 'login'} /* a link from an email, opened in a tab where Fundora is open already */
   if(LOCKED)return h;const to=x=>{history.replaceState(null,'',location.pathname+'#'+x);return x};if(h==='signin')h=to('login');
   if(h==='privacy'){setTimeout(()=>{if(!$('pvd').open)$('pvd').showModal()},0);h=inside()?to('home'):to('welcome')}
-  if(inside())return h==='login'?to('home'):h;
+  if(inside())return h==='login'&&!(CD&&CD.k==='pw')?to('home'):h;
   if(h==='login'||(h==='welcome'))return h;if(!h&&!AU)return 'welcome';if(h&&VIEWS.includes(h))NEXT=h;return to('login')}
 /* the parts of the page that belong to a logged-in person */
 function outUI(){
   const on=inside(),b=$('h-me');document.documentElement.classList.toggle('out',!on);if(!on)return;
   const n=(DEMO?DEMO.P:P).name||AU.em||'?';b.firstChild.textContent=([...String(n).trim()][0]||'?').toUpperCase();b.title=SYT[sySt]||'Your account: '+AU.em;picUI();vBar()}
 const lgE=(i,t)=>{$(i).textContent=t||''},lgX=(t,ok)=>{lgE('lg-mx',t);$('lg-mx').toggleAttribute('data-ok',!!ok)};
-const LMT={in:['Log in','Log in'],up:['Create your free account','Create account'],new:['One last step','Open Fundora'],forgot:['Reset your password','Send the link'],sent:['Check your email',''],again:['Log in again','Log in'],mail:['Confirm your email',''],load:['Opening your account','']};
+const LMT={in:['Log in','Log in'],up:['Create your free account','Create account'],new:['One last step','Open Fundora'],forgot:['Reset your password','Send the link'],sent:['Check your email',''],again:['Log in again','Log in'],mail:['Confirm your email',''],newpw:['Choose a new password','Save and log in'],load:['Opening your account','']};
 function lgMode(m,err){
-  const typed=LM!==m;LM=m;const em=AU?AU.em:$('lg-e').value.trim();$('lg-h').textContent=LMT[m][0];$('lg-b').textContent=LMT[m][1];
+  const typed=LM!==m;LM=m;const nu=m==='newpw',em=nu?CD.em:AU?AU.em:$('lg-e').value.trim();if(nu)$('lg-e').value=em;$('lg-wl').textContent=nu?'New password':'Password';$('lg-h').textContent=LMT[m][0];$('lg-b').textContent=LMT[m][1];
   document.querySelectorAll('#v-login [data-m]').forEach(e=>e.hidden=!e.dataset.m.split(' ').includes(m));$('lgf').hidden=['mail','load','sent'].includes(m);
-  $('lg-p').textContent=m==='up'?'₹0. No card and no bank login.':m==='new'?'You are logged in as '+em+'.':m==='forgot'?'Write your email. We send you a link to choose a new password.':m==='sent'?'If '+em+' has an account, the link is on its way. It can take a few minutes. Look in the spam folder too.'+(gUse(em)?' With Gmail you can also go back and press Continue with Google. Then you need no password.':''):m==='again'?'You were logged out to keep '+em+' safe. Your entries are still on this device.':'';
+  $('lg-p').textContent=nu?'For '+em+'.':m==='up'?'₹0. No card and no bank login.':m==='new'?'You are logged in as '+em+'.':m==='forgot'?'Write your email. We send you a link to choose a new password.':m==='sent'?'If '+em+' has an account, the link is on its way. It can take two minutes. Look in the spam folder too.'+(gUse(em)?' With Gmail you can also go back and press Continue with Google. Then you need no password.':''):m==='again'?'You were logged out to keep '+em+' safe. Your entries are still on this device.':'';
   if(m==='again'){const pw=AU&&AU.pv==='password';$('lg-gw').hidden=pw&&!gWay();$('lgf').hidden=!pw}
-  $('lg-w').autocomplete=m==='up'?'new-password':'current-password';$('lg-e').autocomplete=m==='up'?'email':'username';if(typed)$('lg-w').value='';
+  $('lg-w').autocomplete=m==='up'||nu?'new-password':'current-password';$('lg-e').autocomplete=m==='up'?'email':'username';if(typed)$('lg-w').value='';
   if(m==='mail')lgMail();lgE('lg-x',$('lgf').hidden?'':err);lgE('lg-mx');lgE('lg-lx',m==='load'?err:'');$('lg-lr').hidden=!(m==='load'&&err);$('lg-c').toggleAttribute('data-err',m==='load'&&!!err);if(err&&m==='again'&&$('lgf').hidden)$('lg-p').textContent=err;
   if((m==='new'||m==='up')&&!$('lg-n').value){const o=LS.get('old')?.p||(AU?null:LS.get('p'));if(o){$('lg-n').value=clName(String(o.name||''));if(o.age>=13&&o.age<=100)$('lg-a').value=o.age}}
   lgAge();lgSt();lgGm();lgCity();if(typed&&!finger&&$('v-login').classList.contains('on')&&!$('lgf').hidden)[...$('lgf').querySelectorAll('input:not([type=checkbox])')].find(e=>e.offsetParent&&!e.value)?.focus()}
@@ -3054,17 +3150,19 @@ function lgGm(){const k=LM==='up'?'You use Gmail, so one press is enough: no pas
 /* the page that asks to confirm the email. With Gmail an email goes out only when someone asks for it */
 function lgMail(){
   const g=gWay(),m=mailed(),b=document.createElement('b');b.textContent=AU?AU.em:'';
-  $('lg-mt').replaceChildren(...(g&&!m?['Is ',b,' yours? Google can confirm it with one press. You need no email for it.']:['We sent a link to ',b,g?'. Gmail often puts it in the spam folder. Google can also confirm it with one press.':'. Press the link, then come back here.']));
+  $('lg-mt').replaceChildren(...(g&&!m?['Is ',b,' yours? Google can confirm it with one press. You need no email for it.']:['We sent a link to ',b,g?(AU.mg?'. It can take two minutes.':'. Gmail often puts it in the spam folder.')+' Google can also confirm it with one press.':'. It can take two minutes. Press the link, then come back here.']));
+  $('lg-sb').textContent=AU&&AU.mg?'Open the email "Confirm your email for Fundora". It comes from '+FMAIL+'.':'Open the email "Verify your email for Fundora". It comes from noreply@fundoraai.firebaseapp.com.';
   for(const[i,on]of[['lg-mg',g],['lg-mor',g],['lg-mo',m],['lg-ms',!m],['lg-sp',m],['lg-mr',m],['lg-sl',!!AU&&GMR.test(AU.em)&&!finger]])$(i).hidden=!on}
 function lgAge(){const a=Math.round(+$('lg-a').value);$('lg-gl').hidden=!((LM==='up'||LM==='new')&&a>=13&&a<18)}
 function lgSt(){const q=pwInfo($('lg-w').value,$('lg-e').value,$('lg-n').value),e=$('lg-st');e.textContent=q.t;e.dataset.s=q.s;return q}
 /* the city beside the form: each box that is filled switches some lights on, and the tall tower shows how strong the password is */
 function lgCity(){
-  const s=$('lg-cty');if(!$('v-login').classList.contains('on'))return;const up=LM==='up'||LM==='new',a=+$('lg-a').value,on={prot:up&&!!$('lg-n').value.trim(),track:up&&a>=13&&a<=100,goal:MAILRE.test($('lg-e').value.trim())||!!(AU&&AU.em)},w=LM==='up'?pwInfo($('lg-w').value,$('lg-e').value,$('lg-n').value).s:0;
+  const s=$('lg-cty');if(!$('v-login').classList.contains('on'))return;const up=LM==='up'||LM==='new',a=+$('lg-a').value,on={prot:up&&!!$('lg-n').value.trim(),track:up&&a>=13&&a<=100,goal:MAILRE.test($('lg-e').value.trim())||!!(AU&&AU.em)},w=LM==='up'||LM==='newpw'?pwInfo($('lg-w').value,$('lg-e').value,$('lg-n').value).s:0;
   drawCity(s,Object.fromEntries(CITY.map(([k,f])=>{const m=f.reduce((x,y)=>x+y,0);return[k,{n:'',m,p:lgAll?m:k==='save'?Math.round(m*w/4):on[k]?m:0}]})),{u:innerWidth<700?16:25,seed:5,ride:1,role:false,lit:d=>lgAll||parseD(d).getDate()%3===0})}
 new ResizeObserver(()=>lgCity()).observe($('lg-cty'));
 /* called when the login page opens */
 function lgShow(){
+  if(CD)return lgMode(CD.em?'newpw':'load');
   if(AU)lgMode(AU.st==='new'?'new':AU.st==='out'?'again':LM==='mail'&&!AU.st?'mail':'load');else if(!['in','up','forgot'].includes(LM))lgMode(wasHere?'in':'up');else lgMode(LM);
   const app=inApp(),no=app||!HOME();
   $('lg-g').disabled=!!no;$('lg-ia').hidden=!no;if(no)$('lg-ia').textContent=app?`Google login does not open inside ${app}. Open this page in Chrome or Safari, or use your email.`:'Google login works only on Fundora\'s own address. Use your email here.'}
@@ -3106,6 +3204,18 @@ async function gGo(why){
   location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+q)}
 /* back from Google: the answer stands behind the # of the address and is taken out of it at once */
 {const h=location.hash.slice(1);if(/(^|&)state=/.test(h)&&/(^|&)(id_token|error)=/.test(h)){const q=new URLSearchParams(h),g=SS.get('g');SS.set('g',null);history.replaceState(null,'',location.pathname+'#login');GB={g,tk:q.get('id_token')||'',no:q.get('error')||'',ok:!!g&&q.get('state')===g.s&&Date.now()-g.t<36e5};LM='load'}}
+/* the links in our own emails: #v= confirms the address, #pw= lets its owner choose a new password. The code is taken out of the address at once and is never kept */
+{const q=/^#(v|pw)=([\w-]{20,400})$/.exec(location.hash);if(q){CD={k:q[1],c:q[2],em:''};history.replaceState(null,'',location.pathname+'#login');LM='load'}}
+async function cdBack(){
+  const{k,c}=CD,show=(m,t,ok)=>{if(m!==LM||!$('v-login').classList.contains('on')){LM=m;location.hash='#login'}lgMode(m,ok?'':t);if(ok)$('lg-p').textContent=t};
+  if(k==='pw'){lgMode('load');try{const r=await idt('resetPassword',{oobCode:c});CD.em=r.email||'';lgMode('newpw')}catch(e){CD=null;show(AU?'again':'forgot',ltx(e)+(OLDL===LTX[e.code]?' Write your email, and we send you a new one.':''))}return}
+  let em='',x='';if(!inside())lgMode('load');try{em=(await idt('update',{oobCode:c})).email||''}catch(e){x=ltx(e)}CD=null;
+  if(inside()){if(!AU.vf&&await vCheck()){if($('v-login').classList.contains('on'))lights();return}if(AU.vf){syRun();if(!x&&em&&em!==AU.em)toast('The email '+em+' is confirmed.')}else toast(x||'That was the email of another account.');return}
+  if(AU)return lgShow();if(em)$('lg-e').value=em;show('in',x||'Your email is confirmed. Now log in.',!x)}
+/* the new password goes straight to Google. All other phones and computers are logged out by it */
+async function newPw(w){
+  try{await idt('resetPassword',{oobCode:CD.c,newPassword:w})}catch(e){if(/OOB_CODE/.test(e.code))CD=null;throw e}
+  const em=CD.em;CD=null;try{await enter(await idt('signInWithPassword',{email:em,password:w,returnSecureToken:true}),'password');toast('Your new password is saved.')}catch(e){if(AU&&AU.st==='load')throw e;lgMode('in');$('lg-e').value=em;$('lg-p').textContent='Your new password is saved. Now log in with it.'}}
 async function gBack(){
   const {g,tk,no,ok}=GB;GB=null;const m=AU?(AU.st==='out'?'again':'load'):g&&g.y==='in'?'in':'up',stay=t=>{if(inside()){location.hash='#home';toast(t)}else lgMode(m,t)};
   if(g){NEXT=g.x||'';if(g.nm)$('lg-n').value=clName(String(g.nm));if(g.ag)$('lg-a').value=g.ag;if(g.w){$('w-inc').value=g.w;wMoved=true}}
@@ -3121,7 +3231,7 @@ async function gBack(){
     if(g.y==='ok'&&inside()){Object.assign(AU,{rt:j.refreshToken,it:j.idToken,ex:Date.now()+(+j.expiresIn||3600)*1000,at:Date.now(),vf:claims(j.idToken).email_verified===true,pv:'google'});delete AU.ms;auSave();LM='in';outUI();syPl=true;syRun();return toast('Your email is confirmed. Next time, press Continue with Google.')}
     await enter(j,'google')}
   catch(e){lgMode(AU?'load':m,ltx(e))}}
-const gStart=(why,say)=>{if(lgBusy)return;lgWait(true);gGo(why).catch(()=>{lgWait(false);say('Your browser blocks what Google login needs. Use your email here.')})};
+const gStart=(why,say)=>{if(lgBusy)return;lgWait(true);gGo(why).catch(()=>{lgWait(false);oops('login',{code:'NOSTORE'},'google');say('Your browser blocks what Google login needs. Use your email here.')})};
 $('lg-g').addEventListener('click',()=>gStart(LM==='again'?'again':LM==='in'?'in':'up',t=>lgE('lg-x',t)));$('lg-gk').addEventListener('click',()=>gStart(LM==='forgot'?'in':'up',t=>lgE('lg-x',t)));$('lg-mg').addEventListener('click',()=>gStart('ok',lgX));$('vb-g').addEventListener('click',()=>gStart('ok',toast));
 addEventListener('pageshow',e=>{if(e.persisted&&lgBusy)lgWait(false)});
 
@@ -3133,17 +3243,18 @@ $('lgf').addEventListener('submit',async e=>{
   e.preventDefault();if(lgBusy)return;const m=LM,n=clName($('lg-n').value),a=Math.round(+$('lg-a').value),g=$('lg-gd').checked,em=$('lg-e').value.trim().toLowerCase(),w=$('lg-w').value,no=(t,f)=>{lgE('lg-x',t);$('lg-'+f).focus()};
   if(m==='up'||m==='new'){if(!n)return no('Write your name.','n');const q=ageBad(a,g);if(q){lgAge();return no(...q)}}
   if(['in','up','forgot'].includes(m)&&!MAILRE.test(em))return no(LTX.INVALID_EMAIL,'e');
-  if(m==='up'){const q=pwInfo(w,em,n);if(q.s<2)return no(q.s?q.t:'Use at least 8 characters for the password.','w')}
+  if(m==='up'||m==='newpw'){const q=pwInfo(w,em,n);if(q.s<2)return no(q.s?q.t:'Use at least 8 characters for the password.','w')}
   if((m==='in'||m==='again')&&!w)return no('Write your password.','w');
   lgWait(true);let err='';
   try{
-    if(m==='forgot'){try{await idt('sendOobCode',{requestType:'PASSWORD_RESET',email:em,...(HOME()?{continueUrl:HOME()}:{})})}catch(x){if(x.code!=='EMAIL_NOT_FOUND')throw x}lgMode('sent')}
+    if(m==='forgot'){await rSend(em);lgMode('sent')}
+    else if(m==='newpw')await newPw(w)
     else if(m==='new'){setMe({n,a,g});lights()}
     else if(m==='up'){await enter(await idt('signUp',{email:em,password:w,returnSecureToken:true}),'password',{n,a,g});lgMode('mail');if(!gWay())vSend().catch(x=>lgE('lg-mx',ltx(x)))}
     else await enter(await idt('signInWithPassword',{email:m==='again'?AU.em:em,password:w,returnSecureToken:true}),'password')}
-  catch(x){err=ltx(x);if(x.code==='EMAIL_EXISTS'){lgWait(false);const k=$('lg-w').value;lgMode('in',err);$('lg-w').value=k;return}if(AU&&AU.st==='load'){lgWait(false);return lgMode('load',err)}}
+  catch(x){err=ltx(x);if(m==='newpw'&&!CD){lgWait(false);return lgMode(AU?'again':'forgot',err)}if(x.code==='EMAIL_EXISTS'){lgWait(false);const k=$('lg-w').value;lgMode('in',err);$('lg-w').value=k;return}if(AU&&AU.st==='load'){lgWait(false);return lgMode('load',err)}}
   lgWait(false);if(err){lgE('lg-x',err);if(!finger)$('lg-w').select?.()}});
-document.addEventListener('click',e=>{const t=e.target.closest?.('[data-lm],[data-pv]');if(!t||lgBusy)return;if(t.dataset.lm)lgMode(t.dataset.lm);else $('pvd').showModal()});
+document.addEventListener('click',e=>{const t=e.target.closest?.('[data-lm],[data-pv]');if(!t||lgBusy)return;if(t.dataset.lm){const c=CD;CD=null;if(c&&inside())location.hash='#home';else lgMode(t.dataset.lm)}else $('pvd').showModal()});
 $('h-in').addEventListener('click',()=>{if(!AU)LM='in'});
 $('lg-lr').addEventListener('click',async()=>{if(lgBusy||!AU)return;lgMode('load');lgWait(true);let x='';try{await opened()}catch(e){x=ltx(e)}lgWait(false);if(x&&AU)lgMode('load',x)});
 /* "use another account": an account that never got a name is removed again, so nothing empty stays behind */
@@ -3158,12 +3269,21 @@ async function logOut(){
   if(Object.keys(syGet().b).length)return loAsk();leave('out')}
 
 /* ---------- confirming the email ---------- */
-async function vSend(){if(Date.now()-vfAt<45e3)throw fail('SOON');await idt('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:await tok(),...(HOME()?{continueUrl:HOME()}:{})});vfAt=Date.now();if(AU){AU.ms=vfAt;auSave();vBar();if(LM==='mail')lgMail()}}
+/* our own Gmail sends the emails, because the ones from Google's service often land in spam. A small script looks at a waiting list once a minute.
+   When it has not looked for 5 minutes, or its emails for today are used up, Google's service sends them, like before */
+const byGmail=async k=>{try{const f=(await net(FS+'/live/mail',null,{ms:6000})).fields;return Date.now()-Date.parse(f.t.timestampValue)<3e5&&+f.n.integerValue>0&&+f[k].integerValue>0}catch(e){return false}};
+const wish=(id,k,e)=>({update:{name:FN+'/post/'+id,fields:{k:{stringValue:k},e:{stringValue:e},m:{integerValue:'0'}}},updateTransforms:[{fieldPath:'t',setToServerValue:'REQUEST_TIME'}]});
+async function rSend(em){
+  if(await byGmail('r'))for(let i=0;i<4;i++)try{return await net(FS+':commit',{writes:[{...wish('r_'+Math.floor(Date.now()/864e5)+'_'+String(Math.floor(Math.random()*60)).padStart(2,'0'),'r',em),currentDocument:{exists:false}}]})}catch(e){if(!/^(ALREADY_EXISTS|PERMISSION_DENIED|FAILED_PRECONDITION)$/.test(e.code))break}
+  try{await idt('sendOobCode',{requestType:'PASSWORD_RESET',email:em,...(HOME()?{continueUrl:HOME()}:{})})}catch(x){if(x.code!=='EMAIL_NOT_FOUND')throw x}}
+async function vSend(){
+  if(Date.now()-vfAt<6e4)throw fail('SOON');let own=await byGmail('n');if(own)try{await fs(':commit',{writes:[wish(AU.uid,'v',AU.em)]})}catch(e){own=false}
+  if(!own)await idt('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:await tok(),...(HOME()?{continueUrl:HOME()}:{})});vfAt=Date.now();if(AU){AU.ms=vfAt;AU.mg=own?1:0;auSave();vBar();if(LM==='mail')lgMail()}}
 async function vCheck(){
   if(!AU||AU.st)return false;if(AU.vf)return true;const j=await tok().then(t=>idt('lookup',{idToken:t})).catch(()=>null);if(!AU||!j?.users?.[0]?.emailVerified)return false;
   try{await tok(true)}catch(e){return false}AU.vf=true;auSave();vBar();toast('Your email is confirmed.');if(LM==='mail'&&$('v-login').classList.contains('on'))lights();else syRun();return true}
 function vBar(){const on=inside()&&!AU.vf;$('vbar').hidden=!on;if(!on)return;const g=gWay(),m=mailed();$('vb-t').textContent=g&&!m?'Google can do it with one press for ':g?'Press Confirm with Google, or the link we sent to ':'Press the link we sent to ';$('vb-e').textContent=AU.em;$('vb-g').hidden=!g;$('vb-ok').hidden=!m;$('vb-re').textContent=m?'Send it again':'Send me a link instead'}
-const vAgain=async say=>{try{await vSend();say('Sent. Look in your inbox and in the spam folder.',1)}catch(e){say(e.code==='SOON'?'We just sent it. Please wait a minute.':ltx(e))}},vAsk=async say=>{if(!await vCheck())say('Not confirmed yet. Press the link in the email first.')};
+const vAgain=async say=>{try{await vSend();say(AU&&AU.mg?'It is on its way and comes within two minutes.':'Sent. Look in your inbox and in the spam folder.',1)}catch(e){say(e.code==='SOON'?'We just sent it. Please wait a minute.':ltx(e))}},vAsk=async say=>{if(!await vCheck())say('Not confirmed yet. Press the link in the email first.')};
 $('lg-mo').addEventListener('click',()=>vAsk(lgX));for(const i of['lg-mr','lg-ms'])$(i).addEventListener('click',()=>vAgain(lgX));$('lg-mh').addEventListener('click',lights);$('vb-ok').addEventListener('click',()=>vAsk(toast));$('vb-re').addEventListener('click',()=>vAgain(toast));
 $('lg-mw').addEventListener('click',async()=>{if(lgBusy)return;lgWait(true);let x='';try{await idt('delete',{idToken:await tok()})}catch(e){x=ltx(e)}lgWait(false);if(x)return lgE('lg-mx',x);const q={n:P.name,a:P.age,g:!!P.gu,o:LS.get('old')};freshAll();['own','acc'].forEach(k=>LS.del(k));AU=null;vfAt=0;lgMode('up');$('lg-n').value=q.n;$('lg-a').value=q.a;$('lg-gd').checked=q.g;lgAge();lgCity();$('lg-e').focus()});
 setInterval(()=>{if(!document.hidden&&LM==='mail'&&mailed()&&inside()&&!AU.vf&&$('v-login').classList.contains('on')&&Date.now()-AU.at<9e5)vCheck()},6000);
@@ -3184,7 +3304,7 @@ function meShow(){const n=(DEMO?DEMO.P:P).name||'';$('me-i').firstChild.textCont
 $('h-me').addEventListener('click',()=>{if(!inside())return;meShow();$('med').showModal()});
 $('med').addEventListener('click',async e=>{
   const b=e.target.closest('[data-me]');if(!b)return;const k=b.dataset.me;if(k==='nophoto'){LS.del('pic');picUI();$('me-ph').focus();return toast('Your photo is removed.')}$('med').close();if(k==='photo')$('ph-f').click();else if(k==='name')openStart(false);else if(k==='lock')openPin();else if(k==='priv')$('pvd').showModal();else if(k==='out')logOut();else if(k==='erase')erOpen();
-  else try{await idt('sendOobCode',{requestType:'PASSWORD_RESET',email:AU.em,...(HOME()?{continueUrl:HOME()}:{})});toast('We sent a link to '+AU.em+'. After you change the password, log in again.')}catch(x){toast(ltx(x))}});
+  else try{await rSend(AU.em);toast('A link is on its way to '+AU.em+'. It can take two minutes.')}catch(x){toast(ltx(x))}});
 /* ---------- the photo in the corner. It lives in this browser only: it is not part of the plan, so it never goes to the account ---------- */
 const PICRE=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/,myPic=()=>{const v=LS.get('pic');return typeof v==='string'&&v.length<3e5&&PICRE.test(v)?v:''};
 function picUI(){const v=inside()?myPic():'';for(const i of['h-pic','me-pic']){const e=$(i);if(!v)e.removeAttribute('src');else if(e.getAttribute('src')!==v)e.src=v;e.hidden=!v}$('me-ph').textContent=v?'Change photo':'Add a photo';$('me-px').hidden=!v}
@@ -3226,7 +3346,7 @@ async function eraseSite(){
 const BYE={out:'You are logged out.',erased:'Your data and your account are erased.',gone:'This account was closed, so its copy on this device is deleted.'};
 auLoad();
 function siteStart(){
-  const b=SS.get('bye');if(b){SS.set('bye',null);if(BYE[b])toast(BYE[b])}outUI();if(LOCKED)return;if(GB)return void gBack();if(!AU)return;
+  const b=SS.get('bye');if(b){SS.set('bye',null);if(BYE[b])toast(BYE[b])}outUI();if(LOCKED)return;if(GB)return void gBack();if(CD)return void cdBack().then(()=>{if(inside()){syShow(AU.vf?'busy':'mail');syRun()}});if(!AU)return;
   if(AU.st==='new'||AU.st==='load'){lgMode('load');opened().catch(e=>{if(AU)lgMode('load',ltx(e))});return}
   if(inside()){syShow(AU.vf?'busy':'mail');syRun();if(LS.get('old'))setTimeout(askOld,900);if(!AU.vf)vCheck()}}
 /* ---------- the line about this person in the team's list of clients. It goes out only after they have seen the note about it (P.pn). Under 18 it holds no amounts ---------- */
@@ -3239,7 +3359,7 @@ async function syLine(keep){
     const em=claims(await tok()).email||'',age=Math.round(+P.age||0),f={name:{stringValue:String(P.name||'').trim().slice(0,60)||'-'},email:{stringValue:em},age:{integerValue:String(age)},at:{timestampValue:clAt},c:{integerValue:String(PNV)},...(age>=18?{s:{stringValue:canon(lineNow())}}:{})},t=JSON.stringify(f);
     if(syGet().l===t||!AU||AU.uid!==uid)return;
     await fs(':commit',{writes:[{update:{name:FN+'/clients/'+uid,fields:f},updateTransforms:[{fieldPath:'u',setToServerValue:'REQUEST_TIME'}]}]},{keep:keep===true});const z=syGet();z.l=t;syPut(z)}
-  catch(e){if(/^(PERMISSION_DENIED|INVALID_ARGUMENT)$/.test(e.code))clOff=true}} /* the person's own saving never waits for this */
+  catch(e){if(/^(PERMISSION_DENIED|INVALID_ARGUMENT)$/.test(e.code)){clOff=true;oops('save',e,'line')}}} /* the person's own saving never waits for this */
 /* people who joined before the team had its own portal are told about it once */
 let ntOn=false,ntT;
 function askNote(){clearTimeout(ntT);if(ntOn||DEMO||LOCKED||!inside()||!AU.vf||P.pn>=PNV)return;
