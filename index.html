@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-07KwYhXWyt0zPrKxwEhSTD2q7K+BJHFYlnnncXsIR/U=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-owUfctqa8Qo/mpCGB1mQjCUZYU5KY96ZXh2c+j1Ug3Q=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-9zwTc28uJ35o1aSvi3NisjGfzIu0cj6tsiDexs09y9k=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-gHpiXtkea9mYvhF9sS/wrANW/6dNz63/WXQyJcdVjzw=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-owUfctqa8Qo/mpCGB1mQjCUZYU5KY96ZXh2c+j1Ug3Q=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-ptqSxYt4BRFtHUsmkeJrMY/IwIHRJff1UnVIs7/9/Kw=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -21,7 +21,7 @@ const USUAL=new Set('a an and are as at be been before after but by can can\'t c
 function plainWords(t,own){
   return String(t==null?'':t).slice(0,500).replace(/\S*:\/\/\S*/g,'…').replace(/[A-Za-z_$][\w$]*(?:'t|'s)?|\d+(?:[.,:]\d+)*|[^\x20-\x7e]|["'`]/g,w=>/^\d/.test(w)?'#':/^[A-Za-z_$]/.test(w)?(USUAL.has(w.toLowerCase())||own(w)?w:'…'):/["'`]/.test(w)?"'":'…')
     .replace(/…(?:[\s'#.,:;()_-]*…)+/g,'…').replace(/\s+/g,' ').trim().slice(0,160)}
-const VER='2026-12-28.2044',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
+const VER='2026-12-28.2150',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
 const get=()=>{try{const v=JSON.parse(localStorage.getItem('fdr:bug'));return v&&Array.isArray(v.s)&&Array.isArray(v.q)?v:{d:0,s:[],q:[]}}catch(e){return ram}},put=v=>{ram=v;try{localStorage.setItem('fdr:bug',JSON.stringify(v))}catch(e){}},day=()=>Math.floor(Date.now()/864e5);
 let ram={d:0,s:[],q:[]},own=null,tm=0,busy=false;
 const mine=w=>{if(!own)own=new Set([].concat(...[...document.scripts].map(s=>s.textContent.match(/[A-Za-z_$][\w$]*/g)||[])));return own.has(w)};
@@ -64,7 +64,7 @@ addEventListener('load',()=>{if(get().q.length)setTimeout(send,4000);
   setTimeout(()=>{const n=performance.getEntriesByType('navigation')[0],t=self.fdT||(n?n.loadEventEnd-n.startTime:0);if(shown&&t>9000)note('slow',{code:t>25e3?'SLOW_25':t>15e3?'SLOW_15':'SLOW_9'},'opening')},300);
   setTimeout(()=>{if(!document.querySelector('.view.on')&&!document.getElementById('intro'))note('code',{code:'BLANK'},'start')},12000)})
 })()</script>
-<meta name="fundora-version" content="2026-12-28.2044">
+<meta name="fundora-version" content="2026-12-28.2150">
 <meta name="description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score.">
 <meta property="og:title" content="Fundora"><meta property="og:description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -501,10 +501,15 @@ button.lk{border:0;background:none;padding:9px 3px;margin:-9px -3px;font:inherit
 .sus{margin:0;display:grid;gap:2px}.sus b{font-size:clamp(24px,4vw,32px);line-height:1.15}.sus span{color:var(--soft)}
 .sul{list-style:none;margin:0;padding:0;max-height:min(46vh,420px);overflow:auto;border-top:1px solid var(--line)}.sul li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(82px,auto);gap:6px 14px;align-items:center;padding:8px 4px 8px 2px;border-bottom:1px solid var(--line)}.suc{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:400;cursor:pointer}.suc input{flex:none;width:22px;height:22px;accent-color:var(--coral)}.suc span{min-width:0;display:grid}.suc b{font-weight:600;overflow-wrap:anywhere}.suc small{color:var(--soft);font-size:13px}.sul select{min-height:40px;max-width:170px;padding:4px 30px 4px 10px;font-size:14px}.sua{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.sul li:has(input:not(:checked)) :is(.suc span,select,.sua){opacity:.45}
 @media(max-width:560px){.sul li{grid-template-columns:minmax(0,1fr) auto}.sul select{grid-column:1;grid-row:2;justify-self:start;margin-left:34px}.sua{grid-column:2;grid-row:1}}
-/* ---------- help, waiting list, companies ---------- */
+/* ---------- help and the waiting list ---------- */
 label.ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;margin:0;padding:13px 14px;border-radius:12px;background:var(--note);font-weight:400;font-size:15px;line-height:1.45;cursor:pointer}label.ck[hidden]{display:none}.ck input{width:22px!important;height:22px!important;min-height:0!important;margin:0;padding:0;accent-color:var(--coral)}
 .hlc{list-style:none;margin:22px 0;padding:0;display:grid;gap:16px}.hlc li{display:grid;gap:2px}.hlc a{color:inherit;text-underline-offset:4px;overflow-wrap:anywhere}.hlf_{display:grid;gap:14px;align-content:start}.hlf_.sent>:not(.prk),.prc.sent>:not(h3,.prn,.prk){display:none}.prk{margin:0;font-size:18px;font-weight:600;line-height:1.45;outline:0}
-.w10p{margin-top:14px}.prs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px;margin-top:28px;align-items:start}.prc{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2.6vw,32px)}.prc h3{margin:0;font-size:24px}.prn{margin:0;color:var(--soft)}.prn b{font-size:36px;color:var(--ink);letter-spacing:-.02em}.prc fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}.prc legend{font-weight:600;padding:0;margin-bottom:8px}.prc .btn{justify-self:start}.prc .small{margin:0}.prc .g2{gap:14px}
+.wl .w10>.w10p{margin-top:16px}.prs{display:grid;grid-template-columns:minmax(0,1fr);margin-top:28px}
+/* on a wide screen the question stands on the left and the box on the right */
+@media(min-width:900px){.w10{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);column-gap:clamp(40px,6vw,96px);grid-template-rows:auto 1fr;align-items:start}.w10>.prs{grid-column:2;grid-row:1/span 2;margin-top:0}}
+.prc{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2.6vw,32px)}.prc h3{margin:0;font-size:24px}.prn{margin:0;color:var(--soft)}.prn b{font-size:36px;color:var(--ink);letter-spacing:-.02em}.prc fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}.prc legend{font-weight:600;padding:0;margin-bottom:8px}.prc .btn{justify-self:start}.prc .small{margin:0}.prc .g2{gap:14px}
+/* the evening reminder belongs to the pages with the own money, not to the welcome page and not to the login */
+body:has(:is(#v-welcome,#v-signin,#v-start).on) #nightbar{display:none!important}
 </style>
 <section class="view" id="v-home"><div class="dash">
   <div class="dhead">
@@ -1141,13 +1146,10 @@ body:has(#v-welcome.on) :is(#connect,#fab,#sc-b,#sync){display:none!important}
   </div></div></section></div>
   <div class="w5"><div class="hlf" data-hl="padlock"></div><div class="wtx"><h2>No bank login. No PIN. No OTP from your bank.</h2><p>You type your spends or paste a message. <span data-acc="yes">They are saved in your browser, or in your private Claude account when that is available.</span><span data-acc="no">They are saved in your own free account, and you can erase them whenever you like.</span></p><p><span data-acc="yes">The Fundora team sees your records only if you switch sharing on.</span><span data-acc="no">Your financial data is private and encrypted. Our team can only view an entry if you explicitly share it with support. The <button type="button" class="lk" data-pv>privacy note</button> tells you exactly what we keep.</span></p></div></div>
   <div class="w10" id="plus">
-    <h2>Fundora is free. What should come next?</h2><p class="w10p">We are testing two ideas. Tell us if you want one. You pay nothing now.</p>
+    <h2>Fundora is free. What should come next?</h2><p class="w10p">We are testing one idea. Tell us if you want it. You pay nothing now.</p>
     <div class="prs">
       <form class="prc" id="pw-f" novalidate><h3>Fundora Plus</h3><p class="prn"><b>₹999</b> a year, early-bird price</p><fieldset><legend>What should it do for you?</legend><label class="ck"><input type="checkbox" value="statements"><span>Read my statements by itself every month</span></label><label class="ck"><input type="checkbox" value="tax"><span>Check my tax and PF once a year</span></label><label class="ck"><input type="checkbox" value="person"><span>Let me ask a real person</span></label></fieldset>
         <div><label for="pw-e">Your email</label><input id="pw-e" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="100"></div><p class="err" id="pw-x" role="alert"></p><button class="btn coral" type="submit">Join the waiting list</button><p class="small">Fundora Plus does not exist yet. We write to you once, if we build it. No card, no payment.</p><p class="prk" id="pw-k" tabindex="-1" hidden></p></form>
-      <form class="prc" id="phf" novalidate><h3>For companies</h3><p class="prn">Give Fundora to your freshers</p><p style="margin:0">Your new joiners learn to handle their first salary: in-hand pay, PF, tax and rent. You never see what they enter.</p>
-        <div class="g2"><div><label for="ph-nm">Your name</label><input id="ph-nm" type="text" autocomplete="name" maxlength="60"></div><div><label for="ph-co">Company</label><input id="ph-co" type="text" autocomplete="organization" maxlength="80"></div></div><div><label for="ph-e">Work email</label><input id="ph-e" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="100"></div><div><label for="ph-no">New joiners a year</label><select id="ph-no"><option>Up to 20</option><option>21 to 100</option><option>101 to 500</option><option>More than 500</option></select></div>
-        <p class="err" id="ph-x" role="alert"></p><button class="btn coral" type="submit">Ask for details</button><p class="prk" id="ph-k" tabindex="-1" hidden></p></form>
     </div>
   </div>
   <div class="w6"><h2>Good to know</h2><div>
@@ -3626,7 +3628,7 @@ $('su-f').addEventListener('change',e=>suTake(e.target.files[0]));$('su-2').addE
 for(const k of['dragenter','dragover'])$('su-z').addEventListener(k,e=>{e.preventDefault();$('su-z').classList.add('dr')});for(const k of['dragleave','drop'])$('su-z').addEventListener(k,e=>{e.preventDefault();$('su-z').classList.remove('dr')});$('su-z').addEventListener('drop',e=>suTake(e.dataTransfer?.files?.[0]));
 $('sud').addEventListener('close',()=>{suBusy++;suG=[];suF=null;$('su-l').replaceChildren();$('su-pw').value=''});
 document.addEventListener('click',e=>{if(e.target.closest('[data-su]'))suOpen()});
-/* ---------- messages to the team: help, the waiting list, companies ---------- */
+/* ---------- messages to the team: help and the waiting list ---------- */
 /* box is set where messages can really be sent. In the preview nothing goes out */
 let box=async()=>{throw Object.assign(new Error('PREVIEW'),{code:'PREVIEW'})};
 const EM_=/^[^\s<>@"',;]{1,64}@[^\s<>@"',;]{2,80}\.[a-z]{2,24}$/i,BX={PREVIEW:'This is only a preview, so nothing is sent.',FULL:'There are too many messages today. Please write to hellofundora2@gmail.com.',NET:'No answer from the internet. Check your connection and try again.'},okAt=performance.now();
@@ -3642,7 +3644,6 @@ const boxTxt=(v,n)=>String(v||'').replace(/[<>\u0000-\u0009\u000b-\u001f\u200b-\
 boxForm('hf','hf-x','hf-k',no=>{const t=$('hf-t').value,e=$('hf-e').value.trim(),m=boxTxt($('hf-m').value,1000);return !t?no('Choose what it is about.','hf-t'):!EM_.test(e)?no('Write your full email, so that we can answer.','hf-e'):m.length<5?no('Write a few words about it.','hf-m'):/(?:\d[ -]?){12,19}|\b(otp|pin|cvv|password)( is|:| =)? ?\d{3,8}\b/i.test(m)?no('Please take the card number, PIN or OTP out of your message.','hf-m'):{k:'help',n:myName(),e,x:m,o:t,share:!$('hf-sl').hidden&&$('hf-s').checked}},v=>`Thank you. Your message is with us. We answer to ${v.e}.`);
 $('hf-m').addEventListener('input',e=>{$('hf-c').textContent=e.target.value.length+'/1000'});
 boxForm('pw-f','pw-x','pw-k',no=>{const e=$('pw-e').value.trim(),o=[...$('pw-f').querySelectorAll('[type=checkbox]:checked')].map(c=>c.value).join(', ');return EM_.test(e)?{k:'wait',n:myName(),e,x:'',o:o||'nothing chosen'}:no('Write your full email, like name@gmail.com.','pw-e')},v=>`You are on the list. We write to ${v.e} once, if we build it.`);
-boxForm('phf','ph-x','ph-k',no=>{const n=boxTxt($('ph-nm').value,60),c=boxTxt($('ph-co').value,80),e=$('ph-e').value.trim();return !n?no('Write your name.','ph-nm'):!c?no('Write the name of your company.','ph-co'):!EM_.test(e)?no('Write your work email.','ph-e'):{k:'hr',n,e,x:'',o:c+' | '+$('ph-no').value}},v=>`Thank you. We write to ${v.e}.`);
 /* the client ID: a short code of its own for every client. Both websites work it out from the account number, which exists only once,
    so it is always the same for the same person and nothing has to be saved for it */
 const cidOf=u=>{let h=0xcbf29ce484222325n,s='';for(const c of String(u||''))h=((h^BigInt(c.codePointAt(0)))*0x100000001b3n)&0xffffffffffffffffn;h^=h>>31n;for(let i=0;i<10;i++){s+='0123456789ABCDEFGHJKMNPQRSTVWXYZ'[Number(h&31n)];h>>=5n}return 'CL-'+s.slice(0,5)+'-'+s.slice(5)};
@@ -3946,7 +3947,7 @@ function loAsk(){$('lo-t').textContent=AU&&!AU.vf&&AU.st!=='out'?`Your email is 
 $('lo-go').addEventListener('click',()=>leave('out'));
 async function logOut(){
   if(Object.keys(syGet().b).length&&AU.vf&&navigator.onLine!==false){toast('Saving your last entries…');for(let i=0;i<40&&syOn;i++)await new Promise(r=>setTimeout(r,250));syBad.clear();await syRun()}
-  if(Object.keys(syGet().b).length)return loAsk();tmKeep();if(tmOn())await Promise.race([syLine(true),new Promise(r=>setTimeout(r,1200))]);leave('out')}
+  if(Object.keys(syGet().b).length)return loAsk();tmKeep();if(tmOn())await Promise.race([syLine('bye'),new Promise(r=>setTimeout(r,1200))]);leave('out')}
 
 /* ---------- confirming the email ---------- */
 /* our own Gmail sends the emails, because the ones from Google's service often land in spam. A small script looks at a waiting list once a minute.
@@ -4045,24 +4046,30 @@ function tmLess(d){const v=tmGet();for(const k in d)if(!((v.d[k]=(v.d[k]||0)-d[k
 async function tmLoad(){
   let d=null;try{d=await fs('/clients/'+AU.uid)}catch(e){if(e.code!=='NOT_FOUND')throw e}const s=jp(d?.fields?.s?.stringValue||''),t=isObj(s)&&isObj(s.tu)?s.tu:{},w=tmGet().w;
   tmB={at:d?d.updateTime:'',a:num(t.a,0,1e10,0),d:tmDays(t.d)};if(isObj(w)&&w.a===tmB.a)tmLess(w.d)} /* our last message did arrive, only the answer got lost */
-/* every two minutes of use the line goes out again. That also tells the team that this person is here right now */
-let lnAt=-1e9;setInterval(()=>{tmTick();if(tmS>=15)tmKeep();if(!syOn&&!document.hidden&&tmOn()&&Date.now()-tmU<9e4&&performance.now()-lnAt>115e3)syLine('beat')},15000);
+/* is this person here right now? That means: the website is open. On a computer also while another tab or window is in front, for half an hour after the last use. On a phone it ends
+   when the page goes away, because a phone stops the page then. The time above is counted only in front and in use, as before */
+const PC_=matchMedia('(hover:hover) and (pointer:fine)');let tmBye=false,lnUp=false,lnAt=-1e9;
+const tmHere=()=>!tmBye&&Date.now()-tmU<18e5&&(!document.hidden||PC_.matches);
+/* the line goes out again every two minutes of use, and every four while the page is only open. That tells the team that this person is here. When it is over, it says so once */
+setInterval(()=>{tmTick();if(tmS>=15)tmKeep();if(syOn||!tmOn())return;const ago=performance.now()-lnAt;if(tmHere()?ago>(!document.hidden&&Date.now()-tmU<9e4?115e3:225e3):lnUp)syLine('beat')},15000);
+addEventListener('pageshow',()=>{tmBye=false});addEventListener('pagehide',()=>{tmBye=true;tmKeep();if(!syOn&&tmOn())syLine('bye')});
 
+/* keep: 'beat' a sign of life, true: the page may be gone in a moment, 'bye': it is over */
 let lnOn=false,lnMore=false;
 async function syLine(keep){
-  if(clOff||!clAt||DEMO||LOCKED||SYX||!inside()||!AU.vf||!grown()||!(P.pn>=2)||syIds().length)return;if(lnOn){lnMore=true;return}const uid=AU.uid,on=tmOn(),me=()=>AU&&AU.uid===uid&&!SYX;tmKeep();lnOn=true;
+  if(clOff||!clAt||DEMO||LOCKED||SYX||!inside()||!AU.vf||!grown()||!(P.pn>=2)||syIds().length)return;if(lnOn){lnMore=true;return}const uid=AU.uid,on=tmOn(),me=()=>AU&&AU.uid===uid&&!SYX,last=keep===true||keep==='bye';tmKeep();lnOn=true;
   const work=async()=>{
-    const em=claims(await tok()).email||'',age=Math.round(+P.age||0),s={...(P.nt?{nt:1}:{}),...(on?{on:keep===true||document.hidden?0:1}:{})},f={name:{stringValue:String(P.name||'').trim().slice(0,60)||'-'},email:{stringValue:em},age:{integerValue:String(age)},at:{timestampValue:clAt},c:{integerValue:String(Math.min(PNV,P.pn))}},t=JSON.stringify([f,s]);
+    const em=claims(await tok()).email||'',age=Math.round(+P.age||0),s={...(P.nt?{nt:1}:{}),...(on?{on:keep==='bye'||!tmHere()?0:1}:{})},f={name:{stringValue:String(P.name||'').trim().slice(0,60)||'-'},email:{stringValue:em},age:{integerValue:String(age)},at:{timestampValue:clAt},c:{integerValue:String(Math.min(PNV,P.pn))}},t=JSON.stringify([f,s]);
     for(let i=0;me();i++){
       if(on&&!tmB){await tmLoad();if(!me())return}
-      const un=on?tmGet().d:{},n=tmSum(un);if(syGet().l===t&&keep!=='beat'&&n<(keep===true?30:290))return;
+      const un=on?tmGet().d:{},n=tmSum(un);if(syGet().l===t&&keep!=='beat'&&n<(last?30:290))return;
       /* the time is added to what the account holds now. If another phone wrote meanwhile, the account says no, and we look again */
       let tu=null;if(on){const d={...tmB.d};for(const k in un)d[k]=(d[k]||0)+un[k];tu={a:tmB.a+n,d:tmDays(d)};if(n)LS.set('tm',{u:uid,d:un,w:{a:tu.a,d:un}})}
-      let r;try{r=await fs(':commit',{writes:[{update:{name:FN+'/clients/'+uid,fields:{...f,s:{stringValue:canon(tu?{...s,tu}:s)}}},updateTransforms:[{fieldPath:'u',setToServerValue:'REQUEST_TIME'}],...(on?{currentDocument:tmB.at?{updateTime:tmB.at}:{exists:false}}:{})}]},{keep:keep===true})}
-      catch(e){if(on&&i<3&&/^(FAILED_PRECONDITION|ALREADY_EXISTS|NOT_FOUND|ABORTED)$/.test(e.code)&&me()){const v=tmGet();delete v.w;LS.set('tm',v);tmB=null;continue}throw e}
-      if(!me())return;const z=syGet();z.l=t;syPut(z);lnAt=performance.now();if(on){tmB={at:r.writeResults[0].updateTime||r.commitTime,...tu};tmLess(un)}return}};
+      let r;try{r=await fs(':commit',{writes:[{update:{name:FN+'/clients/'+uid,fields:{...f,s:{stringValue:canon(tu?{...s,tu}:s)}}},updateTransforms:[{fieldPath:'u',setToServerValue:'REQUEST_TIME'}],...(on?{currentDocument:tmB.at?{updateTime:tmB.at}:{exists:false}}:{})}]},{keep:last})}
+      catch(e){if(on&&i<3&&/^(FAILED_PRECONDITION|ALREADY_EXISTS|NOT_FOUND|ABORTED)$/.test(e.code)&&me()){const v=tmGet();delete v.w;LS.set('tm',v);tmB=null;continue}/* maybe it did arrive, and only the answer is lost: next time we look first (tmLoad) */tmB=null;throw e}
+      if(!me())return;const z=syGet();z.l=t;syPut(z);lnAt=performance.now();lnUp=s.on===1;if(on){tmB={at:r.writeResults[0].updateTime||r.commitTime,...tu};tmLess(un)}return}};
   /* one tab at a time. When the page is closing there is no time to wait for that */
-  try{await(keep!==true&&navigator.locks?navigator.locks.request('fundora-line',work):work())}
+  try{await(!last&&navigator.locks?navigator.locks.request('fundora-line',work):work())}
   catch(e){if(/^(PERMISSION_DENIED|INVALID_ARGUMENT)$/.test(e.code)){clOff=true;oops('save',e,'line')}}finally{lnOn=false;if(lnMore){lnMore=false;syLine()}}} /* the person's own saving never waits for this */
 document.addEventListener('visibilitychange',()=>{if(document.hidden){tmKeep();if(!syOn&&tmOn())syLine(true)}else{tmT=performance.now();tmU=Date.now();if(!syOn&&tmOn())syLine()}});
 /* the switch in the account window */
@@ -4086,8 +4093,8 @@ function shOpen(){$('sh-x').textContent='';$('shd').showModal();shUI();shLoad()}
 for(const[i,on]of[['sh-y',true],['sh-n',false]])$(i).addEventListener('click',async()=>{
   if(shBusy||!inside())return;const x=$('sh-x');x.textContent='';if(!AU.vf)return x.textContent='Confirm your email first. Until then your entries are only on this device.';for(const b of['sh-y','sh-n'])$(b).disabled=true;
   try{await shSet(on);$('shd').close();toast(on?'Shared with support until '+shDay()+'.':'Sharing has ended. Our team can not open your entries any more.')}catch(e){x.textContent=LTX[e.code]||'Something went wrong. Please try again in a minute.';if(!LTX[e.code])oops('save',e,'share')}for(const b of['sh-y','sh-n'])$(b).disabled=false});
-/* ---------- messages to the team: help, the waiting list, companies. They go into a letter box that only the team can open. There is room for 60 of a kind on one day ---------- */
-const BXN={help:60,wait:60,hr:40};
+/* ---------- messages to the team: help and the waiting list. They go into a letter box that only the team can open. There is room for 60 of a kind on one day ---------- */
+const BXN={help:60,wait:60};
 box=async(k,v)=>{
   if(navigator.onLine===false)throw fail('NET');const on=inside()&&AU.vf&&!DEMO,S=(x,n)=>({stringValue:String(x||'').slice(0,n)}),day=Math.floor(Date.now()/864e5),f={n:S(v.n,60),e:S(v.e,100),o:S(v.o,160),x:S(v.x,1000),u:S(on?AU.uid:'',128),s:{integerValue:'0'},m:{integerValue:'0'}},had=new Set();
   if(v.share&&on)await shSet(true); /* first the yes, then the message, so that support finds the entries open */
