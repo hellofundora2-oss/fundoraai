@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-gHpiXtkea9mYvhF9sS/wrANW/6dNz63/WXQyJcdVjzw=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-owUfctqa8Qo/mpCGB1mQjCUZYU5KY96ZXh2c+j1Ug3Q=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-ptqSxYt4BRFtHUsmkeJrMY/IwIHRJff1UnVIs7/9/Kw=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-G+344piCIUlzThCIib+g5N4ENa4Ci99GfuVt4aQ/s44=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LB3whWB2eOF9KaJSP+m7zlFvqlf8w+VoBFFR49JZx6Q=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-Yb1goFvXUK7ZqySKzD+2hSZo0yMDduNHXvPhvcHrCvI=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -21,7 +21,7 @@ const USUAL=new Set('a an and are as at be been before after but by can can\'t c
 function plainWords(t,own){
   return String(t==null?'':t).slice(0,500).replace(/\S*:\/\/\S*/g,'…').replace(/[A-Za-z_$][\w$]*(?:'t|'s)?|\d+(?:[.,:]\d+)*|[^\x20-\x7e]|["'`]/g,w=>/^\d/.test(w)?'#':/^[A-Za-z_$]/.test(w)?(USUAL.has(w.toLowerCase())||own(w)?w:'…'):/["'`]/.test(w)?"'":'…')
     .replace(/…(?:[\s'#.,:;()_-]*…)+/g,'…').replace(/\s+/g,' ').trim().slice(0,160)}
-const VER='2026-12-28.2150',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
+const VER='2026-12-28.2159',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
 const get=()=>{try{const v=JSON.parse(localStorage.getItem('fdr:bug'));return v&&Array.isArray(v.s)&&Array.isArray(v.q)?v:{d:0,s:[],q:[]}}catch(e){return ram}},put=v=>{ram=v;try{localStorage.setItem('fdr:bug',JSON.stringify(v))}catch(e){}},day=()=>Math.floor(Date.now()/864e5);
 let ram={d:0,s:[],q:[]},own=null,tm=0,busy=false;
 const mine=w=>{if(!own)own=new Set([].concat(...[...document.scripts].map(s=>s.textContent.match(/[A-Za-z_$][\w$]*/g)||[])));return own.has(w)};
@@ -64,7 +64,7 @@ addEventListener('load',()=>{if(get().q.length)setTimeout(send,4000);
   setTimeout(()=>{const n=performance.getEntriesByType('navigation')[0],t=self.fdT||(n?n.loadEventEnd-n.startTime:0);if(shown&&t>9000)note('slow',{code:t>25e3?'SLOW_25':t>15e3?'SLOW_15':'SLOW_9'},'opening')},300);
   setTimeout(()=>{if(!document.querySelector('.view.on')&&!document.getElementById('intro'))note('code',{code:'BLANK'},'start')},12000)})
 })()</script>
-<meta name="fundora-version" content="2026-12-28.2150">
+<meta name="fundora-version" content="2026-12-28.2159">
 <meta name="description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score.">
 <meta property="og:title" content="Fundora"><meta property="og:description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -193,7 +193,7 @@ header{position:sticky;top:0;z-index:5;background:var(--head);border-bottom:1px 
 #isnd{position:fixed;left:50%;bottom:max(34px,calc(env(safe-area-inset-bottom) + 18px));z-index:10000;transform:translateX(-50%);display:flex;align-items:center;gap:9px;min-height:46px;padding:8px 20px 8px 16px;border-radius:999px;border:1px solid rgba(190,232,228,.42);background:rgba(16,38,57,.6);color:#D5EFEC;font:600 16px Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;animation:isn .4s ease-out both}#isnd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#isnd:focus-visible{outline:3px solid #2ED3A8;outline-offset:3px}@keyframes isn{from{opacity:0}}
 </style>
 <svg viewBox="284 288 2726 642"><defs><linearGradient id="flgi" gradientUnits="userSpaceOnUse" x1="0" y1="288" x2="0" y2="930"><stop offset="0" stop-color="#00868c"/><stop offset=".55" stop-color="#00757a"/><stop offset="1" stop-color="#005557"/></linearGradient></defs><g fill="url(#flgi)"><g transform="translate(905 0)"><path class="l" style="animation-delay:2.55s" fill-rule="evenodd" d="M0 522H100V830H230V522H330V930H70L0 860Z"/></g><g transform="translate(1277 0)"><path class="l" style="animation-delay:2.66s" fill-rule="evenodd" d="M0 930V522H260L330 592V930H230V622H100V930Z"/></g><g transform="translate(1649 0)"><path class="l" style="animation-delay:2.77s" fill-rule="evenodd" d="M330 288V930H70L0 860V592L70 522H230V378ZM100 622V830H230V622Z"/></g><g transform="translate(2021 0)"><path class="l" style="animation-delay:2.88s" fill-rule="evenodd" d="M70 522H330V860L260 930H0V592ZM100 622V830H230V622Z"/></g><g transform="translate(2393 0)"><path class="l" style="animation-delay:2.99s" fill-rule="evenodd" d="M0 930V592L70 522H290L227 622H100V930Z"/></g><g transform="translate(2680 0)"><path class="l" style="animation-delay:3.10s" fill-rule="evenodd" d="M56 522H260L330 592V930H70L0 860V750L64 686H230V608H0ZM100 766V846H230V766Z"/></g><g class="mk"><path class="i" d="M284 707 396 607V930H284Z"/><path class="i i2" d="M438 562 550 461V930H438Z"/><path class="i i3" d="M592 390 694 288H991L921 401H704V522H884L816 634H704V930H592Z"/></g></g></svg>
-<script>(()=>{const i=document.getElementById('intro');let T=0,C=null,V=null,B=null,H=null;
+<script>(()=>{const I=document.getElementById('intro'),P=I.cloneNode(true),A=window.AudioContext||window.webkitAudioContext,still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;P.querySelector('script').remove();
 /* the sound of the opening: one deep, calm tone, two seconds long. The owner chose it out of six (28 Dec, number 6; the others are in snd/). The browser makes it itself, so
    there is no file to load. Browsers keep a website silent until the visitor has clicked or tapped once: where that is so, a small button on the opening plays it again with sound */
 const tune=(c,t)=>{
@@ -210,21 +210,30 @@ const tune=(c,t)=>{
   [[130.81,1],[196,1],[261.63,.9],[392,.7],[523.25,.4]].forEach(([f,a],k)=>[-7,-2,3,8].forEach((d,j)=>{const e=c.createGain();e.gain.value=a*.051;osc(f,'sawtooth',d,.04,2.26).connect(e);side(e,(j-1.5)*.45*(k%2?1:-1)).connect(lp)}));
   [[1046.5,.034,-.5],[1568,.022,.5],[2093,.012,0]].forEach(([f,a,p])=>{const g=c.createGain(),m=c.createGain(),r=c.createGain();line(g.gain,[[.64,0],[1.24,a],[2.24,0]]);m.gain.value=.35;osc(3.3+f/2000,'sine',0,.64,2.28).connect(m);m.connect(r.gain);osc(f,'sine',0,.64,2.28).connect(r);r.connect(g);send(side(g,p),1.1)});
   return out};
+/* one opening. i: the picture, logo: somebody has clicked the logo at the top and wants to see and hear it once more */
+const show=(i,logo)=>{let T=0,C=null,V=null,B=null,H=null;
 /* the opening ends, by itself or because the visitor clicked: the picture goes, the button goes, and a sound that still plays fades out at once */
-const x=()=>{clearTimeout(T);i.remove();if(B)B.remove();if(V&&C&&C.state==='running')V.gain.setTargetAtTime(0,C.currentTime,.05);if(C){const c=C;C=null;setTimeout(()=>{try{const q=c.close();if(q)q.catch(()=>{})}catch(e){}},V?1800:0)}},
+const x=()=>{clearTimeout(T);removeEventListener('keydown',x);i.remove();if(B)B.remove();if(V&&C&&C.state==='running')V.gain.setTargetAtTime(0,C.currentTime,.05);if(C){const c=C;C=null;setTimeout(()=>{try{const q=c.close();if(q)q.catch(()=>{})}catch(e){}},V?1800:0)}if(logo)document.dispatchEvent(new Event('fdin'))},
   play=()=>{V=tune(C,C.currentTime+.03)},L=()=>!self.fdT,end=()=>{const q=()=>{T=L()?setTimeout(q,500):void x()};clearTimeout(T);T=setTimeout(q,6000);if(H)document.removeEventListener('fdup',H);H=null;const a=i.getAnimations?.()[0],t0=performance.now();if(a&&L()){const d=a.effect.getTiming().delay;a.pause();H=()=>{a.currentTime=Math.min(d,performance.now()-t0);a.play()};document.addEventListener('fdup',H,{once:true})}},
   /* once more from the start, this time with sound */
   again=()=>{const s=i.querySelector('svg');s.replaceWith(s.cloneNode(true));i.style.animation='none';i.getBoundingClientRect();i.style.animation='';end();play()};
-if(/^#m(anage|queries|clients|logins|reports|sec|team)$/.test(location.hash))return x();let fast=false;
-try{if(sessionStorage.getItem('fdr:intro')){fast=true;i.classList.add('fast')}sessionStorage.setItem('fdr:intro','1')}catch(e){}
+let fast=false;if(!logo){if(/^#m(anage|queries|clients|logins|reports|sec|team)$/.test(location.hash))return x();
+  try{if(sessionStorage.getItem('fdr:intro')){fast=true;i.classList.add('fast')}sessionStorage.setItem('fdr:intro','1')}catch(e){}}
 i.addEventListener('click',x);addEventListener('keydown',x,{once:true});i.addEventListener('animationend',e=>{if(e.target===i)x()});end();
-/* the sound belongs to the first opening only, not to the short one after a reload, and never to a tab in the background or to people who want no motion */
-const A=window.AudioContext||window.webkitAudioContext;if(fast||!A||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-try{C=new A();const r=C.resume();if(r)r.catch(()=>{})}catch(e){C=null;return}
+/* the sound belongs to the first opening and to the logo, not to the short one after a reload, and never to a tab in the background or to people who want no motion */
+if(fast||!A||document.hidden||still())return;let r;
+try{C=new A();r=C.resume();if(r)r.catch(()=>{})}catch(e){C=null;return}
+/* a click on the logo is enough for the browser to let the sound out */
+if(logo){const s=()=>{if(C&&i.isConnected&&!V)play()};r?r.then(s,()=>{}):s();return}
 setTimeout(()=>{if(!i.isConnected||!C)return;if(C.state==='running')return play();
   const N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg'),p=document.createElementNS(N,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d','M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11');s.append(p);
   B=document.createElement('button');B.type='button';B.id='isnd';B.append(s,'Play with sound');document.body.append(B);
-  B.addEventListener('click',()=>{if(!C)return;B.remove();B=null;const r=C.resume();r?r.then(()=>{if(C&&i.isConnected)again()}).catch(()=>{}):again()})},130)})()</script>
+  B.addEventListener('click',()=>{if(!C)return;B.remove();B=null;const r=C.resume();r?r.then(()=>{if(C&&i.isConnected)again()}).catch(()=>{}):again()})},130)};
+show(I);
+/* the logo at the top: the whole opening again, with the sound, and then the welcome page from its start. fdon: it begins, fdin: it is over (scene.js, pages.js) */
+document.addEventListener('click',e=>{
+  if(!e.target.closest||!e.target.closest('header.cp a.logo')||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||still()||document.getElementById('intro'))return;
+  const n=P.cloneNode(true);document.dispatchEvent(new Event('fdon'));document.body.prepend(n);if(location.hash==='#welcome')scrollTo({top:0,behavior:'instant'});show(n,true)})})()</script>
 </div>
 <canvas id="bg-a" aria-hidden="true"></canvas><canvas id="bg-d" aria-hidden="true"></canvas>
 <style>
@@ -2623,7 +2632,9 @@ function snInit(){
     SN.L=[...w.querySelectorAll('h1,h2')].filter(h=>!two.includes(h)).map(h=>({h,e:h,sc:h.closest('.scn')})).concat({h:two[0],e:two[0],at:two[0],sc:two[0].closest('.scn')},{h:two[1],e:two[1].firstElementChild,at:two[0],sc:two[0].closest('.scn')},{h:two[1],e:two[1].querySelector('b'),at:two[1].querySelector('b'),sc:two[1].closest('.sx')});
     SN.L.forEach(i=>{i.m=SN.L.filter(o=>o.h===i.h);i.at=i.at||i.h;i.z=0;i.v=0;i.sx=i.sc&&(i.sc.matches('.sx')?[i.sc,i.sc]:[i.sc.querySelector('.sx'),i.sc.querySelector('.sx:last-child')]);snCut(i);snDraw(i)});
     addEventListener('scroll',snAsk,{passive:true});const io=new IntersectionObserver(snAsk);SN.L.forEach(i=>io.observe(i.h));
-    if($('intro')){const mo=new MutationObserver(()=>{if(!$('intro')){mo.disconnect();snAsk()}});mo.observe(document.body,{childList:true})}}
+    if($('intro')){const mo=new MutationObserver(()=>{if(!$('intro')){mo.disconnect();snAsk()}});mo.observe(document.body,{childList:true})}
+    /* the logo plays the opening again: the big words wait behind it, and come in when it is over, as at the first time */
+    document.addEventListener('fdon',()=>SN.L.forEach(i=>{i.z=i.v=0;snDraw(i)}));document.addEventListener('fdin',snAsk)}
   else SN.L.forEach(snDraw);snAsk()}
 const snAsk=()=>{if(!SN.q)SN.q=requestAnimationFrame(snStep)};
 /* another small thing was chosen: its words come in anew */
@@ -2686,7 +2697,8 @@ const PGM={at:-1e9,L:new Map(),T:new Map(),q:0,n:0,s:0,off:calm},pgAsk=()=>{if(!
 const PGW=calm?null:new IntersectionObserver(pgAsk);
 if(!calm){addEventListener('scroll',pgAsk,{passive:true});addEventListener('resize',pgAsk);new ResizeObserver(pgAsk).observe(document.body);
   /* after the opening animation of the logo the first page comes in */
-  if($('intro')){const mo=new MutationObserver(()=>{if(!$('intro')){mo.disconnect();PGM.at=performance.now();pgAsk()}});mo.observe(document.body,{childList:true})}}
+  if($('intro')){const mo=new MutationObserver(()=>{if(!$('intro')){mo.disconnect();PGM.at=performance.now();pgAsk()}});mo.observe(document.body,{childList:true})}
+  document.addEventListener('fdin',()=>{PGM.at=performance.now();pgAsk()})}
 /* if anything goes wrong here, the pages stand still, but they are there */
 function pgOff(){PGM.off=true;[...PGM.L.values()].forEach(m=>{m.z=0;fvPut(m)});[...PGM.T.values()].forEach(i=>{i.z=1;if(i.w)snDraw(i)})}
 /* a page was opened */
