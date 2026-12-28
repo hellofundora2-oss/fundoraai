@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-ExvWDb8KlTK5V50E3dMmgi1v95y2bRhb5AyzQL7fqms=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-owUfctqa8Qo/mpCGB1mQjCUZYU5KY96ZXh2c+j1Ug3Q=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-EwLhXpoqrUJ3LoUqBfr0qWbFeBwqh6aaNBW5fhp97Hc=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-07KwYhXWyt0zPrKxwEhSTD2q7K+BJHFYlnnncXsIR/U=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-owUfctqa8Qo/mpCGB1mQjCUZYU5KY96ZXh2c+j1Ug3Q=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-9zwTc28uJ35o1aSvi3NisjGfzIu0cj6tsiDexs09y9k=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -21,7 +21,7 @@ const USUAL=new Set('a an and are as at be been before after but by can can\'t c
 function plainWords(t,own){
   return String(t==null?'':t).slice(0,500).replace(/\S*:\/\/\S*/g,'…').replace(/[A-Za-z_$][\w$]*(?:'t|'s)?|\d+(?:[.,:]\d+)*|[^\x20-\x7e]|["'`]/g,w=>/^\d/.test(w)?'#':/^[A-Za-z_$]/.test(w)?(USUAL.has(w.toLowerCase())||own(w)?w:'…'):/["'`]/.test(w)?"'":'…')
     .replace(/…(?:[\s'#.,:;()_-]*…)+/g,'…').replace(/\s+/g,' ').trim().slice(0,160)}
-const VER='2026-12-28.2018',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
+const VER='2026-12-28.2044',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
 const get=()=>{try{const v=JSON.parse(localStorage.getItem('fdr:bug'));return v&&Array.isArray(v.s)&&Array.isArray(v.q)?v:{d:0,s:[],q:[]}}catch(e){return ram}},put=v=>{ram=v;try{localStorage.setItem('fdr:bug',JSON.stringify(v))}catch(e){}},day=()=>Math.floor(Date.now()/864e5);
 let ram={d:0,s:[],q:[]},own=null,tm=0,busy=false;
 const mine=w=>{if(!own)own=new Set([].concat(...[...document.scripts].map(s=>s.textContent.match(/[A-Za-z_$][\w$]*/g)||[])));return own.has(w)};
@@ -64,7 +64,7 @@ addEventListener('load',()=>{if(get().q.length)setTimeout(send,4000);
   setTimeout(()=>{const n=performance.getEntriesByType('navigation')[0],t=self.fdT||(n?n.loadEventEnd-n.startTime:0);if(shown&&t>9000)note('slow',{code:t>25e3?'SLOW_25':t>15e3?'SLOW_15':'SLOW_9'},'opening')},300);
   setTimeout(()=>{if(!document.querySelector('.view.on')&&!document.getElementById('intro'))note('code',{code:'BLANK'},'start')},12000)})
 })()</script>
-<meta name="fundora-version" content="2026-12-28.2018">
+<meta name="fundora-version" content="2026-12-28.2044">
 <meta name="description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score.">
 <meta property="og:title" content="Fundora"><meta property="og:description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -432,11 +432,11 @@ dialog.dl{border:1px solid var(--line);border-radius:24px;background:var(--card)
 @media(max-width:1000px){.mrow{grid-template-columns:minmax(0,1fr)}}
 .mb{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:196px;margin-top:12px}
 .mb button{position:relative;border:0;background:none;padding:0 0 26px;cursor:pointer;display:flex;justify-content:center;align-items:flex-end;color:var(--soft);font:500 12px Inter,sans-serif}
-.mb button i{width:min(38px,64%);min-height:6px;border-radius:12px;background:repeating-linear-gradient(-45deg,rgba(46,211,168,.2) 0 2px,transparent 2px 7px),rgba(46,211,168,.07);transition:height .7s cubic-bezier(.16,1,.3,1)}
+.mb button i{width:min(38px,64%);min-height:6px;border-radius:12px;background:repeating-linear-gradient(-45deg,rgba(46,211,168,.2) 0 2px,transparent 2px 7px),rgba(46,211,168,.07);transition:height .35s cubic-bezier(.16,1,.3,1)}
 .mb button span{position:absolute;bottom:0}.mb button[aria-pressed=true]{color:var(--ink);font-weight:700}
-.mb .lens{position:absolute;left:0;bottom:26px;width:calc(100%/6);display:flex;justify-content:center;pointer-events:none;transition:transform .55s cubic-bezier(.16,1,.3,1)}
-.mb .lens i{width:min(38px,64%);min-height:6px;border-radius:12px;background:linear-gradient(#5DF0C8,#16A085 45%,#0f6f72);transition:height .55s cubic-bezier(.16,1,.3,1)}
-.mb .avg{position:absolute;left:0;right:0;border-top:1.5px dashed #F4B544;pointer-events:none;transition:bottom .6s}
+.mb .lens{position:absolute;left:0;bottom:26px;width:calc(100%/6);display:flex;justify-content:center;pointer-events:none;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.mb .lens i{width:min(38px,64%);min-height:6px;border-radius:12px;background:linear-gradient(#5DF0C8,#16A085 45%,#0f6f72);transition:height .35s cubic-bezier(.16,1,.3,1)}
+.mb .avg{position:absolute;left:0;right:0;border-top:1.5px dashed #F4B544;pointer-events:none;transition:bottom .35s}
 .mbt{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;min-height:44px}.mbt b{font:700 26px/1.1 Inter,sans-serif;font-variant-numeric:tabular-nums}
 .k4g{width:96px;height:auto;align-self:start;grid-row:1/3;grid-column:2}.kpi.sc .val{grid-column:1}
 .heat{display:grid;grid-template-columns:76px repeat(7,minmax(0,1fr));gap:6px;align-items:center;font-size:12px;color:var(--soft)}
@@ -487,7 +487,7 @@ dialog.dl{border:1px solid var(--line);border-radius:24px;background:var(--card)
 #sf-t,#sg-t{margin:8px 0 0;font-size:16px;line-height:1.5;max-width:34em}#sf-t .small{display:block;margin-top:4px}
 .sfg{width:100%;height:132px;display:block;overflow:visible}.sfg text{fill:var(--soft);font-size:12px}.sfg text.b{fill:var(--ink);font-weight:600}.sfl{stroke:var(--mint);stroke-width:1.500;stroke-dasharray:2 5;stroke-linecap:round;opacity:.8}
 .sfb{fill:var(--cell,var(--line))}.sfb.td{fill:none;stroke:var(--mint);stroke-width:1.500}.sfb.ok{fill:var(--mint)}.sfb.hi{fill:var(--amb)}.sff_ path{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}.sff_ .fl{fill:var(--amb);stroke:none}
-.gro .sfb{transform-box:fill-box;transform-origin:50% 100%;animation:sfup .5s cubic-bezier(.2,.9,.25,1) calc(var(--i,0)*28ms) both}@keyframes sfup{from{transform:scaleY(0)}}
+.gro .sfb{transform-box:fill-box;transform-origin:50% 100%;animation:sfup .3s cubic-bezier(.2,.9,.25,1) calc(var(--i,0)*9ms) both}@keyframes sfup{from{transform:scaleY(0)}}
 .sffm{display:grid;gap:18px;max-width:560px}.sfq{display:grid;gap:8px}.sfq label{font-weight:600;font-size:16px}.sfm{display:flex;align-items:center;gap:8px;border:1.500px solid var(--edge);border-radius:14px;background:var(--field,var(--card));padding:0 16px}.sfm:focus-within{outline:2px solid var(--mint);outline-offset:1px}.sfm span{font-weight:700;font-size:26px;color:var(--soft)}.sfm input{flex:1;min-width:0;border:0!important;background:none!important;outline:0!important;box-shadow:none!important;font-weight:700;font-size:28px;min-height:60px;padding:0;color:var(--ink)}.sfm.sm span{font-size:18px}.sfm.sm input{font-size:20px;min-height:50px}.sfm input::placeholder{color:var(--soft);opacity:.45;font-weight:500}
 .sfp .pill{min-height:44px;padding:6px 16px}.sfp .pill[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}.sfq input[type=date]{min-height:48px;max-width:240px}.sffm .err:empty{display:none}#sf-q h2{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.15}#sf-q p{margin:6px 0 0;color:var(--soft)}
 @media(max-width:760px){#sf-n{grid-template-columns:minmax(0,1fr)}#sf-n .act .btn{flex:1 1 auto}}
@@ -625,7 +625,7 @@ label.ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-it
 .srco input:focus-visible+.srcc{outline:3px solid var(--mint);outline-offset:2px}
 .srcs.ask{max-width:760px;gap:18px}.srcs.ask .srcc{padding:clamp(16px,2.6vw,28px)}.srcs.ask .srcc b{font-size:clamp(19px,2.2vw,24px)}
 @media(max-width:600px){.srcs{gap:10px}.srcc{gap:10px;padding:10px 12px}.srcc svg{width:36px;height:36px;padding:8px}.srcc b{font-size:16px}.srcs.ask{gap:10px}.srcs.ask .srcc{padding:18px 12px}.srcs.ask .srcc b{font-size:17px}}
-@media(prefers-reduced-motion:no-preference){#s-plan.opn{animation:splan .45s cubic-bezier(.2,.75,.25,1)}#s-tb tr.new{animation:splan .4s cubic-bezier(.2,.75,.25,1)}}@keyframes splan{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:no-preference){#s-plan.opn{animation:splan .3s cubic-bezier(.2,.75,.25,1)}#s-tb tr.new{animation:splan .4s cubic-bezier(.2,.75,.25,1)}}@keyframes splan{from{opacity:0;transform:translateY(16px)}}
 .lb{font-size:14px;font-weight:600;margin-bottom:6px}
 #s-op button::before{content:"+";margin-right:7px;font-weight:700}#s-op button[aria-pressed=true]::before{content:"\2713"}
 #s-tip span{display:block}#s-tip span+span{margin-top:8px}
@@ -643,7 +643,7 @@ label.ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-it
 .ctv{border-radius:12px;background:var(--note);padding:12px 14px;font-size:15px;line-height:1.5}.ctv b{font-weight:700}.ctv .btn{margin-top:10px;font-size:15px}.ctv a{color:var(--mint);font-weight:600}
 .ctr .small a{color:var(--mint)}
 .cto #ct-o{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 14px;align-items:center;font-size:15px}.cto #ct-o div{display:contents}.cto u{display:block;height:12px;border-radius:0 6px 6px 0;background:var(--edge)}.cto .me u{background:var(--coral)}.cto .me span{font-weight:700}.cto b{text-align:right;font-variant-numeric:tabular-nums}
-@media(prefers-reduced-motion:no-preference){.ctz.gro{animation:ctup .55s cubic-bezier(.2,.8,.25,1) backwards;transform-origin:50% 100%}}@keyframes ctup{from{transform:scaleY(.25)}}
+@media(prefers-reduced-motion:no-preference){.ctz.gro{animation:ctup .35s cubic-bezier(.2,.8,.25,1) backwards;transform-origin:50% 100%}}@keyframes ctup{from{transform:scaleY(.25)}}
 @media(max-width:760px){.ctt #ct-x{order:0;font-size:14px}.ctt span{order:1;flex-basis:100%}.ctx{grid-template-columns:minmax(0,1fr);align-items:start}.ctg{grid-template-columns:minmax(0,1fr)}.ctt{min-height:0}}
 </style><div class="band"><div class="wrap">
   <h2>Income</h2>
@@ -733,7 +733,7 @@ label.ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-it
 .bst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(16px,3vw,44px);align-items:center;margin-bottom:clamp(18px,2.4vw,30px)}
 .bsw>span{color:var(--soft);font-size:16px}.bsw>b{display:block;font-size:clamp(40px,6vw,72px);line-height:1.05;letter-spacing:-.035em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.bsw>p{margin:8px 0 0;font-size:16px;color:var(--soft)}.bsw>p b{color:var(--ink)}
 .bs3{display:flex;flex-wrap:wrap;gap:12px clamp(20px,3vw,44px);margin-top:clamp(16px,2vw,26px)}.bs3 div{min-width:96px}.bs3 span{display:block;font-size:14px;color:var(--soft)}.bs3 b{font-size:clamp(19px,2vw,24px);font-variant-numeric:tabular-nums}
-#bs-sc{width:100%;height:auto;display:block;overflow:visible}#bs-sc text{font:600 15px Inter,sans-serif;fill:var(--ink)}#bs-sc .s{font-weight:400;font-size:13px;fill:var(--soft)}#bs-sc .arm,#bs-sc .pan{transition:transform .9s cubic-bezier(.34,1.45,.5,1)}#bs-sc .arm{transform-box:view-box;transform-origin:200px 40px}#bs-sc .bx{transition:y .5s,height .5s}
+#bs-sc{width:100%;height:auto;display:block;overflow:visible}#bs-sc text{font:600 15px Inter,sans-serif;fill:var(--ink)}#bs-sc .s{font-weight:400;font-size:13px;fill:var(--soft)}#bs-sc .arm,#bs-sc .pan{transition:transform .45s cubic-bezier(.34,1.45,.5,1)}#bs-sc .arm{transform-box:view-box;transform-origin:200px 40px}#bs-sc .bx{transition:y .35s,height .35s}
 .bsg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);align-items:start}.bsg>.card,.bsq>.card{background:var(--card)}.bsq{display:grid;gap:clamp(14px,1.8vw,24px)}.bsg .card h3{margin:0}
 .bsx{display:grid;gap:0}.bst2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px}.bst2 b{font-size:22px;font-variant-numeric:tabular-nums}
 .bsc,.bsr{display:grid;grid-template-columns:minmax(0,1fr) 92px 104px;gap:12px;align-items:center}.bsc{font-size:13px;color:var(--soft);padding:4px 0}.bsc span:not(:first-child),.bsr .s,.bsr .e{text-align:right;font-variant-numeric:tabular-nums}
@@ -1555,7 +1555,7 @@ const inr=n=>HIDE?'₹•••':rup(n);
 const inp=n=>HIDE?'₹•••':Number.isInteger(n)||!Number.isFinite(n)?rup(n):(n<0?'−':'')+'₹'+Math.abs(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,TW={};let landAt=0;
 const stopTw=k=>{const o=TW[k];if(o){cancelAnimationFrame(o.r);clearTimeout(o.t);delete TW[k]}};
-function tw(k,to,cb,ms=1000){const o=TW[k]||(TW[k]={v:0});cancelAnimationFrame(o.r);clearTimeout(o.t);const from=o.v,end=()=>{cancelAnimationFrame(o.r);o.v=to;cb(to)};
+function tw(k,to,cb,ms=450){const o=TW[k]||(TW[k]={v:0});cancelAnimationFrame(o.r);clearTimeout(o.t);const from=o.v,end=()=>{cancelAnimationFrame(o.r);o.v=to;cb(to)};
   if(calm||document.hidden||from===to)return end();
   const t0=Math.max(performance.now(),landAt),f=n=>{const p=Math.min(1,Math.max(0,(n-t0)/ms));if(p>=1){clearTimeout(o.t);return end()}o.v=from+(to-from)*(1-Math.pow(1-p,3));cb(o.v);o.r=requestAnimationFrame(f)};
   cb(from);o.r=requestAnimationFrame(f);o.t=setTimeout(end,t0-performance.now()+ms+400)}
@@ -1887,7 +1887,7 @@ function bsLine(R){
 function renderSheet(){
   if(!$('v-sheet').classList.contains('on'))return;const R=bsRange(),F=bsFlow(R.ms),B=bs(),A=bsSide('a',R.end),L=bsSide('l',R.end),N=A-L,D=N-bsNet(R.pre),any=A>0||L>0||Object.keys(B.i).length>0;BH=bsHints(F);
   document.querySelectorAll('#bs-p button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.bp===BP));$('bs-r').textContent=bsSpan(R.ms);$('bs-f').disabled=!BO;$('bs-b').disabled=(BO+1)*BP+BP>25;
-  $('bs-nl').textContent=BO?'Net worth on '+ymEnd(R.end):'Net worth today';tw('bs',Math.round(N),v=>$('bs-net').textContent=money(Math.round(v)),700);
+  $('bs-nl').textContent=BO?'Net worth on '+ymEnd(R.end):'Net worth today';tw('bs',Math.round(N),v=>$('bs-net').textContent=money(Math.round(v)),450);
   $('bs-ch').innerHTML=!any?'Net worth is what you own minus what you owe. Add your first amount and the scale moves.':Math.round(D)?`<b>${inr(Math.abs(D))} ${D>0?'more':'less'}</b> than on ${ymEnd(R.pre)}`:`The same as on ${ymEnd(R.pre)}`;
   $('bs-3').innerHTML=[['Came in',F.in],['Went out',F.out],['Left over',F.in-F.out]].map(([n,v])=>`<div><span>${n}</span><b>${money(Math.round(v))}</b></div>`).join('');
   const grp=s=>BG[s].map((_,g)=>Object.values(B.i).reduce((a,it)=>BK[it.k][1]===s&&BK[it.k][2]===g?a+bsVal(it,R.end):a,0)+(s==='a'&&g===1?goalAt(R.end):0));bsScale(grp('a'),grp('l'));
@@ -2096,7 +2096,7 @@ addEventListener('resize',()=>{if($('v-salary').classList.contains('on'))drawRiv
 let typing=false,tyT=null,poured=false;
 function whenSeen(el,cb){el._io?.disconnect();const q=el.getBoundingClientRect();if(q.top<innerHeight*.75&&q.bottom>90)return cb();el._io=new IntersectionObserver(l=>{if(l.some(x=>x.isIntersecting)){el._io.disconnect();cb()}},{threshold:.35});el._io.observe(el)}
 /* the money runs from left to right over a pale copy of the river; each label shows up as the money reaches it */
-function pour(v,ms=1500,f=inr){
+function pour(v,ms=650,f=inr){
   v.classList.remove('dry');cancelAnimationFrame(v._p);const g=v.querySelector('.rv'),W=v.clientWidth;if(calm||document.hidden||!g||!W)return;
   const id='pc-'+v.id,L=[...v.querySelectorAll('[data-x]')];v.querySelector('#'+id)?.remove();g.insertAdjacentHTML('beforebegin',`<clipPath id="${id}"><rect x="-2" y="-2" width="0" height="9999"/></clipPath>`);
   const q=v.querySelector('#'+id+' rect'),t0=performance.now(),ez=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,fin=()=>{g.removeAttribute('clip-path');v.classList.remove('pouring');L.forEach(t=>{t.style.opacity='';if(t.dataset.a)t.textContent=f(+t.dataset.a)})};
@@ -2179,7 +2179,7 @@ function renderHealth(){
   const sc=score(),opt=hwOpen(),pv=previewScore();
   $('hs-w').hidden=!opt.length;$('hs-w').innerHTML='<b>What if I…</b>'+opt.map(o=>`<label><input type="checkbox" data-hw="${o[0]}"${HWS[o[0]]?' checked':''}>${o[1]()}</label>`).join('')+(pv!=null?`<p style="margin:4px 0 0">Your score could go from <b>${sc.total}</b> to <b style="color:var(--mint)">${pv}</b>. This is a preview: nothing is changed.</p>`:'');
   $('hs-gauge').classList.toggle('glow',pv!=null);
-  tw('hs',pv??sc.total,v=>{gauge($('hs-gauge'),v);$('hs-score').textContent=Math.round(v)},1300);$('hs-band').innerHTML=band(pv??sc.total)+`<span class="small">${pv!=null?'a preview':'out of 100'}</span>`;
+  tw('hs',pv??sc.total,v=>{gauge($('hs-gauge'),v);$('hs-score').textContent=Math.round(v)},500);$('hs-band').innerHTML=band(pv??sc.total)+`<span class="small">${pv!=null?'a preview':'out of 100'}</span>`;
   $('hs-parts').innerHTML=sc.parts.map(p=>`<div class="part"><span class="nm">${p[0]}</span><span class="amt">${p[1]} / ${p[2]}</span><span class="bar"><i style="width:${p[1]/p[2]*100}%"></i></span><p>${p[4]} <a href="${p[5]}"${p[7]?' '+p[7]:''}>${p[6]}</a></p></div>`).join('');
   $('hs-tips').innerHTML=sc.parts.filter(p=>p[1]<p[2]).sort((a,b)=>(b[2]-b[1])-(a[2]-a[1])).slice(0,3).map(p=>`<li style="margin-bottom:8px">${p[3]}</li>`).join('')||'<li>Everything is in good shape. Raise your savings when your income goes up.</li>';
 }
@@ -2291,7 +2291,7 @@ function renderHome(){
   if(okBud()){tw('k3',left,v=>$('k3').textContent=money(v));
     $('k3c').innerHTML=left>=0?`<b class="up">${inr(left/dl)}/day</b>for ${dl} days left`:`<b class="dn">Over</b>of ${inr(tot)} budget`}
   else{stopTw('k3');$('k3').innerHTML='<a class="kgo" href="#salary">Add your monthly money</a>';$('k3c').textContent='Then see what you can spend each day'}
-  if(okHq()){const sc=score();tw('k4',sc.total,v=>{$('k4').innerHTML=Math.round(v)+'<span style="font-size:16px;color:var(--soft);font-weight:400"> /100</span>';gauge($('k4g'),v,1)},1300);
+  if(okHq()){const sc=score();tw('k4',sc.total,v=>{$('k4').innerHTML=Math.round(v)+'<span style="font-size:16px;color:var(--soft);font-weight:400"> /100</span>';gauge($('k4g'),v,1)},500);
     $('k4c').innerHTML=`<b class="${sc.total>=60?'up':sc.total>=40?'nu':'dn'}">${band(sc.total)}</b>`}
   else{stopTw('k4');gauge($('k4g'),null,1);$('k4').innerHTML='<a class="kgo" href="#salary">Set your income</a>';$('k4c').textContent='Then your score works by itself'}
   const stk=streak(),any=Object.keys(DAYS).length||Object.keys(GOALS).length;$('h-stk').hidden=stk<2;$('h-stk').innerHTML=FLAME+stk+'-day streak';$('h-demo').hidden=!!any||!!DEMO;const sm=storyMonth();$('h-sty').hidden=!sm;if(sm)$('h-sty').lastChild.textContent='Play your '+parseD(sm+'-01').toLocaleDateString('en-IN',{month:'long'});
@@ -2517,9 +2517,9 @@ function lapMood(m){
 $('w-ms').innerHTML=MOOD.map((m,i)=>`<svg viewBox="-60 -60 120 120" style="--x:${MX[i].toFixed(1)}%;--i:${i}">${faceSvg(m,m,1,'w-fm'+i)}</svg>`).join('');
 /* a press on a small face moves the slider there */
 $('w-ms').addEventListener('click',e=>{const r=$('w-ms').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,i=MX.reduce((b,q,k)=>Math.abs(q-x)<Math.abs(MX[b]-x)?k:b,0);$('w-gm').value=[3000,6000,9000,11500,14000][i];$('w-gm').dispatchEvent(new Event('input',{bubbles:true}))});
-/* ---------- one speed for every text ----------
+/* ---------- the soft movement of every text ----------
    Where a text should be hangs on the place where the page stands. It goes there softly, and never faster than the whole way in one and a half seconds. This is the same
-   for the big and for the small texts, on the way down and on the way up, on the welcome page, in the clients' portal and in the admin portal.
+   for the big and for the small texts, on the way down and on the way up. The pages of the two portals do the same movement, only quicker (FAST in pages.js).
    o.z is where it is, o.v how fast it moves */
 const glide=(o,to,dt)=>{dt=Math.min(50,dt)/2000;for(let i=0;i<2;i++){o.v=Math.max(-.67,Math.min(.67,(o.v||0)+(60*(to-o.z)-15.5*(o.v||0))*dt));o.z+=o.v*dt}if(Math.abs(to-o.z)<.002&&Math.abs(o.v)<.02){o.z=to;o.v=0}return o.z!==to};
 const gently=p=>{p=Math.min(1,Math.max(0,p));return p*p*(3-2*p)};
@@ -2538,12 +2538,12 @@ function snDraw(i){
   i.h.classList.toggle('snp',(i.m||[i]).some(o=>o.z<1))}
 /* where a heading should be: how much of its way it has come up from the lower edge, and how much of it is still below the top bar. The screen is h high,
    the bar ends at t, the page ends at end. A heading that can never go under the bar, because the page ends before, stays closed */
-const snIn=(top,h,end)=>(h*.98-top)/Math.max(30,Math.min(h*.34,end-top-h*.02-6)),snOut=(bot,own,h,t,end)=>bot-(end-h)>t?1:(bot-t)/(own+h*.06);
+const snIn=(top,h,end,a=.34)=>(h*.98-top)/Math.max(30,Math.min(h*a,end-top-h*.02-6)),snOut=(bot,own,h,t,end)=>bot-(end-h)>t?1:(bot-t)/(own+h*.06);
 /* ---------- a card or a line of text. z: 1 is out below, 0 is there, -1 is out above. x: how far it comes from the side. u: how far it goes up at the top: a line
    under a big heading only a little, so it never lies over the big words ---------- */
 function fvPut(m){const a=Math.abs(m.z),o=1-a*a*(3-2*a);m.y=m.z*(m.z<0?m.u:44);m.e.style.opacity=a?o.toFixed(3):'';m.e.style.transform=a?`translate3d(${((m.x||0)*a).toFixed(1)}px,${m.y.toFixed(1)}px,0)`:''}
 /* the same two questions for a card: how far is it still out below (a), and how far is it out above (b) */
-const fvIn=(top,h,end)=>1-(h*.98-top)/Math.max(30,Math.min(h*.34,end-top-h*.02-6)),fvOut=(bot,h,t)=>1-(bot-t)/(h*.1),fvTo=(a,b)=>a>0?Math.min(1,a):b>0?-Math.min(1,b):0;
+const fvIn=(top,h,end,a=.34)=>1-(h*.98-top)/Math.max(30,Math.min(h*a,end-top-h*.02-6)),fvOut=(bot,h,t)=>1-(bot-t)/(h*.1),fvTo=(a,b)=>a>0?Math.min(1,a):b>0?-Math.min(1,b):0;
 /* something small every day: the thing that was chosen comes in, the one before goes. In the pencil and in the coloured picture at the same time */
 let gTm=0;
 /* on a phone the picture stands below the words and takes the room that is left. The words are longer in the coloured picture, so that one decides for both */
@@ -2668,15 +2668,18 @@ const PGB='header.cp',pgRoots=()=>[document.querySelector('.view.on:not(#v-welco
 /* the totals of a page count up when it is opened, like the sum of the year on the welcome page. If the page writes a new figure meanwhile, the new figure stays */
 function pgCount(e){
   const to=e.textContent,n=+to.replace(/\D/g,'');if(calm||document.hidden||!n||!/^₹[\d,]+$/.test(to))return;let was=e.textContent=inr(0);
-  const t0=Math.max(performance.now(),landAt),f=x=>{if(e.textContent!==was)return;const p=Math.min(1,Math.max(0,(x-t0)/700));was=e.textContent=p<1?inr(n*(1-Math.pow(1-p,3))):to;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+  const t0=Math.max(performance.now(),landAt),f=x=>{if(e.textContent!==was)return;const p=Math.min(1,Math.max(0,(x-t0)/400));was=e.textContent=p<1?inr(n*(1-Math.pow(1-p,3))):to;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 let pgAt=null;
 function pgTurn(){const v=document.querySelector('.view.on');if(v===pgAt)return;pgAt=v;pgOpen();if(v)v.querySelectorAll('.kpis b').forEach(pgCount)}
 /* ---------- every page moves like the welcome page ----------
    The big title of a page stands wide apart and closes. Its cards and texts come in softly from below and go out softly under the top bar (glide.js). What stands on the first screen comes in when the page is opened. Everything further down hangs on the scrolling, so up is down played backwards.
    Nobody has to wait for it: every field and every button works from the first moment, a card in which somebody types stands still, and what is only drawn anew
-   (new figures, a new list) is simply there. There is only one speed in all of Fundora, that of the welcome page (glide.js). The owner wants it so: do not give
-   the portals a speed of their own. Only the way of a card is shorter here (FAR), so it is there sooner and a page stays readable while somebody scrolls fast. On paper and with motion switched off everything stands at its place */
-const FAR=.6;
+   (new figures, a new list) is simply there. On paper and with motion switched off everything stands at its place.
+   About the speed: on the welcome page the texts run with the hand that scrolls. Here a page is opened with one click and nothing scrolls, so the same movement
+   looked slow (28 Dec, the owner said it three times). It has to be over in less than half a second after the click: FAST is how many times quicker it is than on
+   the welcome page, FAR the way of a card, REACH the part of the screen a card comes up until it is complete while somebody scrolls. t_speed.py measures it */
+const FAR=.8,FAST=4,REACH=.16;
+const pgGo=(o,to,dt)=>{const all=Math.min(400,Math.max(1,dt))*FAST,n=Math.ceil(all/50);let r=false;for(let j=0;j<n;j++)r=glide(o,to,all/n);return r};
 const PGM={at:-1e9,L:new Map(),T:new Map(),q:0,n:0,s:0,off:calm},pgAsk=()=>{if(!PGM.off&&!PGM.q)PGM.q=requestAnimationFrame(pgStep)};
 const PGW=calm?null:new IntersectionObserver(pgAsk);
 if(!calm){addEventListener('scroll',pgAsk,{passive:true});addEventListener('resize',pgAsk);new ResizeObserver(pgAsk).observe(document.body);
@@ -2696,12 +2699,12 @@ function pgSync(){
   P.forEach(e=>{if(PGM.L.has(e))return;
     const r=e.getBoundingClientRect(),m={e,v:0,y:0,z:0,u:e.matches('p,.act')?10:44};e.classList.add('fv');
     /* on the first screen the upper parts have the shorter way, so they arrive one after the other */
-    if(!r.width||now)m.z=r.top>=h||!r.width?FAR:Math.min(FAR,.3+.16*Math.max(0,(r.top-t)/(h-t))+.04*r.left/innerWidth);else m.z=pgTo(m,r,h,t,end);
+    if(!r.width||now)m.z=r.top>=h||!r.width?FAR:Math.min(FAR,.5+.24*Math.max(0,(r.top-t)/(h-t))+.06*r.left/innerWidth);else m.z=pgTo(m,r,h,t,end);
     PGM.L.set(e,m);PGW.observe(e);if(m.z)fvPut(m)});
   Q.forEach(e=>{if(PGM.T.has(e))return;
-    const i={h:e,e,s:1.5,v:0,z:now?0:1,no:parseFloat(getComputedStyle(e).fontSize)<23.5||!!e.closest('.fv')};PGM.T.set(e,i);if(i.no)return;PGW.observe(e);if(!i.z){snCut(i);snDraw(i)}})}
+    const i={h:e,e,s:1.5,v:0,z:now?.25:1,no:parseFloat(getComputedStyle(e).fontSize)<23.5||!!e.closest('.fv')};PGM.T.set(e,i);if(i.no)return;PGW.observe(e);if(i.z<1){snCut(i);snDraw(i)}})}
 /* what stands on the first screen of a page is there without scrolling, however low it stands, and also however close it stands to the top bar */
-const pgTo=(m,r,h,t,end)=>{const top=r.top-m.y,bot=r.bottom-m.y;return top>=h?FAR:bot<=t?-FAR:Math.max(-FAR,Math.min(FAR,fvTo(top+scrollY<h*.98?0:fvIn(top,h,end),1-(bot-t)/Math.max(1,Math.min(h*.1,bot+scrollY-t)))))};
+const pgTo=(m,r,h,t,end)=>{const top=r.top-m.y,bot=r.bottom-m.y;return top>=h?FAR:bot<=t?-FAR:Math.max(-FAR,Math.min(FAR,fvTo(top+scrollY<h*.98?0:fvIn(top,h,end,REACH),1-(bot-t)/Math.max(1,Math.min(h*.1,bot+scrollY-t)))))};
 function pgStep(n){
   PGM.q=0;if(PGM.off||$('intro'))return;
   try{
@@ -2710,11 +2713,11 @@ function pgStep(n){
     A.forEach(([m,r])=>{if(!r.width)return;
       const was=m.z,to=m.e.contains(at)?0:pgTo(m,r,h,t,end),top=r.top-m.y;
       /* nobody can see it: at once */
-      if(top>=h||r.bottom-m.y<=t&&to<0){m.z=to;m.v=0}else if(glide(m,to,dt))go=true;
+      if(top>=h||r.bottom-m.y<=t&&to<0){m.z=to;m.v=0}else if(pgGo(m,to,dt))go=true;
       if(m.z!==was)fvPut(m)});
     B.forEach(([i,r])=>{if(r.width<2)return;
-      const was=i.z,out=r.top>=h||r.bottom<=t,to=out?0:Math.min(1,Math.max(0,Math.min(r.top+scrollY<h*.98?1:snIn(r.top,h,end),r.bottom-(end-h)>t?1:(r.bottom-t)/Math.max(1,Math.min(r.height+h*.06,r.bottom+scrollY-t)))));
-      if(out){i.z=i.v=0}else if(glide(i,to,dt))go=true;
+      const was=i.z,out=r.top>=h||r.bottom<=t,to=out?0:Math.min(1,Math.max(0,Math.min(r.top+scrollY<h*.98?1:snIn(r.top,h,end,REACH),r.bottom-(end-h)>t?1:(r.bottom-t)/Math.max(1,Math.min(r.height+h*.06,r.bottom+scrollY-t)))));
+      if(out){i.z=i.v=0}else if(pgGo(i,to,dt))go=true;
       if(i.z!==was){if(!i.w||i.w.some(x=>!x.isConnected))snCut(i);snDraw(i)}});
     if(go)PGM.q=requestAnimationFrame(pgStep);else PGM.n=0}
   catch(e){pgOff();throw e}}
@@ -3494,14 +3497,14 @@ function renderSafe(){
   const s=P.sf,r=sfNow(),ask=!s||r.pay||sfEd,q=[!s,!!s&&r.pay,sfEd].join();$('sf-n').hidden=ask;$('sf-f').hidden=!ask;$('sf-q').hidden=!ask;
   if(ask){if(q!==sfWas){sfWas=q;$('sf-f').reset();$('sf-x').textContent='';$('sf-qh').textContent=!s?'How much can you spend a day?':r.pay?'It is payday. How much is in your account now?':'What is in your account now?';$('sf-qt').textContent=!s?'Two questions, then you know.':r.pay?'Then you see how much you can spend a day until the next one.':`By our count it should be about ${inr(Math.max(0,r.rest+s.bl))}.`;$('sf-f').querySelector('[data-sfc]').hidden=!sfEd;
       if(s){$('sf-d').value=r.pay?pdNext(parseD(s.pd).getDate()===new Date(parseD(s.pd).getFullYear(),parseD(s.pd).getMonth()+1,0).getDate()?0:parseD(s.pd).getDate()):s.pd;if(!r.pay&&s.bl)$('sf-l').value=s.bl}sfPress('sf')}return}
-  sfWas=q;const w=sfSay(s,r);$('sf').dataset.c=w.c;$('sf-h').textContent=w.h;tw('sf',w.v,v=>$('sf-v').textContent=inr(v),900);$('sf-t').innerHTML=w.t+(r.old>15?` <span class="small">You typed your balance ${nDays(r.old)} ago. Is it still right?</span>`:'');if($('v-home').classList.contains('on'))sfDraw($('sf-c'),s,r)}
+  sfWas=q;const w=sfSay(s,r);$('sf').dataset.c=w.c;$('sf-h').textContent=w.h;tw('sf',w.v,v=>$('sf-v').textContent=inr(v),450);$('sf-t').innerHTML=w.t+(r.old>15?` <span class="small">You typed your balance ${nDays(r.old)} ago. Is it still right?</span>`:'');if($('v-home').classList.contains('on'))sfDraw($('sf-c'),s,r)}
 $('sf-f').addEventListener('submit',e=>{e.preventDefault();const v=sfRead('sf');if(!v)return;sfEd=false;stopTw('sf');sfSet(v);sfDraw($('sf-c'),P.sf,sfNow(),1);$('sf').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})});
 $('sf-f').querySelector('[data-sfc]').addEventListener('click',()=>{sfEd=false;renderSafe()});
 $('sf').addEventListener('click',e=>{const b=e.target.closest('[data-sf]');if(!b)return;const k=b.dataset.sf;if(k==='add')openQK();else if(k==='up')suOpen();else if(k==='ed'){sfEd=true;renderSafe();$('sf-b').focus()}});
 new ResizeObserver(()=>{if(P.sf&&!sfEd&&$('v-home').classList.contains('on'))sfDraw($('sf-c'),P.sf,sfNow())}).observe($('sf-c'));
 
 /* ---------- the start: two steps, and the number is there ---------- */
-function bgShow(k){$('sg-1').hidden=k!==1;$('sg-2').hidden=k!==2;if(k===2){const s=P.sf,r=sfNow();if(!s||r.pay)return bgShow(1);tw('sg',r.per,v=>$('sg-v').textContent=inr(v),1300);$('sg-t').innerHTML=r.per>0?`a day is safe until your payday on ${sfDay(s.pd)}. That is ${nDays(r.days)}.`:'There is nothing left for the days until payday. Check the two amounts.';if(document.activeElement!==$('sg-l'))$('sg-l').value=s.bl||'';sfDraw($('sg-c'),s,r,1)}}
+function bgShow(k){$('sg-1').hidden=k!==1;$('sg-2').hidden=k!==2;if(k===2){const s=P.sf,r=sfNow();if(!s||r.pay)return bgShow(1);tw('sg',r.per,v=>$('sg-v').textContent=inr(v),500);$('sg-t').innerHTML=r.per>0?`a day is safe until your payday on ${sfDay(s.pd)}. That is ${nDays(r.days)}.`:'There is nothing left for the days until payday. Check the two amounts.';if(document.activeElement!==$('sg-l'))$('sg-l').value=s.bl||'';sfDraw($('sg-c'),s,r,1)}}
 $('sg-f').addEventListener('submit',e=>{e.preventDefault();const v=sfRead('sg');if(!v)return;stopTw('sg');sfSet(v);bgShow(2);$('sg-2').focus({preventScroll:true});scrollTo(0,0)});
 $('sg-l').addEventListener('input',e=>{if(!P.sf)return;const v=Math.max(0,+e.target.value||0),bad=v>P.sf.b;$('sg-e').textContent=bad?'That is more than what is in your account.':'';if(bad)return;P.sf=okSf({...P.sf,bl:v});saveP();renderAll();bgShow(2)});
 $('v-start').addEventListener('click',e=>{const b=e.target.closest('[data-bg]');if(!b)return;if(b.dataset.bg==='back'){bgShow(1);$('sg-b').value=P.sf?.b??'';$('sg-d').value=P.sf?.pd||'';sfPress('sg');return}P.did.sfq=1;saveP();location.hash='#home'});
