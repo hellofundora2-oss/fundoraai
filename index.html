@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GJjQpGsbporjW9CTRqQUK3WlRHibSn/QF9h7Zo08SCU=' 'sha256-Xh5r7I77MQN4BeP1/hBC3ONJINUzB9tZaPIDEG8rLdU=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-rdm0u+HJdjv1uNCyiNz+dhjVQsuoFNhSLXSPbuA5JfM=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-RO0pQdD71mXGQ1/OXZeWGIPQmQfRZKeWjI6tBJkiM18=' 'sha256-WnYrnaIGq4en4XtEFtEG9OZdENHTDkdSI6AFGvoCbs4=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GJjQpGsbporjW9CTRqQUK3WlRHibSn/QF9h7Zo08SCU=' 'sha256-C6HQa1CiJHkwQUN7TJRDzXCWPA+uLL5Y4ZlvMFN79F8=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-rdm0u+HJdjv1uNCyiNz+dhjVQsuoFNhSLXSPbuA5JfM=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-5JzjhbdCSzPafjzH+jfhKSeC8vQh/K7CrlZHrmuSoKE=' 'sha256-WnYrnaIGq4en4XtEFtEG9OZdENHTDkdSI6AFGvoCbs4=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -21,7 +21,7 @@ const USUAL=new Set('a an and are as at be been before after but by can can\'t c
 function plainWords(t,own){
   return String(t==null?'':t).slice(0,500).replace(/\S*:\/\/\S*/g,'…').replace(/[A-Za-z_$][\w$]*(?:'t|'s)?|\d+(?:[.,:]\d+)*|[^\x20-\x7e]|["'`]/g,w=>/^\d/.test(w)?'#':/^[A-Za-z_$]/.test(w)?(USUAL.has(w.toLowerCase())||own(w)?w:'…'):/["'`]/.test(w)?"'":'…')
     .replace(/…(?:[\s'#.,:;()_-]*…)+/g,'…').replace(/\s+/g,' ').trim().slice(0,160)}
-const VER='2026-12-28.0908',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
+const VER='2026-12-28.0921',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
 const get=()=>{try{const v=JSON.parse(localStorage.getItem('fdr:bug'));return v&&Array.isArray(v.s)&&Array.isArray(v.q)?v:{d:0,s:[],q:[]}}catch(e){return ram}},put=v=>{ram=v;try{localStorage.setItem('fdr:bug',JSON.stringify(v))}catch(e){}},day=()=>Math.floor(Date.now()/864e5);
 let ram={d:0,s:[],q:[]},own=null,tm=0,busy=false;
 const mine=w=>{if(!own)own=new Set([].concat(...[...document.scripts].map(s=>s.textContent.match(/[A-Za-z_$][\w$]*/g)||[])));return own.has(w)};
@@ -64,7 +64,7 @@ addEventListener('load',()=>{if(get().q.length)setTimeout(send,4000);
   setTimeout(()=>{const n=performance.getEntriesByType('navigation')[0],t=self.fdT||(n?n.loadEventEnd-n.startTime:0);if(shown&&t>9000)note('slow',{code:t>25e3?'SLOW_25':t>15e3?'SLOW_15':'SLOW_9'},'opening')},300);
   setTimeout(()=>{if(!document.querySelector('.view.on')&&!document.getElementById('intro'))note('code',{code:'BLANK'},'start')},12000)})
 })()</script>
-<meta name="fundora-version" content="2026-12-28.0908">
+<meta name="fundora-version" content="2026-12-28.0921">
 <meta name="description" content="Fundora is a free money planner for students and first-time earners in India: a budget plan, a daily spend tracker, savings goals and a health score.">
 <meta property="og:title" content="Fundora"><meta property="og:description" content="Fundora is a free money planner for students and first-time earners in India: a budget plan, a daily spend tracker, savings goals and a health score."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1268,7 +1268,7 @@ footer p{margin:0 0 8px;font-size:14px;color:var(--soft);max-width:90ch}
   <p style="margin:0" id="oe-t"></p><div class="acts"><button type="button" class="btn coral" id="oe-y">Yes, add them to my account</button><button type="button" class="btn ghost" id="oe-n">No, delete them</button></div>
 </div></dialog>
 <dialog class="dl" id="pvd" aria-labelledby="pv-h"><div class="dlh"><h2 id="pv-h">Privacy note</h2><button type="button" class="pill" data-dx>Close</button></div><div class="dlb pvn">
-  <p><b>What we keep</b>Your name, age and email, and what you enter: money that comes in, limits, spends, goals, your city, and what you own and owe on the balance sheet. If you are under 18, also that your parent or guardian agreed. If you are 18 or older, also how many minutes a day you use Fundora, for the last 31 days and in total. We don't note what you look at, and you can switch it off: press your initial at the top of the page, then "Count my time on Fundora". If you log in with Google, we ask Google only for your email address. A profile photo stays on your own device. We never get it.</p>
+  <p><b>What we keep</b>Your name, age and email, and what you enter: money that comes in, limits, spends, goals, your city, and what you own and owe on the balance sheet. If you are under 18, also that your parent or guardian agreed. If you are 18 or older, also how many minutes a day you use Fundora, for the last 31 days and in total, and if you have it open right now. We don't note what you look at, and you can switch it off: press your initial at the top of the page, then "Count my time on Fundora". If you log in with Google, we ask Google only for your email address. A profile photo stays on your own device. We never get it.</p>
   <p><b>Why</b>To run your account and show you the same plan on every phone and computer you use. The minutes tell us whether Fundora helps people.</p>
   <p><b>Where</b>Your entries are in a Google Firebase database in Mumbai. Google checks your email and password in the United States and keeps a log of internet addresses for a few weeks to stop misuse. The emails that confirm your address or give you a new password come from our own Gmail account. A copy of your entries stays in this browser until you log out.</p>
   <p><b>Who can open it</b>You and the Fundora team. Other people who use Fundora can't. The team opens entries in its own admin portal, to help you and to make Fundora better. Each time, we write down who opened whose entries, and when. If you are under 18, the portal shows only your name, email and age.</p>
@@ -3264,7 +3264,7 @@ function loAsk(){$('lo-t').textContent=AU&&!AU.vf&&AU.st!=='out'?`Your email is 
 $('lo-go').addEventListener('click',()=>leave('out'));
 async function logOut(){
   if(Object.keys(syGet().b).length&&AU.vf&&navigator.onLine!==false){toast('Saving your last entries…');for(let i=0;i<40&&syOn;i++)await new Promise(r=>setTimeout(r,250));syBad.clear();await syRun()}
-  if(Object.keys(syGet().b).length)return loAsk();tmKeep();if(tmOn()&&tmSum(tmGet().d)>=60)await Promise.race([syLine(true),new Promise(r=>setTimeout(r,1200))]);leave('out')}
+  if(Object.keys(syGet().b).length)return loAsk();tmKeep();if(tmOn())await Promise.race([syLine(true),new Promise(r=>setTimeout(r,1200))]);leave('out')}
 
 /* ---------- confirming the email ---------- */
 /* our own Gmail sends the emails, because the ones from Google's service often land in spam. A small script looks at a waiting list once a minute.
@@ -3365,25 +3365,26 @@ function tmLess(d){const v=tmGet();for(const k in d)if(!((v.d[k]=(v.d[k]||0)-d[k
 async function tmLoad(){
   let d=null;try{d=await fs('/clients/'+AU.uid)}catch(e){if(e.code!=='NOT_FOUND')throw e}const s=jp(d?.fields?.s?.stringValue||''),t=isObj(s)&&isObj(s.tu)?s.tu:{},w=tmGet().w;
   tmB={at:d?d.updateTime:'',a:num(t.a,0,1e10,0),d:tmDays(t.d)};if(isObj(w)&&w.a===tmB.a)tmLess(w.d)} /* our last message did arrive, only the answer got lost */
-setInterval(()=>{tmTick();if(tmS>=60){tmKeep();if(!syOn&&tmSum(tmGet().d)>=300)syLine()}},15000);
+/* every two minutes of use the line goes out again. That also tells the team that this person is here right now */
+let lnAt=-1e9;setInterval(()=>{tmTick();if(tmS>=15)tmKeep();if(!syOn&&!document.hidden&&tmOn()&&Date.now()-tmU<9e4&&performance.now()-lnAt>115e3)syLine('beat')},15000);
 
 let lnOn=false,lnMore=false;
 async function syLine(keep){
   if(clOff||!clAt||DEMO||LOCKED||SYX||!inside()||!AU.vf||!(P.pn>=2)||syIds().length)return;if(lnOn){lnMore=true;return}const uid=AU.uid,on=tmOn(),me=()=>AU&&AU.uid===uid&&!SYX;tmKeep();lnOn=true;
   const work=async()=>{
-    const em=claims(await tok()).email||'',age=Math.round(+P.age||0),s=age>=18?{...lineNow(),...(P.nt?{nt:1}:{})}:null,f={name:{stringValue:String(P.name||'').trim().slice(0,60)||'-'},email:{stringValue:em},age:{integerValue:String(age)},at:{timestampValue:clAt},c:{integerValue:String(Math.min(PNV,P.pn))}},t=JSON.stringify([f,s]);
+    const em=claims(await tok()).email||'',age=Math.round(+P.age||0),s=age>=18?{...lineNow(),...(P.nt?{nt:1}:{}),...(on?{on:keep===true||document.hidden?0:1}:{})}:null,f={name:{stringValue:String(P.name||'').trim().slice(0,60)||'-'},email:{stringValue:em},age:{integerValue:String(age)},at:{timestampValue:clAt},c:{integerValue:String(Math.min(PNV,P.pn))}},t=JSON.stringify([f,s]);
     for(let i=0;me();i++){
       if(on&&!tmB){await tmLoad();if(!me())return}
-      const un=on?tmGet().d:{},n=tmSum(un);if(syGet().l===t&&n<(keep===true?30:290))return;
+      const un=on?tmGet().d:{},n=tmSum(un);if(syGet().l===t&&keep!=='beat'&&n<(keep===true?30:290))return;
       /* the time is added to what the account holds now. If another phone wrote meanwhile, the account says no, and we look again */
       let tu=null;if(on){const d={...tmB.d};for(const k in un)d[k]=(d[k]||0)+un[k];tu={a:tmB.a+n,d:tmDays(d)};if(n)LS.set('tm',{u:uid,d:un,w:{a:tu.a,d:un}})}
       let r;try{r=await fs(':commit',{writes:[{update:{name:FN+'/clients/'+uid,fields:s?{...f,s:{stringValue:canon(tu?{...s,tu}:s)}}:f},updateTransforms:[{fieldPath:'u',setToServerValue:'REQUEST_TIME'}],...(on?{currentDocument:tmB.at?{updateTime:tmB.at}:{exists:false}}:{})}]},{keep:keep===true})}
       catch(e){if(on&&i<3&&/^(FAILED_PRECONDITION|ALREADY_EXISTS|NOT_FOUND|ABORTED)$/.test(e.code)&&me()){const v=tmGet();delete v.w;LS.set('tm',v);tmB=null;continue}throw e}
-      if(!me())return;const z=syGet();z.l=t;syPut(z);if(on){tmB={at:r.writeResults[0].updateTime||r.commitTime,...tu};tmLess(un)}return}};
+      if(!me())return;const z=syGet();z.l=t;syPut(z);lnAt=performance.now();if(on){tmB={at:r.writeResults[0].updateTime||r.commitTime,...tu};tmLess(un)}return}};
   /* one tab at a time. When the page is closing there is no time to wait for that */
   try{await(keep!==true&&navigator.locks?navigator.locks.request('fundora-line',work):work())}
   catch(e){if(/^(PERMISSION_DENIED|INVALID_ARGUMENT)$/.test(e.code)){clOff=true;oops('save',e,'line')}}finally{lnOn=false;if(lnMore){lnMore=false;syLine()}}} /* the person's own saving never waits for this */
-document.addEventListener('visibilitychange',()=>{if(document.hidden){tmKeep();if(!syOn&&tmOn()&&tmSum(tmGet().d)>=30)syLine(true)}else{tmT=performance.now();tmU=Date.now()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){tmKeep();if(!syOn&&tmOn())syLine(true)}else{tmT=performance.now();tmU=Date.now();if(!syOn&&tmOn())syLine()}});
 /* the switch in the account window */
 function tmUI(){$('me-t').hidden=!grown();$('me-t').textContent='Count my time on Fundora: '+(P.nt||!(P.pn>=3)?'off':'on')}
 function tmSet(on){P.nt=on?0:1;if(on)P.pn=Math.max(P.pn,3);LS.del('tm');tmS=0;tmB=null;saveP();tmUI()}
