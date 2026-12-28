@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-I50C+clMEZ8mZtdTwjks4wIVLMKDwKIU7GQcnxmm1oc=' 'sha256-eQD6iiU9nc/VDlLnVYv9sXwxP32yqt/jz5aln0B5mNs=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-rdm0u+HJdjv1uNCyiNz+dhjVQsuoFNhSLXSPbuA5JfM=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-hnOd2P8H4NKnDJ2pnpi0j3pgcMEp/LRXygzGwitBPms=' 'sha256-WnYrnaIGq4en4XtEFtEG9OZdENHTDkdSI6AFGvoCbs4=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://my.fundora-app.workers.dev/sw.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-I50C+clMEZ8mZtdTwjks4wIVLMKDwKIU7GQcnxmm1oc=' 'sha256-w5OqNRog3QxBz5OETFj6pTFpAuQhpkzayrgzKQOByno=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-rdm0u+HJdjv1uNCyiNz+dhjVQsuoFNhSLXSPbuA5JfM=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-g+166UuOuF3KZdmDYALkhhE6nGpS5Jczpsve8a+KnCw=' 'sha256-WnYrnaIGq4en4XtEFtEG9OZdENHTDkdSI6AFGvoCbs4=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://my.fundora-app.workers.dev/sw.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -21,7 +21,7 @@ const USUAL=new Set('a an and are as at be been before after but by can can\'t c
 function plainWords(t,own){
   return String(t==null?'':t).slice(0,500).replace(/\S*:\/\/\S*/g,'…').replace(/[A-Za-z_$][\w$]*(?:'t|'s)?|\d+(?:[.,:]\d+)*|[^\x20-\x7e]|["'`]/g,w=>/^\d/.test(w)?'#':/^[A-Za-z_$]/.test(w)?(USUAL.has(w.toLowerCase())||own(w)?w:'…'):/["'`]/.test(w)?"'":'…')
     .replace(/…(?:[\s'#.,:;()_-]*…)+/g,'…').replace(/\s+/g,' ').trim().slice(0,160)}
-const VER='2026-12-28.1132',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
+const VER='2026-12-28.1145',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
 const get=()=>{try{const v=JSON.parse(localStorage.getItem('fdr:bug'));return v&&Array.isArray(v.s)&&Array.isArray(v.q)?v:{d:0,s:[],q:[]}}catch(e){return ram}},put=v=>{ram=v;try{localStorage.setItem('fdr:bug',JSON.stringify(v))}catch(e){}},day=()=>Math.floor(Date.now()/864e5);
 let ram={d:0,s:[],q:[]},own=null,tm=0,busy=false;
 const mine=w=>{if(!own)own=new Set([].concat(...[...document.scripts].map(s=>s.textContent.match(/[A-Za-z_$][\w$]*/g)||[])));return own.has(w)};
@@ -64,7 +64,7 @@ addEventListener('load',()=>{if(get().q.length)setTimeout(send,4000);
   setTimeout(()=>{const n=performance.getEntriesByType('navigation')[0],t=self.fdT||(n?n.loadEventEnd-n.startTime:0);if(shown&&t>9000)note('slow',{code:t>25e3?'SLOW_25':t>15e3?'SLOW_15':'SLOW_9'},'opening')},300);
   setTimeout(()=>{if(!document.querySelector('.view.on')&&!document.getElementById('intro'))note('code',{code:'BLANK'},'start')},12000)})
 })()</script>
-<meta name="fundora-version" content="2026-12-28.1132">
+<meta name="fundora-version" content="2026-12-28.1145">
 <meta name="description" content="Fundora is a free money planner for students and first-time earners in India: a budget plan, a daily spend tracker, savings goals and a health score.">
 <meta property="og:title" content="Fundora"><meta property="og:description" content="Fundora is a free money planner for students and first-time earners in India: a budget plan, a daily spend tracker, savings goals and a health score."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -949,7 +949,7 @@ body:has(#v-welcome.on) :is(#connect,#fab,#sc-b,#sync){display:none!important}
 .now:is(.go) :is(.q1,.q2,.mood>*,.mood div,.lpc label,.lpc input,.mds svg,#w-gt,.gl,.ga,.gd,.gt){transition:none!important}
 .go #w-face{transition:opacity .25s ease-out 2.05s,transform .55s cubic-bezier(.3,1.5,.5,1) 2.05s}.go .mds svg{transition:opacity .25s ease-out calc(2.25s + var(--i)*80ms),transform .45s cubic-bezier(.3,1.6,.5,1) calc(2.25s + var(--i)*80ms)}
 /* people scroll on: the screen goes dark and the lid closes. The rest stays */
-.cl :is(.lid,.shl){transform:rotateX(-90deg);transition:transform 1s cubic-bezier(.5,0,.4,1) .08s}.cl .scr::after{opacity:1;transition:opacity .22s ease-out}.cl .glw{opacity:0;transition:opacity .3s}
+.cl :is(.lid,.shl){transform:rotateX(-90deg);transition:transform .8s cubic-bezier(.36,0,.3,1)}.cl .scr::after{opacity:1;transition:opacity .22s ease-out}.cl .glw{opacity:0;transition:opacity .3s}
 .cl :is(.gl,.ga,.gt){opacity:0;transition:opacity 0s .3s,stroke-dashoffset 0s .3s}.cl .gl{stroke-dashoffset:1}.cl .gd{transform:scale(0);transition:transform 0s .3s}
 @media(max-width:860px){.wl .w4{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "l" "c";gap:22px}.lap{max-width:560px;width:100%;justify-self:center}}
 .w5{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px var(--g);align-items:center}.w5 .hlf{width:100%;max-width:360px;margin:0;--hairline-plate:var(--bg)}
@@ -2402,23 +2402,28 @@ function scenes(){const h=document.querySelector('header.cp')||document.querySel
 addEventListener('resize',()=>{if($('v-welcome').classList.contains('on'))scenes()});
 $('v-welcome').addEventListener('focusin',e=>{const x=e.target.closest('.sx');if(!x||!e.target.matches(':focus-visible')||getComputedStyle(x.firstElementChild).position!=='fixed')return;const r=x.getBoundingClientRect(),h=innerHeight;if(r.top>h*.12||r.bottom<h*.9)scrollTo({top:r.top+scrollY,behavior:calm?'auto':'smooth'})});
 /* the laptop lies there closed. When people get to it, it opens by itself, and then the chart, the money, the face and the rest come one after the other.
-   When people scroll on, or back, it closes again: only the laptop, the rest stays. When the whole part is below the screen, everything is as at the beginning.
+   Scrolling down opens it, scrolling up closes it at once, and it closes too when people scroll on to the next part. Only the laptop: the rest stays.
+   A tap never opens it. When the whole part is below the screen, everything is as at the beginning.
    Without script, or for people who switched off motion, everything is simply there */
-const LP={s:document.querySelector('.s-re'),io:[],t:[],r:0,on:calm,a:false,z:false,p:document.createElement('i')};LP.p.style.cssText='position:absolute;top:0;width:0;height:100svh;visibility:hidden';$('v-welcome').append(LP.p);if(!calm)LP.s.classList.add('shut');
+const LP={s:document.querySelector('.s-re'),io:[],t:[],r:0,on:calm,a:false,z:false,d:1,y:0,p:document.createElement('i')};LP.p.style.cssText='position:absolute;top:0;width:0;height:100svh;visibility:hidden';$('v-welcome').append(LP.p);if(!calm)LP.s.classList.add('shut');
 function lapCount(){const o=$('w-go'),e=$('w-gm'),m=e.value,t0=performance.now(),go=n=>{const p=Math.min(1,Math.max(0,(n-t0)/800));if(e.value!==m)return;o.textContent=rup(p<1?Math.round(m*(1-Math.pow(1-p,3))/100)*100:+m);if(p<1)LP.r=requestAnimationFrame(go)};o.textContent=rup(0);LP.r=requestAnimationFrame(go)}
 function lapEnd(){LP.t.forEach(clearTimeout);LP.t=[];cancelAnimationFrame(LP.r);LP.s.classList.remove('go','now');if($('w-gm'))$('w-go').textContent=rup(+$('w-gm').value)}
 function lapOpen(){if(LP.on)return;LP.on=true;const c=LP.s.classList,first=c.contains('shut');if(!LP.t.length||first){lapEnd();LP.t=[...(first?[setTimeout(lapCount,1600)]:[]),setTimeout(lapEnd,3400)]}c.add('go');c.remove('shut','cl')}
 function lapClose(){if(!LP.on||calm)return;LP.on=false;LP.s.classList.add('cl')}
 function lapShut(){if(calm)return;LP.on=false;lapEnd();LP.s.classList.remove('cl');LP.s.classList.add('shut')}
+const lapSay=()=>LP.a&&!LP.z&&LP.d>0?lapOpen():lapClose();
+/* which way the page moves. A few pixels do not count, and with a finger a sixth of the screen: there people often go a little too far and come back */
+addEventListener('scroll',()=>{const y=scrollY,q=(y-LP.y)*LP.d;if(q>=0)LP.y=y;else if(-q>(LP.d>0&&matchMedia('(pointer:coarse)').matches?innerHeight/6:12)){LP.d=-LP.d;LP.y=y;lapSay()}},{passive:true});
 function lapWatch(){
-  LP.io.forEach(o=>o.disconnect());LP.io=[];if(calm)return;const q=k=>LP.s.querySelector(k),l=q('.l3d'),r=l.getBoundingClientRect(),h=innerHeight,top=$('v-welcome').style.getPropertyValue('--hh'),see=(e,o,cb)=>{const i=new IntersectionObserver(x=>{cb(x[x.length-1].boundingClientRect);LP.a&&!LP.z?lapOpen():lapClose()},o);i.observe(e);LP.io.push(i)};
+  LP.io.forEach(o=>o.disconnect());LP.io=[];if(calm)return;const q=k=>LP.s.querySelector(k),l=q('.l3d'),r=l.getBoundingClientRect(),h=innerHeight,top=$('v-welcome').style.getPropertyValue('--hh'),see=(e,o,cb)=>{const i=new IntersectionObserver(x=>{cb(x[x.length-1].boundingClientRect);lapSay()},o);i.observe(e);LP.io.push(i)};
   /* the picture stands still and its edge comes up: open when the edge has passed half of the place where the lid will stand. Closed again shortly before the next part comes up */
   if(getComputedStyle(q('.fx')).position==='fixed'){const y=Math.round(r.top+r.height*.5);see(LP.s,{rootMargin:`0px 0px ${y-h}px 0px`},b=>LP.a=b.top<y);see(q('.lz'),{},b=>LP.z=b.top<h)}
   /* where it scrolls with the page: open when the closed laptop has come up a little from the lower edge of the screen, closed when half of it is gone at the top */
   else{see(q('.dck'),{rootMargin:'0px 0px -15% 0px',threshold:.9},b=>LP.a=b.top<h*.85);see(l,{rootMargin:`-${top} 0px 0px 0px`,threshold:[.45,.55]},b=>LP.z=b.top+b.height/2<parseFloat(top))}
   const i=new IntersectionObserver(x=>{const e=x[x.length-1];if(!e.isIntersecting&&e.boundingClientRect.top>0)lapShut()});i.observe(LP.s);LP.io.push(i)}
-/* whoever uses the slider or the keyboard before everything is there gets it at once */
-['pointerdown','focusin'].forEach(k=>LP.s.addEventListener(k,()=>{if(!LP.on)lapOpen();if(LP.t.length)LP.s.classList.add('now')}));
+/* whoever uses the slider before everything is there gets the rest at once. Someone who comes with the Tab key gets the open laptop */
+const lapNow=()=>{if(LP.t.length)LP.s.classList.add('now')};LP.s.querySelector('.lpc').addEventListener('pointerdown',lapNow);
+LP.s.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;LP.d=1;LP.y=scrollY;if(!LP.on)lapOpen();lapNow()});
 /* the parts between the scenes come up softly when they are reached. Everything is visible without this */
 if(!calm){const L=[...document.querySelectorAll('.wl>:not(.scn):is(.w1,.w8,.w7)>*,.w9>h2,.w9>p,.of,.ofg,.w3>*,.w5>*,.w6>h2,.w6 details')],io=new IntersectionObserver(q=>q.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.classList.remove('fu')}}),{rootMargin:'0px 0px -9% 0px'});
   L.forEach(e=>{if(e.matches('.w3 textarea,.w5>:first-child'))e.style.setProperty('--fx','-46px');if(e.matches('.w3>:last-child,.w5>:last-child'))e.style.setProperty('--fx','46px');const k=e.matches('.of,.ofg,.w6 details')?[...e.parentElement.children].indexOf(e)%4:0;e.style.setProperty('--fd',k*70+'ms');e.classList.add('fu','fv');io.observe(e)})}
