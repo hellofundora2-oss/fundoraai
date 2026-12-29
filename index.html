@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-jjrgq+zHipLTZIvmpHGjqmJUnuYFwTxePytavmpcXxY=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LB3whWB2eOF9KaJSP+m7zlFvqlf8w+VoBFFR49JZx6Q=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-BhX/CR1ZKgTjAk4P9hYmsJQ7hdgVZoM7rdCdzUnbntc=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-7+EMnhO8EDZRlqhwt4++fgNHP8ancAwpaA5fk8TVISk=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LB3whWB2eOF9KaJSP+m7zlFvqlf8w+VoBFFR49JZx6Q=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-vZJp0gh6p4EHNutEuI0pwD6eaWJ9nWQarV3JL+/h5A8=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -21,7 +21,7 @@ const USUAL=new Set('a an and are as at be been before after but by can can\'t c
 function plainWords(t,own){
   return String(t==null?'':t).slice(0,500).replace(/\S*:\/\/\S*/g,'…').replace(/[A-Za-z_$][\w$]*(?:'t|'s)?|\d+(?:[.,:]\d+)*|[^\x20-\x7e]|["'`]/g,w=>/^\d/.test(w)?'#':/^[A-Za-z_$]/.test(w)?(USUAL.has(w.toLowerCase())||own(w)?w:'…'):/["'`]/.test(w)?"'":'…')
     .replace(/…(?:[\s'#.,:;()_-]*…)+/g,'…').replace(/\s+/g,' ').trim().slice(0,160)}
-const VER='2026-12-29.1009',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
+const VER='2026-12-29.1028',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
 const get=()=>{try{const v=JSON.parse(localStorage.getItem('fdr:bug'));return v&&Array.isArray(v.s)&&Array.isArray(v.q)?v:{d:0,s:[],q:[]}}catch(e){return ram}},put=v=>{ram=v;try{localStorage.setItem('fdr:bug',JSON.stringify(v))}catch(e){}},day=()=>Math.floor(Date.now()/864e5);
 let ram={d:0,s:[],q:[]},own=null,tm=0,busy=false;
 const mine=w=>{if(!own)own=new Set([].concat(...[...document.scripts].map(s=>s.textContent.match(/[A-Za-z_$][\w$]*/g)||[])));return own.has(w)};
@@ -64,7 +64,7 @@ addEventListener('load',()=>{if(get().q.length)setTimeout(send,4000);
   setTimeout(()=>{const n=performance.getEntriesByType('navigation')[0],t=self.fdT||(n?n.loadEventEnd-n.startTime:0);if(shown&&t>9000)note('slow',{code:t>25e3?'SLOW_25':t>15e3?'SLOW_15':'SLOW_9'},'opening')},300);
   setTimeout(()=>{if(!document.querySelector('.view.on')&&!document.getElementById('intro'))note('code',{code:'BLANK'},'start')},12000)})
 })()</script>
-<meta name="fundora-version" content="2026-12-29.1009">
+<meta name="fundora-version" content="2026-12-29.1028">
 <meta name="description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score.">
 <meta property="og:title" content="Fundora"><meta property="og:description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -677,9 +677,9 @@ body:has(:is(#v-welcome,#v-signin,#v-start).on) #nightbar{display:none!important
     <div>
       <p class="note" id="s-ex" style="margin:0 0 14px" hidden></p>
       <svg id="s-river" role="img" aria-label="How your money flows into needs, wants and savings"></svg>
-      <div class="scroll"><table class="alloc"><thead><tr><th>Goes to</th><th>%</th><th style="text-align:right">Amount</th></tr></thead><tbody id="s-tb"></tbody></table></div>
+      <div><div class="scroll"><table class="alloc"><thead><tr><th>Goes to</th><th>%</th><th style="text-align:right">Amount</th></tr></thead><tbody id="s-tb"></tbody></table></div>
       <p class="small" id="s-sum" style="margin-top:8px"></p>
-      <p id="s-chg" role="status" hidden></p>
+      <p id="s-chg" role="status" hidden></p></div>
     </div>
   </div>
 </div></div></section>
@@ -2155,24 +2155,26 @@ function drawWif(id){
 $('g-list').addEventListener('input',e=>{const id=e.target.dataset.wi;if(!id)return;WIF[id]=+e.target.value;e.target.previousElementSibling.lastChild.textContent=' '+inr(WIF[id]);drawWif(id)});
 
 /* ---------- the river on the Income page ---------- */
+/* the frame never changes: every line has the same small place for its name plus its share of the money. All shares together are always 100, so the whole is always equally high.
+   Inside, each band is exactly as thick as its percent, and it glides to a new one */
 function drawRiver(v=$('s-river'),inc=incNow(),f=inr){
   const W=v.clientWidth;if(!W)return;v.classList.toggle('dry',typing||!okInc());
-  const s=salPct(),G=planOf().map(([n,b],i)=>({n,c:['#2E86C1','#F4B544','#16A085'][i],b:b.map(q=>({k:q[0],n:q[1],r:+s[q[0]]||0}))})),RN=G.reduce((a,g)=>a+g.b.length,0),RK=W+'|'+G.map(g=>g.n+g.b.map(q=>q.n)).join();G.forEach(g=>{g.b.forEach(q=>q.p=100/RN);g.p=100*g.b.length/RN;g.r=r1(g.b.reduce((a,q)=>a+q.r,0))});
-  if(v._k===RK&&v.firstChild){const T=v.querySelectorAll('[data-g]'),A=v.querySelectorAll('[data-a]');G.forEach((g,i)=>T[i].textContent=g.r+'%');G.flatMap(g=>g.b).forEach((q,i)=>{A[i].dataset.a=inc*q.r/100;A[i].textContent=f(inc*q.r/100)});v.querySelector('[data-i]').textContent=f(inc);return}v._k=RK;v.classList.remove('pouring');cancelAnimationFrame(v._p);
-  /* as high as its lines need, and the widest river that still leaves room for every label */
-  const all=100,L=G.flatMap(g=>g.b),sm=W<520,H=sm?Math.max(330,66+L.length*39):Math.max(310,60+L.length*36.5),nw=12,mp=sm?29:31,gg=sm?14:18,x1=sm?W*.27:W*.36,x2=W-(sm?118:182),T=x=>x.toFixed(1);
-  const gap=K=>G.slice(1).map((g,i)=>Math.max(gg,38-(G[i].p+g.p)*K/2)),sum=l=>l.reduce((p,q)=>p+q,0);
-  const fit=K=>{const h=L.map(q=>q.p*K),c=[Math.max(h[0]/2,13)+4],e=h.length-1;for(let i=1;i<=e;i++)c.push(c[i-1]+Math.max(mp,(h[i-1]+h[i])/2+6));return{h,c,end:Math.max(c[e]+Math.max(h[e]/2,16)+2,all*K+sum(gap(K))+8)}};
-  let a=.3,z=6;for(let i=0;i<24;i++){const m=(a+z)/2;fit(m).end<=H?a=m:z=m}const{h,c}=fit(a),gs=gap(a),off=Math.max(0,(H-c[c.length-1]-Math.max(h[h.length-1]/2,16)-2)/2),mid=(H-all*a)/2;
-  let yi=mid,yg=(H-all*a-sum(gs))/2,k=0,o='',lab='';
-  const rib=(xa,ya,xb,yy,hh,cl)=>{const m=T((xa+xb)/2);return `<path d="M${T(xa)} ${T(ya)}C${m} ${T(ya)} ${m} ${T(yy)} ${T(xb)} ${T(yy)}V${T(yy+hh)}C${m} ${T(yy+hh)} ${m} ${T(ya+hh)} ${T(xa)} ${T(ya+hh)}Z" fill="${cl}" opacity=".36"/>`};
-  G.forEach((g,gi)=>{const gh=g.p*a;let yo=yg;o+=rib(nw,yi,x1,yg,gh,g.c)+`<rect x="${T(x1)}" y="${T(yg)}" width="${nw}" height="${T(gh)}" rx="3" fill="${g.c}"/>`;
-    lab+=`<text data-x="${T(x1)}" x="${T(x1+nw+6)}" y="${T(yg+gh/2-1)}">${sm&&g.n==='Save & invest'?'Save':g.n}</text><text data-x="${T(x1)}" data-g class="s" x="${T(x1+nw+6)}" y="${T(yg+gh/2+15)}">${g.r}%</text>`;
-    g.b.forEach(q=>{const y=c[k]+off,hh=h[k++],nm=sm?(isPok()&&SHORTP[q.k])||SHORT[q.k]||q.n:q.n;o+=rib(x1+nw,yo,x2,y-hh/2,hh,g.c)+`<rect x="${T(x2)}" y="${T(y-Math.max(2,hh)/2)}" width="${nw}" height="${T(Math.max(2,hh))}" rx="3" fill="${g.c}"/>`;yo+=hh;
-      lab+=`<text data-x="${T(x2)}" x="${T(x2+nw+6)}" y="${T(y-1)}" style="font-size:${sm?11:12}px">${nm}</text><text data-x="${T(x2)}" data-a="${inc*q.r/100}" class="s" x="${T(x2+nw+6)}" y="${T(y+12)}" style="font-size:${sm?11:12}px">${f(inc*q.r/100)}</text>`});
-    yi+=gh;yg+=gh+(gs[gi]||0)});
-  v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.height=H+'px';
-  v.innerHTML=`<g class="bed">${o}</g><g class="rv">${o}</g><rect x="0" y="${T(mid)}" width="${nw}" height="${T(all*a)}" rx="3" fill="var(--ink)"/>${lab}<text x="${nw+6}" y="${T(H/2-1)}">${sm?'Income':isPok()?'Pocket money':'Your salary'}</text><text class="s" data-i x="${nw+6}" y="${T(H/2+15)}">${f(inc)}</text>`}
+  const s=salPct(),G=planOf().map(([n,b],i)=>({n,c:['#2E86C1','#F4B544','#16A085'][i],b:b.map(q=>({k:q[0],n:q[1],p:+s[q[0]]||0}))})),L=G.flatMap(g=>g.b),N=L.length,sm=W<520,key=W+'|'+G.map(g=>g.n+g.b.map(q=>q.n)).join(),T=x=>x.toFixed(1);G.forEach(g=>g.p=r1(g.b.reduce((a,q)=>a+q.p,0)));
+  const to=L.map(q=>q.p),nw=12,m=sm?29:31,H=Math.max(sm?380:400,N*(sm?41:39)+40),K=(H-16-N*m)/100,mg=Math.min(44,(H-16-100*K)/3),x1=sm?W*.27:W*.36,x2=W-(sm?118:182);
+  if(v._k!==key||!v.firstChild){
+    v._k=key;v._s=to.slice();cancelAnimationFrame(v._p);cancelAnimationFrame(v._g);v._g=0;v.classList.remove('pouring');v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.height=H+'px';
+    const o=G.map((g,i)=>`<path data-r fill="${g.c}" opacity=".36"/><rect data-m x="${T(x1)}" width="${nw}" rx="3" fill="${g.c}"/>`+g.b.map(()=>`<path data-q fill="${g.c}" opacity=".36"/><rect data-e x="${T(x2)}" width="${nw}" rx="3" fill="${g.c}"/>`).join('')).join('');
+    v.innerHTML=`<g class="bed">${o}</g><g class="rv">${o}</g><rect x="0" y="${T(H/2-50*K)}" width="${nw}" height="${T(100*K)}" rx="3" fill="var(--ink)"/>`+G.map(g=>`<text data-gn data-x="${T(x1)}" x="${T(x1+nw+6)}">${sm&&g.n==='Save & invest'?'Save':g.n}</text><text data-g data-x="${T(x1)}" class="s" x="${T(x1+nw+6)}"></text>`).join('')
+      +L.map(q=>`<text data-n data-x="${T(x2)}" x="${T(x2+nw+6)}" style="font-size:${sm?11:12}px">${sm?(isPok()&&SHORTP[q.k])||SHORT[q.k]||q.n:q.n}</text><text data-a data-x="${T(x2)}" class="s" x="${T(x2+nw+6)}" style="font-size:${sm?11:12}px"></text>`).join('')+`<text x="${nw+6}" y="${T(H/2-1)}">${sm?'Income':isPok()?'Pocket money':'Your salary'}</text><text class="s" data-i x="${nw+6}" y="${T(H/2+15)}"></text>`}
+  const A=q=>[...v.querySelectorAll(q)],set=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])},rib=(xa,ya,xb,yy,h)=>{const c=T((xa+xb)/2);return h<.05?'':`M${T(xa)} ${T(ya)}C${c} ${T(ya)} ${c} ${T(yy)} ${T(xb)} ${T(yy)}V${T(yy+h)}C${c} ${T(yy+h)} ${c} ${T(ya+h)} ${T(xa)} ${T(ya+h)}Z`};
+  /* the words: at once */
+  A('[data-g]').forEach((e,i)=>e.textContent=G[i].p+'%');A('[data-a]').forEach((e,i)=>{e.dataset.a=inc*to[i]/100;e.textContent=f(inc*to[i]/100)});v.querySelector('[data-i]').textContent=f(inc);
+  /* everything at its place for these percents */
+  const put=P=>{const B=A('.bed,.rv').map(g=>({r:g.querySelectorAll('[data-r]'),m:g.querySelectorAll('[data-m]'),q:g.querySelectorAll('[data-q]'),e:g.querySelectorAll('[data-e]')})),gn=A('[data-gn]'),gp=A('[data-g]'),n=A('[data-n]'),a=A('[data-a]');let yi=H/2-50*K,yg=(H-100*K-3*mg)/2,ye=8,k=0;
+    G.forEach((g,i)=>{const gh=P.slice(k,k+g.b.length).reduce((x,y)=>x+y,0)*K,y=yg+mg/2;let yo=y;B.forEach(b=>{set(b.r[i],{d:rib(nw,yi,x1,y,gh)});set(b.m[i],{y:T(gh<2?y+gh/2-1:y),height:T(Math.max(2,gh))})});gn[i].setAttribute('y',T(y+gh/2-1));gp[i].setAttribute('y',T(y+gh/2+15));
+      g.b.forEach(()=>{const h=P[k]*K,c=ye+(m+h)/2;B.forEach(b=>{set(b.q[k],{d:rib(x1+nw,yo,x2,c-h/2,h)});set(b.e[k],{y:T(c-Math.max(2,h)/2),height:T(Math.max(2,h))})});n[k].setAttribute('y',T(c-1));a[k].setAttribute('y',T(c+12));yo+=h;ye+=m+h;k++});yi+=gh;yg+=mg+gh})};
+  v._t=to;if(calm||document.hidden){v._s=to.slice();return put(to)}put(v._s);v._put=put;if(v._g||to.every((x,i)=>Math.abs(x-v._s[i])<.02))return;
+  let was=performance.now();const go=t=>{v._g=0;if(!v.isConnected||!v._t||v._t.length!==v._s.length)return;const d=1-Math.exp(-Math.min(60,Math.max(1,t-was))/70);was=t;let on=false;v._s=v._s.map((x,i)=>{const y=x+(v._t[i]-x)*d;if(Math.abs(v._t[i]-y)<.03)return v._t[i];on=true;return y});v._put(v._s);if(on)v._g=requestAnimationFrame(go)};v._g=requestAnimationFrame(go)}
 addEventListener('resize',()=>{if($('v-salary').classList.contains('on'))drawRiver()});
 let typing=false,tyT=null,poured=false;
 function whenSeen(el,cb){el._io?.disconnect();const q=el.getBoundingClientRect();if(q.top<innerHeight*.75&&q.bottom>90)return cb();el._io=new IntersectionObserver(l=>{if(l.some(x=>x.isIntersecting)){el._io.disconnect();cb()}},{threshold:.35});el._io.observe(el)}
@@ -2488,6 +2490,8 @@ const lkDiff=(a,b)=>Object.keys({...a,...b}).map(k=>[k,+a[k]||0,+b[k]||0]).filte
 function lkSay(a,b,k,head){
   const D=lkDiff(a,b),m=D.find(x=>x[0]===k),o=D.filter(x=>x[0]!==k);if(!o.length||!m&&!head)return null;
   const g=(l,w)=>l.length?andJoin(l.map((x,i)=>`${lkNm(x[0])} ${i?'':w+' '}from ${x[1]}% to ${x[2]}%`)):'',dn=o.filter(x=>x[2]<x[1]),up=o.filter(x=>x[2]>x[1]);
+  const sh=l=>l.map(x=>`${lkNm(x[0])} ${x[1]}% to ${x[2]}%`).join(', ');
+  if(o.length>2)return{k:o.map(x=>x[0]),t:`${head||`${lkNm(k)} is ${m[2]}% now, it was ${m[1]}%.`}${dn.length?` Less for: ${sh(dn)}.`:''}${up.length?` More for: ${sh(up)}.`:''} The total stays at 100%.`};
   return{k:o.map(x=>x[0]),t:`${head||`${lkNm(k)} went ${m[2]>m[1]?'up':'down'} from ${m[1]}% to ${m[2]}%.`} So ${[g(dn,'went down'),g(up,'went up')].filter(Boolean).join(', and ')}. The total stays at 100%.`}}
 /* the red line, the lines that moved, and the percent of each group while somebody types */
 function lkPaint(){
