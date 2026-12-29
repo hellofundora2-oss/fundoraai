@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-ShiRbIuYsVvSIWzABIK/JAqD2xXzIhHwZT7XxA7oejo=' 'sha256-RMQummxTN01yiHxJFhxkWYOdgeX1g1q+X6HO65WkCUU=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LB3whWB2eOF9KaJSP+m7zlFvqlf8w+VoBFFR49JZx6Q=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-Uvc8glZKd5mAt4mYU6oMfZcdlok8c6cg02aHFr/6T10=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-4ij1PMFA9zKXKZUXlqZMjUat5XX/RTBeV26v3pCoqRk=' 'sha256-T10F7CWAODUgpUEzgp94xCVp4NaVZVgPFcvVGlmUrFA=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LglV2HoELzth9M3qW1dnv2eTWD80Egj7JhQeZ/OlVec=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-UdblzImNqsz4+9VkADtfJaRESSyi4ckBpnY6kVWSu4g=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -13,7 +13,25 @@ const clean=s=>{if(busy||!hint.test(s))return s;busy=true;try{const t=document.c
     for(const a of[...e.attributes]){const n=a.name.toLowerCase();if(/^on/.test(n)||n==='srcdoc'||n==='formaction'||n==='action'||(/^(href|src|xlink:href|poster|data)$/.test(n)&&!okUrl.test(a.value.trim())))e.removeAttribute(a.name)}}
   return t.innerHTML}catch(x){return ''}finally{busy=false}};
 try{trustedTypes.createPolicy('default',{createHTML:clean,createScriptURL:u=>u==='https://hellofundora2-oss.github.io/fundoraai/sw.js'||u==='https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js'?u:null})}catch(x){}})()</script>
-<script>{const P=/^#(about|contact|privacy|terms|disclaimer)$/,go=()=>{const p=P.exec(location.hash);if(p)location.replace(p[1]+'.html');return p};if(go())document.documentElement.style.visibility='hidden';addEventListener('hashchange',e=>{if(go())e.stopImmediatePropagation()})}</script>
+<script>/* The address bar shows only the name of the site, on every page. Which page is open stands in the history of the tab, so Refresh, Back and Forward work.
+   The rest of the code uses SITEAT.hash and SITEAT.rep(), never the address itself */
+const SITEAT=(()=>{
+  const FILES=/^#(about|contact|privacy|terms|disclaimer)$/,base=()=>location.pathname.replace(/index\.html$/,'')+location.search,norm=x=>(x=String(x).replace(/^[^#]*#?/,''))?'#'+x:'';
+  let cur='';
+  /* the answer of a login never goes into the history */
+  const secret=h=>h.includes('='),put=(h,how)=>{cur=h;history[how](h&&!secret(h)?{h}:null,'',base())};
+  const file=()=>{const p=FILES&&FILES.exec(cur);if(p)location.replace(p[1]+'.html');return !!p};
+  const tell=()=>{if(!file())dispatchEvent(new HashChangeEvent('hashchange'))};
+  put(location.hash||norm(history.state?.h||''),'replaceState');if(file())document.documentElement.style.visibility='hidden';
+  /* somebody typed an address with # or opened a link of an email in this tab */
+  addEventListener('hashchange',e=>{if(!e.isTrusted)return;const h=location.hash;if(h&&secret(h)){e.stopImmediatePropagation();return location.reload()}
+    if(!h)return e.stopImmediatePropagation();put(h,'replaceState');if(file())e.stopImmediatePropagation()});
+  addEventListener('popstate',e=>{if(location.hash)return;cur=norm(e.state?.h||'');tell()});
+  addEventListener('click',e=>{const a=e.target.closest?.('a[href*="#"]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target&&a.target!=='_self'||a.origin+a.pathname!==location.origin+location.pathname)return;
+    if(document.getElementById(a.hash.slice(1)))return;e.preventDefault();H.hash=a.hash});
+  const H={get hash(){return cur},set hash(x){const h=norm('#'+String(x).replace(/^#/,''));if(h===cur)return;put(h,'pushState');setTimeout(tell,0)},rep(x){put(norm(x),'replaceState')}};
+  return H})();
+</script>
 <script>/* when something breaks, the team gets a short note, so that it can be repaired: what broke, on which page and in which browser.
    The note holds no name, no account, no amount and nothing that was typed. This part stands alone, so it also works when the rest does not start */
 (()=>{
@@ -22,7 +40,7 @@ const USUAL=new Set('a an and are as at be been before after but by can can\'t c
 function plainWords(t,own){
   return String(t==null?'':t).slice(0,500).replace(/\S*:\/\/\S*/g,'…').replace(/[A-Za-z_$][\w$]*(?:'t|'s)?|\d+(?:[.,:]\d+)*|[^\x20-\x7e]|["'`]/g,w=>/^\d/.test(w)?'#':/^[A-Za-z_$]/.test(w)?(USUAL.has(w.toLowerCase())||own(w)?w:'…'):/["'`]/.test(w)?"'":'…')
     .replace(/…(?:[\s'#.,:;()_-]*…)+/g,'…').replace(/\s+/g,' ').trim().slice(0,160)}
-const VER='2026-12-29.1428',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
+const VER='2026-12-29.1510',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
 const get=()=>{try{const v=JSON.parse(localStorage.getItem('fdr:bug'));return v&&Array.isArray(v.s)&&Array.isArray(v.q)?v:{d:0,s:[],q:[]}}catch(e){return ram}},put=v=>{ram=v;try{localStorage.setItem('fdr:bug',JSON.stringify(v))}catch(e){}},day=()=>Math.floor(Date.now()/864e5);
 let ram={d:0,s:[],q:[]},own=null,tm=0,busy=false;
 const mine=w=>{if(!own)own=new Set([].concat(...[...document.scripts].map(s=>s.textContent.match(/[A-Za-z_$][\w$]*/g)||[])));return own.has(w)};
@@ -42,7 +60,7 @@ function note(k,what,w){
     if(er&&!code){if(SKIP.test(er.name+': '+er.message)||SKIP.test(er.name)||SKIP.test(er.message))return;const f=where(er);if(f===null)return;k=k==='login'||k==='save'?'code':k;at=f||at;m=(er.name||'Error')+': '+plainWords(er.message,mine)}
     else m=code?(/^[A-Z][A-Z0-9_]{1,60}$/.test(code)?code:'OTHER'):plainWords(what,mine);
     if(!m||SKIP.test(m))return;const s=get(),t=day(),id=[k,m,at.split(':')[0]].join('|');if(s.d!==t){s.d=t;s.s=[]}if(s.s.includes(id)||s.s.length>4)return;
-    s.s.push(id);s.q=s.q.slice(-3);s.q.push({k,m:m.slice(0,200),w:at.slice(0,200),p:(/^#([a-z]{1,12})/.exec(location.hash)||['',''])[1],b:browser(),v:VER});put(s);clearTimeout(tm);tm=setTimeout(send,2500)}
+    s.s.push(id);s.q=s.q.slice(-3);s.q.push({k,m:m.slice(0,200),w:at.slice(0,200),p:(/^#([a-z]{1,12})/.exec(SITEAT.hash)||['',''])[1],b:browser(),v:VER});put(s);clearTimeout(tm);tm=setTimeout(send,2500)}
   catch(x){}}
 /* sends what is waiting. Without internet it waits for the next time */
 async function send(keep){
@@ -65,7 +83,7 @@ addEventListener('load',()=>{if(get().q.length)setTimeout(send,4000);
   setTimeout(()=>{const n=performance.getEntriesByType('navigation')[0],t=self.fdT||(n?n.loadEventEnd-n.startTime:0);if(shown&&t>9000)note('slow',{code:t>25e3?'SLOW_25':t>15e3?'SLOW_15':'SLOW_9'},'opening')},300);
   setTimeout(()=>{if(!document.querySelector('.view.on')&&!document.getElementById('intro'))note('code',{code:'BLANK'},'start')},12000)})
 })()</script>
-<meta name="fundora-version" content="2026-12-29.1428">
+<meta name="fundora-version" content="2026-12-29.1510">
 <meta name="description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score.">
 <meta property="og:title" content="Fundora"><meta property="og:description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -218,7 +236,7 @@ const x=()=>{clearTimeout(T);removeEventListener('keydown',x);i.remove();if(B)B.
   play=()=>{V=tune(C,C.currentTime+.03)},L=()=>!self.fdT,end=()=>{const q=()=>{T=L()?setTimeout(q,500):void x()};clearTimeout(T);T=setTimeout(q,6000);if(H)document.removeEventListener('fdup',H);H=null;const a=i.getAnimations?.()[0],t0=performance.now();if(a&&L()){const d=a.effect.getTiming().delay;a.pause();H=()=>{a.currentTime=Math.min(d,performance.now()-t0);a.play()};document.addEventListener('fdup',H,{once:true})}},
   /* once more from the start, this time with sound */
   again=()=>{const s=i.querySelector('svg');s.replaceWith(s.cloneNode(true));i.style.animation='none';i.getBoundingClientRect();i.style.animation='';end();play()};
-let fast=false;if(!logo){if(/^#m(anage|queries|clients|logins|reports|sec|team)$/.test(location.hash))return x();
+let fast=false;if(!logo){if(/^#m(anage|queries|clients|logins|reports|sec|team)$/.test(SITEAT.hash))return x();
   try{if(sessionStorage.getItem('fdr:intro')){fast=true;i.classList.add('fast')}sessionStorage.setItem('fdr:intro','1')}catch(e){}}
 i.addEventListener('click',x);addEventListener('keydown',x,{once:true});i.addEventListener('animationend',e=>{if(e.target===i)x()});end();
 /* the sound belongs to the first opening and to the logo, not to the short one after a reload, and never to a tab in the background or to people who want no motion */
@@ -234,7 +252,7 @@ show(I);
 /* the logo at the top: the whole opening again, with the sound, and then the welcome page from its start. fdon: it begins, fdin: it is over (scene.js, pages.js) */
 document.addEventListener('click',e=>{
   if(!e.target.closest||!e.target.closest('header.cp a.logo')||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||still()||document.getElementById('intro'))return;
-  const n=P.cloneNode(true);document.dispatchEvent(new Event('fdon'));document.body.prepend(n);if(location.hash==='#welcome')scrollTo({top:0,behavior:'instant'});show(n,true)})})()</script>
+  const n=P.cloneNode(true);document.dispatchEvent(new Event('fdon'));document.body.prepend(n);if(SITEAT.hash==='#welcome')scrollTo({top:0,behavior:'instant'});show(n,true)})})()</script>
 </div>
 <canvas id="bg-a" aria-hidden="true"></canvas><canvas id="bg-d" aria-hidden="true"></canvas>
 <style>
@@ -1744,7 +1762,7 @@ async function connect(){
       if(s.exists){const v=load(s.data());LS.set('p',v);if(DEMO)DEMO.P=v;else{P=v;fill();renderAll()}}
       else if(s.metadata.fromCache)return;
       else if(localP){pRef.set(clone(DEMO?DEMO.P:P)).catch(()=>{})}
-      rd.p=true;if(s.exists&&FIRST){FIRST=false;if(!location.hash)route()}done();
+      rd.p=true;if(s.exists&&FIRST){FIRST=false;if(!SITEAT.hash)route()}done();
     },()=>{rd.p=false});
     dCol.onSnapshot(q=>{
       if(q.metadata.fromCache&&q.empty)return;
@@ -1829,7 +1847,7 @@ function emUp(){
   if(DEMO||LOCKED||!(+P.em.have>0)||P.em.mv)return;P.em.mv=1;
   if(!emGoals().length){const d=new Date();d.setMonth(d.getMonth()+12);GOALS['emfund']={name:'Emergency fund',target:Math.max(1,Math.round((+P.em.exp||0)*(+P.em.months||6)),+P.em.have),saved:+P.em.have,date:ds(d),pr:1};saveGoal('emfund')}saveP()}
 /* opens Goals with an emergency goal ready to add */
-document.addEventListener('click',e=>{if(!e.target.closest?.('[data-emg]'))return;location.hash='#goals';setTimeout(()=>{resetGF();$('g-name').value='Emergency fund';$('g-tgt').value=Math.max(500,Math.ceil(needNow()*CUSH()[1]/500)*500);$('g-pr').value=1;$('gf').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});$('g-sv').focus({preventScroll:true});$('g-sv').select()},60)});
+document.addEventListener('click',e=>{if(!e.target.closest?.('[data-emg]'))return;SITEAT.hash='#goals';setTimeout(()=>{resetGF();$('g-name').value='Emergency fund';$('g-tgt').value=Math.max(500,Math.ceil(needNow()*CUSH()[1]/500)*500);$('g-pr').value=1;$('gf').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});$('g-sv').focus({preventScroll:true});$('g-sv').select()},60)});
 
 /* what if: each choice shows the points it would bring. Only choices that still bring some are offered */
 const HWO=[['save',()=>'Save 10% more of my money',0],['em',()=>`Build ${CUSH()[1]} months of emergency money`,1],['log',()=>'Log my spends every day for a week',3],['goal',()=>'Add a goal and put money in it',4],['sip',()=>isPok()?'Put a little aside every month':'Start a small SIP, such as ₹500 a month',5],['ins',()=>'Get health insurance',6]];
@@ -2517,7 +2535,7 @@ $('b-lim').addEventListener('focusout',()=>setTimeout(()=>{if(!$('b-lim').contai
 
 /* budget */
 $('b-lim').addEventListener('input',e=>{const k=e.target.dataset.bud;if(!k)return;const b={...Object.fromEntries(CATS.map(c=>[c[0],0])),...(okBud()?to4(budget()):{})};b[k]=Math.max(0,+e.target.value||0);P.budget=b;saveP();renderBudget();renderHome();renderTrack()});
-$('b-auto').addEventListener('click',()=>{if(!okInc()){toast('Add your monthly money first.');location.hash='#salary';return}P.budget=null;saveP();$('b-lim').innerHTML='';renderAll()});
+$('b-auto').addEventListener('click',()=>{if(!okInc()){toast('Add your monthly money first.');SITEAT.hash='#salary';return}P.budget=null;saveP();$('b-lim').innerHTML='';renderAll()});
 
 /* goals */
 const gDefault=()=>{const d=new Date();d.setMonth(d.getMonth()+12);return ds(d)};
@@ -2900,9 +2918,9 @@ function wOn(){const n=parseD(today());if(!wRun){wRun=true;wSmall();wSms()}wRive
 $('w-inc').addEventListener('input',()=>{wMoved=true;wRiver()});$('w-gm').addEventListener('input',wGoal);
 $('w-ch').addEventListener('click',e=>{const b=e.target.closest('[data-wd]');if(!b)return;const was=wPick;wPick=+b.dataset.wd;wSmall();wShow(was);document.querySelector(`[data-wd="${wPick}"]`)?.focus()});
 addEventListener('resize',()=>{if($('v-welcome').classList.contains('on')){wRiver();wGoal()}});
-$('v-welcome').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;if(!inside()){if(!AU){LM='up';NEXT=b.dataset.n||'home'}location.hash='#login';return}FIRST=false;
+$('v-welcome').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;if(!inside()){if(!AU){LM='up';NEXT=b.dataset.n||'home'}SITEAT.hash='#login';return}FIRST=false;
   if(b.dataset.w==='demo')demoOn();else if(!DEMO&&!myName())return openStart(true);else wKeep();
-  location.hash='#'+(b.dataset.n||'home');if(b.dataset.q)setTimeout(()=>{aiOpen(true);aiAsk(b.dataset.q)},400)});
+  SITEAT.hash='#'+(b.dataset.n||'home');if(b.dataset.q)setTimeout(()=>{aiOpen(true);aiAsk(b.dataset.q)},400)});
 /* The amount chosen on the welcome page is kept when the person really starts (Start or Skip), not when the step only opens: leaving halfway
    brings the welcome page back. It is used only while nothing but a name is saved, so it never replaces an amount or a plan of their own */
 const wSigOf=o=>{const v=load(o),e=q=>Object.entries(q).sort();const B=okBs(v.bs);return JSON.stringify({...v,name:'',age:0,pn:0,nt:0,ag:0,stage:'',sf:null,bs:B&&(Object.keys(B.i).length||Object.keys(B.f).length)?B:null,did:{...v.did,src:0,sfq:0},sal:e(v.sal||SPC[v.salPre]||SPC.std),pok:e(v.pok||POK0)})},W0=wSigOf();let wSig=W0;
@@ -3128,7 +3146,7 @@ $('st-n').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();
 $('stf').addEventListener('submit',e=>{
   e.preventDefault();const er=$('st-e'),n=$('st-n').value.replace(/[<>\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim().slice(0,24),a=Math.round(+$('st-a').value);er.textContent='';
   if(!n){er.textContent='Write your name.';$('st-n').focus();return}const no=ageBad(a,$('st-g').checked);if(no){er.textContent=no[0];$(no[1]==='gd'?'st-g':'st-a').focus();return}
-  if(DEMO)return $('std').close();if(stGo)wKeep();P.name=n;P.age=a;outUI();if(!$('wa-nm').value)$('wa-nm').value=n;if(!$('wa-ag').value)$('wa-ag').value=a;saveP();renderAll();$('std').close();if(stGo)location.hash='#'+firstPage();else toast('Saved.')});
+  if(DEMO)return $('std').close();if(stGo)wKeep();P.name=n;P.age=a;outUI();if(!$('wa-nm').value)$('wa-nm').value=n;if(!$('wa-ag').value)$('wa-ag').value=a;saveP();renderAll();$('std').close();if(stGo)SITEAT.hash='#'+firstPage();else toast('Saved.')});
 /* ================================ ready answers ================================
    Common money questions, answered on this device with the person's own amounts. No AI and no server: nothing typed here leaves the browser.
    General rules only, never which product to buy. Facts that can change carry the month they were checked and where to look them up. */
@@ -3413,7 +3431,7 @@ function aiAnswer(m,q){
   if(m.st==='ok'&&m.t&&!m.sos){const w=aiE('div','ft2'),own=/^(left|spent|goals)$/.test(m.id||'');
     if(!m.near&&!m.free&&!/^h/.test(m.id||''))b.append(aiE('p','gi',own?'Worked out from what you entered in Fundora.':'General information, not investment advice.'));
     if(m.call){const a=aiE('a','btn coral','Call '+m.call);a.href='tel:'+m.call;w.append(a)}
-    if(m.go)w.append(aiBtn(m.go[0],()=>{const h=m.go[1];aiShut();location.hash=h}));
+    if(m.go)w.append(aiBtn(m.go[0],()=>{const h=m.go[1];aiShut();SITEAT.hash=h}));
     if(!m.near&&!(m.free&&!m.call))w.append(aiBtn('Copy',()=>navigator.clipboard?.writeText(m.t.replace(/\*\*/g,'')).then(()=>toast('Copied.'),()=>toast('Your browser did not allow copying.'))));
     w.append(aiTeam(q));if(w.childElementCount)b.append(w)}
   return b}
@@ -3455,7 +3473,7 @@ $('ai').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();
 $('ai-i').addEventListener('input',()=>{aiGrow();aiTok()});$('ai-i').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!$('ai-s').disabled&&!aiCtl)aiAsk($('ai-i').value)}});
 $('ai-f').addEventListener('submit',e=>{e.preventDefault();if(aiCtl)aiCtl.abort();else aiAsk($('ai-i').value)});
 {let y0=0;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-y0)<12)return;if(matchMedia('(pointer:coarse)').matches)$('ai-b').classList.toggle('away',y>y0&&y>140);y0=y},{passive:true})}/* the circle belongs to Home: leaving Home closes the chat, and coming back finds it as it was */
-addEventListener('hashchange',()=>{$('ai-b').classList.remove('away','hi');if(!/^#?(home)?$/.test(location.hash))aiShut();aiHint()});
+addEventListener('hashchange',()=>{$('ai-b').classList.remove('away','hi');if(!/^#?(home)?$/.test(SITEAT.hash))aiShut();aiHint()});
 /* a short label tells what the circle is for: once a visit, until the chat has been opened */
 function aiHint(){try{if(LOCKED||aiS().o||!$('v-home').classList.contains('on')||sessionStorage.getItem('fdr:hi'))return;if($('intro')){setTimeout(aiHint,1500);return}sessionStorage.setItem('fdr:hi','1');$('ai-b').classList.add('hi');setTimeout(()=>$('ai-b').classList.remove('hi'),8000)}catch(e){}}setTimeout(aiHint,1200);
 /* on a phone the chat follows the part of the screen that the keyboard leaves free */
@@ -3522,7 +3540,7 @@ $('lck-f').addEventListener('submit',async e=>{
   if(r==='damaged'){m.textContent='These records are damaged and cannot be opened.';return}
   if(r==='wrong'){const q=PINF.miss();m.textContent=q.u?'Too many wrong tries. Wait '+waitTxt(q.u)+'.':'That PIN is not right.';p.focus();return}
   PINF.ok();$('lck-c').querySelectorAll('.w').forEach(w=>w.classList.add('on'));setTimeout(()=>{$('lck').close();afterUnlock()},calm?0:760)});
-function afterUnlock(){FIRST=false;localP=LS.get('p');localDays=full(LS.get('days'));localGoals=full(LS.get('goals'));P=load(localP);DAYS=localDays||{};GOALS=localGoals||{};waLoad();['k1','k2','k3','k4','hs'].forEach(stopTw);auLoad();fill();lockUI();route();renderAll();if(location.hash==='#salary')openRiver();siteStart()}
+function afterUnlock(){FIRST=false;localP=LS.get('p');localDays=full(LS.get('days'));localGoals=full(LS.get('goals'));P=load(localP);DAYS=localDays||{};GOALS=localGoals||{};waLoad();['k1','k2','k3','k4','hs'].forEach(stopTw);auLoad();fill();lockUI();route();renderAll();if(SITEAT.hash==='#salary')openRiver();siteStart()}
 $('lck-x').addEventListener('click',()=>{$('lck-e').hidden=!$('lck-e').hidden});
 $('lck-go').addEventListener('click',()=>{LOCKED=false;VM=VK=null;wipeLS();rawSet('fdr:had','1');try{localStorage.setItem('fdr:erased',Date.now());localStorage.removeItem('fdr:erased')}catch(e){}location.reload()});
 const openPin=()=>{$('pnf').reset();$('pnx').reset();$('pn-e').textContent=$('pn-e0').textContent='';$('pnd-h').textContent='Lock with a PIN';$('pn-b').textContent='Turn on the lock';lockUI();$('pnd').showModal()};
@@ -3615,7 +3633,7 @@ new ResizeObserver(()=>{if(P.sf&&!sfEd&&$('v-home').classList.contains('on'))sfD
 function bgShow(k){$('sg-1').hidden=k!==1;$('sg-2').hidden=k!==2;if(k===2){const s=P.sf,r=sfNow();if(!s||r.pay)return bgShow(1);tw('sg',r.per,v=>$('sg-v').textContent=inr(v),500);$('sg-t').innerHTML=r.per>0?`a day is safe until your payday on ${sfDay(s.pd)}. That is ${nDays(r.days)}.`:'There is nothing left for the days until payday. Check the two amounts.';if(document.activeElement!==$('sg-l'))$('sg-l').value=s.bl||'';sfDraw($('sg-c'),s,r,1)}}
 $('sg-f').addEventListener('submit',e=>{e.preventDefault();const v=sfRead('sg');if(!v)return;stopTw('sg');sfSet(v);bgShow(2);$('sg-2').focus({preventScroll:true});scrollTo(0,0)});
 $('sg-l').addEventListener('input',e=>{if(!P.sf)return;const v=Math.max(0,+e.target.value||0),bad=v>P.sf.b;$('sg-e').textContent=bad?'That is more than what is in your account.':'';if(bad)return;P.sf=okSf({...P.sf,bl:v});saveP();renderAll();bgShow(2)});
-$('v-start').addEventListener('click',e=>{const b=e.target.closest('[data-bg]');if(!b)return;if(b.dataset.bg==='back'){bgShow(1);$('sg-b').value=P.sf?.b??'';$('sg-d').value=P.sf?.pd||'';sfPress('sg');return}P.did.sfq=1;saveP();location.hash='#home'});
+$('v-start').addEventListener('click',e=>{const b=e.target.closest('[data-bg]');if(!b)return;if(b.dataset.bg==='back'){bgShow(1);$('sg-b').value=P.sf?.b??'';$('sg-d').value=P.sf?.pd||'';sfPress('sg');return}P.did.sfq=1;saveP();SITEAT.hash='#home'});
 /* where someone goes after the login or the first press on Start: the two questions, if they were never asked */
 const firstPage=()=>P.sf||P.did.sfq||DEMO?'home':'start';
 /* ---------- a statement from PhonePe, Google Pay, Paytm or a bank, as PDF or CSV. It is read here on this device. The file goes nowhere and is not kept ---------- */
@@ -3909,7 +3927,7 @@ function pwInfo(w,em='',n=''){
 /* which page may open: without an account only the welcome page and this one */
 function gate(h){
   if(/^(v|pw)=[\w-]{20,400}$/.test(h)){location.reload();return 'login'} /* a link from an email, opened in a tab where Fundora is open already */
-  if(LOCKED)return h;const to=x=>{history.replaceState(null,'',location.pathname+'#'+x);return x};if(h==='signin')h=to('login');
+  if(LOCKED)return h;const to=x=>{SITEAT.rep(location.pathname+'#'+x);return x};if(h==='signin')h=to('login');
   if(h==='privacy'){setTimeout(()=>{if(!$('pvd').open)$('pvd').showModal()},0);h=inside()?to('home'):to('welcome')}
   if(inside())return h==='login'&&!(CD&&CD.k==='pw')?to('home'):h;
   if(h==='login'||(h==='welcome'))return h;if(!h&&!AU)return 'welcome';if(h&&VIEWS.includes(h))NEXT=h;return to('login')}
@@ -3968,7 +3986,7 @@ async function opened(){let r;if(AU.st==='out')AU.st='load';try{r=await syPull()
 function lights(){lgAll=true;lgCity();setTimeout(go,calm?0:800)}
 function go(){
   if(!inside())return;const n=VIEWS.includes(NEXT)&&!MV.includes(NEXT)&&!['welcome','login','signin','home'].includes(NEXT)?NEXT:firstPage();NEXT='';FIRST=false;lgAll=false;LM='in';wasHere=true;rawSet('fdr:had','1');$('lgf').reset();
-  localP=LS.get('p');localDays=full(LS.get('days'));localGoals=full(LS.get('goals'));outUI();wKeep();fill();renderAll();location.hash='#'+n;syRun();if(LS.get('old'))setTimeout(askOld,700);ageGate()}
+  localP=LS.get('p');localDays=full(LS.get('days'));localGoals=full(LS.get('goals'));outUI();wKeep();fill();renderAll();SITEAT.hash='#'+n;syRun();if(LS.get('old'))setTimeout(askOld,700);ageGate()}
 /* Fundora is for people of 18 and older. An older account that says something else has to correct it, or it is closed */
 const tooYoung=()=>inside()&&!DEMO&&P.age>0&&P.age<18;
 function ageGate(){if(!tooYoung()||document.querySelector('dialog[open]'))return;if($('intro'))return void setTimeout(ageGate,1200);$('ag-t').textContent=`Your account says that you are ${P.age}. From now on, only people of 18 and older can use Fundora.`;$('agd').showModal()}
@@ -3977,11 +3995,11 @@ for(const i of['std','erd','ptd','med'])$(i).addEventListener('close',()=>setTim
 /* logging out wipes this browser's copy and starts the page again, so nothing stays in the memory either */
 function leave(why){
   SYX=true;clearTimeout(syT);clearTimeout(pTimer);AU=null;VM=VK=null;LOCKED=false;wipeLS();if(why!=='erased')rawSet('fdr:had','1');SS.set('bye',why);SS.set('intro',1);
-  try{localStorage.setItem('fdr:erased',Date.now());localStorage.removeItem('fdr:erased')}catch(e){}history.replaceState(null,'',location.pathname+'#welcome');location.reload()}
+  try{localStorage.setItem('fdr:erased',Date.now());localStorage.removeItem('fdr:erased')}catch(e){}SITEAT.rep(location.pathname+'#welcome');location.reload()}
 /* the login was ended somewhere else: a new password, or a closed account */
-function ended(code){if(code==='USER_NOT_FOUND'||syGone)return leave('gone');const {uid,em,pv,vf}=AU;AU={uid,em,pv,vf,st:'out'};auSave();outUI();document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(VIEWS.includes(location.hash.slice(1)))NEXT=location.hash.slice(1);LM='again';location.hash='#login';if(code==='USER_DISABLED')setTimeout(()=>lgMode('again',LTX.USER_DISABLED),50)}
+function ended(code){if(code==='USER_NOT_FOUND'||syGone)return leave('gone');const {uid,em,pv,vf}=AU;AU={uid,em,pv,vf,st:'out'};auSave();outUI();document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(VIEWS.includes(SITEAT.hash.slice(1)))NEXT=SITEAT.hash.slice(1);LM='again';SITEAT.hash='#login';if(code==='USER_DISABLED')setTimeout(()=>lgMode('again',LTX.USER_DISABLED),50)}
 /* the account is there, but its records are gone: this browser's copy waits until the person decides */
-function emptied(){LS.del('own');oldAside();LS.set('own',AU.uid);AU.st='new';auSave();outUI();LM='new';location.hash='#login'}
+function emptied(){LS.del('own');oldAside();LS.set('own',AU.uid);AU.st='new';auSave();outUI();LM='new';SITEAT.hash='#login'}
 
 /* ---------- Google ---------- */
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),rnd=()=>hex(crypto.getRandomValues(new Uint8Array(20)));
@@ -3990,11 +4008,11 @@ async function gGo(why){
   const q=new URLSearchParams({client_id:FB.client,redirect_uri:h,response_type:'id_token',scope:'openid email',state:g.s,nonce:hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(n)))});if(AU&&AU.em)q.set('login_hint',AU.em);else q.set('prompt','select_account');
   location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+q)}
 /* back from Google: the answer stands behind the # of the address and is taken out of it at once */
-{const h=location.hash.slice(1);if(/(^|&)state=/.test(h)&&/(^|&)(id_token|error)=/.test(h)){const q=new URLSearchParams(h),g=SS.get('g');SS.set('g',null);history.replaceState(null,'',location.pathname+'#login');GB={g,tk:q.get('id_token')||'',no:q.get('error')||'',ok:!!g&&q.get('state')===g.s&&Date.now()-g.t<36e5};LM='load'}}
+{const h=SITEAT.hash.slice(1);if(/(^|&)state=/.test(h)&&/(^|&)(id_token|error)=/.test(h)){const q=new URLSearchParams(h),g=SS.get('g');SS.set('g',null);SITEAT.rep(location.pathname+'#login');GB={g,tk:q.get('id_token')||'',no:q.get('error')||'',ok:!!g&&q.get('state')===g.s&&Date.now()-g.t<36e5};LM='load'}}
 /* the links in our own emails: #v= confirms the address, #pw= lets its owner choose a new password. The code is taken out of the address at once and is never kept */
-{const q=/^#(v|pw)=([\w-]{20,400})$/.exec(location.hash);if(q){CD={k:q[1],c:q[2],em:''};history.replaceState(null,'',location.pathname+'#login');LM='load'}}
+{const q=/^#(v|pw)=([\w-]{20,400})$/.exec(SITEAT.hash);if(q){CD={k:q[1],c:q[2],em:''};SITEAT.rep(location.pathname+'#login');LM='load'}}
 async function cdBack(){
-  const{k,c}=CD,show=(m,t,ok)=>{if(m!==LM||!$('v-login').classList.contains('on')){LM=m;location.hash='#login'}lgMode(m,ok?'':t);if(ok)$('lg-p').textContent=t};
+  const{k,c}=CD,show=(m,t,ok)=>{if(m!==LM||!$('v-login').classList.contains('on')){LM=m;SITEAT.hash='#login'}lgMode(m,ok?'':t);if(ok)$('lg-p').textContent=t};
   if(k==='pw'){lgMode('load');try{const r=await idt('resetPassword',{oobCode:c});CD.em=r.email||'';lgMode('newpw')}catch(e){CD=null;show(AU?'again':'forgot',ltx(e)+(OLDL===LTX[e.code]?' Write your email, and we send you a new one.':''))}return}
   let em='',x='';if(!inside())lgMode('load');try{em=(await idt('update',{oobCode:c})).email||''}catch(e){x=ltx(e)}CD=null;
   if(inside()){if(!AU.vf&&await vCheck()){if($('v-login').classList.contains('on'))lights();return}if(AU.vf){syRun();if(!x&&em&&em!==AU.em)toast('The email '+em+' is confirmed.')}else toast(x||'That was the email of another account.');return}
@@ -4004,7 +4022,7 @@ async function newPw(w){
   try{await idt('resetPassword',{oobCode:CD.c,newPassword:w})}catch(e){if(/OOB_CODE/.test(e.code))CD=null;throw e}
   const em=CD.em;CD=null;try{await enter(await idt('signInWithPassword',{email:em,password:w,returnSecureToken:true}),'password');toast('Your new password is saved.')}catch(e){if(AU&&AU.st==='load')throw e;lgMode('in');$('lg-e').value=em;$('lg-p').textContent='Your new password is saved. Now log in with it.'}}
 async function gBack(){
-  const {g,tk,no,ok}=GB;GB=null;const m=AU?(AU.st==='out'?'again':'load'):g&&g.y==='in'?'in':'up',stay=t=>{if(inside()){location.hash='#home';toast(t)}else lgMode(m,t)};
+  const {g,tk,no,ok}=GB;GB=null;const m=AU?(AU.st==='out'?'again':'load'):g&&g.y==='in'?'in':'up',stay=t=>{if(inside()){SITEAT.hash='#home';toast(t)}else lgMode(m,t)};
   if(g){NEXT=g.x||'';if(g.nm)$('lg-n').value=clName(String(g.nm));if(g.ag)$('lg-a').value=g.ag;if(g.gd)$('lg-gd').checked=true;if(g.ok)$('lg-ok').checked=true;if(g.w){$('w-inc').value=g.w;wMoved=true}}
   if(no==='access_denied')return stay('Google login was cancelled.');if(!ok||no||!tk)return stay('That login did not finish. Please try again.');
   const c=claims(tk);if(c.aud!==FB.client||c.nonce!==hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(g.n))))return stay('That login did not finish. Please try again.');
@@ -4014,7 +4032,7 @@ async function gBack(){
     let j;try{j=await ask('')}catch(e){if(e.code!=='MISSING_OR_INVALID_NONCE')throw e;j=await ask('&nonce='+g.n)}
     if(!j.idToken){if(j.email)$('lg-e').value=j.email;return AU?stay(LTX.OTHER):lgMode('in','This email already has a password here. Log in with it.')}
     if(AU&&j.localId!==AU.uid&&['again','erase','ok'].includes(g.y)){if(j.isNewUser)idt('delete',{idToken:j.idToken}).catch(()=>{});return stay(LTX.OTHER)}
-    if(g.y==='erase'&&inside()){Object.assign(AU,{rt:j.refreshToken,it:j.idToken,ex:Date.now()+(+j.expiresIn||3600)*1000,at:Date.now()});auSave();location.hash='#home';syRun();return erOpen()}
+    if(g.y==='erase'&&inside()){Object.assign(AU,{rt:j.refreshToken,it:j.idToken,ex:Date.now()+(+j.expiresIn||3600)*1000,at:Date.now()});auSave();SITEAT.hash='#home';syRun();return erOpen()}
     if(g.y==='ok'&&inside()){Object.assign(AU,{rt:j.refreshToken,it:j.idToken,ex:Date.now()+(+j.expiresIn||3600)*1000,at:Date.now(),vf:claims(j.idToken).email_verified===true,pv:'google'});delete AU.ms;auSave();LM='in';outUI();syPl=true;syRun();return toast('Your email is confirmed. Next time, press Continue with Google.')}
     await enter(j,'google')}
   catch(e){lgMode(AU?'load':m,ltx(e))}}
@@ -4041,7 +4059,7 @@ $('lgf').addEventListener('submit',async e=>{
     else await enter(await idt('signInWithPassword',{email:m==='again'?AU.em:em,password:w,returnSecureToken:true}),'password')}
   catch(x){err=ltx(x);if(m==='newpw'&&!CD){lgWait(false);return lgMode(AU?'again':'forgot',err)}if(x.code==='EMAIL_EXISTS'){lgWait(false);const k=$('lg-w').value;lgMode('in',err);$('lg-w').value=k;return}if(AU&&AU.st==='load'){lgWait(false);return lgMode('load',err)}}
   lgWait(false);if(err){lgE('lg-x',err);if(!finger)$('lg-w').select?.()}});
-document.addEventListener('click',e=>{const t=e.target.closest?.('[data-lm],[data-pv]');if(!t||lgBusy)return;if(t.dataset.lm){const c=CD;CD=null;if(c&&inside())location.hash='#home';else lgMode(t.dataset.lm)}else $('pvd').showModal()});
+document.addEventListener('click',e=>{const t=e.target.closest?.('[data-lm],[data-pv]');if(!t||lgBusy)return;if(t.dataset.lm){const c=CD;CD=null;if(c&&inside())SITEAT.hash='#home';else lgMode(t.dataset.lm)}else $('pvd').showModal()});
 $('h-in').addEventListener('click',()=>{if(!AU)LM='in'});
 $('lg-lr').addEventListener('click',async()=>{if(lgBusy||!AU)return;lgMode('load');lgWait(true);let x='';try{await opened()}catch(e){x=ltx(e)}lgWait(false);if(x&&AU)lgMode('load',x)});
 /* "use another account": an account that never got a name is removed again, so nothing empty stays behind */
@@ -4234,8 +4252,8 @@ let routed=false;
 const PLAN=['salary','budget','goals'];
 /* from one part of the plan to another it glides, from another page it is there at once */
 function planGo(k,soft){const e=$('v-'+k),b=document.querySelector('header.cp').getBoundingClientRect();window.scrollTo({top:k==='salary'?0:e.getBoundingClientRect().top+scrollY-Math.max(0,b.bottom)-24,behavior:soft&&!calm?'smooth':'auto'})}
-function route(){const h=gate(location.hash.slice(1));
-  let v=VIEWS.includes(h)?h:'home';if(FIRST&&(!h||(h==='home'&&!routed))){v='welcome';if(h)history.replaceState(null,'','#welcome')}routed=true;if(v!=='welcome'&&h)FIRST=false;
+function route(){const h=gate(SITEAT.hash.slice(1));
+  let v=VIEWS.includes(h)?h:'home';if(FIRST&&(!h||(h==='home'&&!routed))){v='welcome';if(h)SITEAT.rep('#welcome')}routed=true;if(v!=='welcome'&&h)FIRST=false;
   if(h==='connect'){const cur=[...document.querySelectorAll('.view.on')].map(x=>x.id.slice(2)).find(x=>!MV.includes(x)&&x!=='signin'&&x!=='welcome');v=cur||'home'}
   const isM=MV.includes(v);
   document.body.classList.toggle('mm',isM);
@@ -4249,7 +4267,7 @@ function route(){const h=gate(location.hash.slice(1));
   pn.hidden=true;
   if(h==='connect'){setTimeout(()=>$('connect').scrollIntoView(),0);return}
   if(PLAN.includes(h))planGo(h,was);else if(VIEWS.includes(h))window.scrollTo(0,0)}
-function onNav(){route();const h=location.hash;if(PLAN.includes(h.slice(1))){openRiver();renderCity();drawSite()}if(h==='#sheet'){stopTw('bs');renderSheet()}if(h==='#health'){stopTw('hs');renderHealth();drawHealthCity()}if(h==='#home'||!h)drawHomeCity();$('fab').classList.remove('away')}
+function onNav(){route();const h=SITEAT.hash;if(PLAN.includes(h.slice(1))){openRiver();renderCity();drawSite()}if(h==='#sheet'){stopTw('bs');renderSheet()}if(h==='#health'){stopTw('hs');renderHealth();drawHealthCity()}if(h==='#home'||!h)drawHomeCity();$('fab').classList.remove('away')}
 addEventListener('hashchange',()=>navTo(onNav));
 if($('intro')){const mo=new MutationObserver(()=>{if(!$('intro')){mo.disconnect();['k1','k2','k3','k4'].forEach(stopTw);renderHome()}});mo.observe(document.body,{childList:true})}
 
@@ -4259,7 +4277,7 @@ $('n-prev').addEventListener('click',()=>shiftNews(-1));
 $('n-next').addEventListener('click',()=>shiftNews(1));
 $('n-today').addEventListener('click',()=>{newsPicked=false;$('n-day').value=latestKey();renderNews()});
 $('n-list').addEventListener('click',e=>{if(e.target.id==='n-last'){newsPicked=false;$('n-day').value=latestKey();renderNews()}});
-fill();route();renderAll();if($('v-salary').classList.contains('on')){openRiver();renderCity()}if($('v-health').classList.contains('on'))drawHealthCity();if($('v-goals').classList.contains('on')){drawSite();if(/^#(budget|goals)$/.test(location.hash))planGo(location.hash.slice(1),false)}
+fill();route();renderAll();if($('v-salary').classList.contains('on')){openRiver();renderCity()}if($('v-health').classList.contains('on'))drawHealthCity();if($('v-goals').classList.contains('on')){drawSite();if(/^#(budget|goals)$/.test(SITEAT.hash))planGo(SITEAT.hash.slice(1),false)}
 const tick=setInterval(nightCheck,60000);
 if(!LOCKED)connect();
 

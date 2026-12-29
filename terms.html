@@ -3,12 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lBj/pStmeypoHU7IhFVQIdiGjjvdNAdlksQ/reN5wcI='; style-src 'self'; font-src 'self'; img-src data:; form-action 'none'; base-uri 'none'">
+<script id="nm">(()=>{const P=/^#(about|contact|privacy|terms|disclaimer)$/,me='#'+(/([a-z]+)(\.html)?$/.exec(location.pathname)||[])[1];if(!P.test(me))return;
+const keep=(h,how)=>history[how](h?{h}:null,'','./'),go=h=>{const p=P.exec(h);if(p)location.replace(p[1]+'.html');else location.reload()};
+keep(me,'replaceState');
+addEventListener('click',e=>{const a=e.target.closest?.('a[href^="./"]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target)return;e.preventDefault();if(a.hash===me)return scrollTo(0,0);keep(a.hash,'pushState');go(a.hash)});
+addEventListener('hashchange',()=>{const h=location.hash;if(!h)return;if(h.includes('='))return location.reload();keep(h,'replaceState');if(h!==me)go(h)});
+addEventListener('popstate',e=>{if(location.hash)return;const h=e.state?.h||'';if(h!==me)go(h)})})();</script>
 <meta name="referrer" content="no-referrer">
 <title>Terms of use | Fundora</title>
 <meta name="description" content="The rules for using Fundora.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjI3MiAyNDQgNzMyIDczMiIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48c3R5bGU+QG1lZGlhKHByZWZlcnMtY29sb3Itc2NoZW1lOmRhcmspeyNhe3N0b3AtY29sb3I6IzFjYzRiNH0jYntzdG9wLWNvbG9yOiMxNWFkOWZ9I2N7c3RvcC1jb2xvcjojMGY5NThhfX08L3N0eWxlPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iMjg4IiB4Mj0iMCIgeTI9IjkzMCI+PHN0b3AgaWQ9ImEiIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzEyYTk5ZiIvPjxzdG9wIGlkPSJiIiBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzBkOTc4ZiIvPjxzdG9wIGlkPSJjIiBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwOTgxNzkiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBmaWxsPSJ1cmwoI2cpIiBkPSJNMjg0IDcwNyAzOTYgNjA3VjkzMEgyODRaIE00MzggNTYyIDU1MCA0NjFWOTMwSDQzOFogTTU5MiAzOTAgNjk0IDI4OEg5OTFMOTIxIDQwMUg3MDRWNTIySDg4NEw4MTYgNjM0SDcwNFY5MzBINTkyWiIvPjwvc3ZnPg==">
-<script src="pages.js?v=2"></script>
+<script src="pages.js?v=3"></script>
 <link rel="stylesheet" href="pages.css">
 </head>
 <body>
