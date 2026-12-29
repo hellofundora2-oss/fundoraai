@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-kmzjtIhlo4S6Yp6ANZuthe9Z6N8ipKZRIIxvdDtT+l0=' 'sha256-ClvJaRK5vYi4DmZ0cqjBE2+lcqnvhfkAcSVaDDyWNgk=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LglV2HoELzth9M3qW1dnv2eTWD80Egj7JhQeZ/OlVec=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-r+47+1q6SFNYZrjRTjgHhZZ6xQ0440kZ0JYsjoUPDR0=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-kmzjtIhlo4S6Yp6ANZuthe9Z6N8ipKZRIIxvdDtT+l0=' 'sha256-wkBIQbPJ3Pc74JmHrsWdWDLmXJ+TWUAii1TvB85+s1w=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LglV2HoELzth9M3qW1dnv2eTWD80Egj7JhQeZ/OlVec=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-r+47+1q6SFNYZrjRTjgHhZZ6xQ0440kZ0JYsjoUPDR0=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -45,7 +45,7 @@ const USUAL=new Set('a an and are as at be been before after but by can can\'t c
 function plainWords(t,own){
   return String(t==null?'':t).slice(0,500).replace(/\S*:\/\/\S*/g,'…').replace(/[A-Za-z_$][\w$]*(?:'t|'s)?|\d+(?:[.,:]\d+)*|[^\x20-\x7e]|["'`]/g,w=>/^\d/.test(w)?'#':/^[A-Za-z_$]/.test(w)?(USUAL.has(w.toLowerCase())||own(w)?w:'…'):/["'`]/.test(w)?"'":'…')
     .replace(/…(?:[\s'#.,:;()_-]*…)+/g,'…').replace(/\s+/g,' ').trim().slice(0,160)}
-const VER='2026-12-29.2349',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+SITEAT.root,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
+const VER='2026-12-29.2359',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+SITEAT.root,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
 const get=()=>{try{const v=JSON.parse(localStorage.getItem('fdr:bug'));return v&&Array.isArray(v.s)&&Array.isArray(v.q)?v:{d:0,s:[],q:[]}}catch(e){return ram}},put=v=>{ram=v;try{localStorage.setItem('fdr:bug',JSON.stringify(v))}catch(e){}},day=()=>Math.floor(Date.now()/864e5);
 let ram={d:0,s:[],q:[]},own=null,tm=0,busy=false;
 const mine=w=>{if(!own)own=new Set([].concat(...[...document.scripts].map(s=>s.textContent.match(/[A-Za-z_$][\w$]*/g)||[])));return own.has(w)};
@@ -88,7 +88,7 @@ addEventListener('load',()=>{if(get().q.length)setTimeout(send,4000);
   setTimeout(()=>{const n=performance.getEntriesByType('navigation')[0],t=self.fdT||(n?n.loadEventEnd-n.startTime:0);if(shown&&t>9000)note('slow',{code:t>25e3?'SLOW_25':t>15e3?'SLOW_15':'SLOW_9'},'opening')},300);
   setTimeout(()=>{if(!document.querySelector('.view.on')&&!document.getElementById('intro'))note('code',{code:'BLANK'},'start')},12000)})
 })()</script>
-<meta name="fundora-version" content="2026-12-29.2349">
+<meta name="fundora-version" content="2026-12-29.2359">
 <meta name="description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score.">
 <meta property="og:title" content="Fundora"><meta property="og:description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -433,7 +433,7 @@ header.cp .pfr{width:100%;max-width:1320px;margin:0 auto;padding:0 max(3vw,16px)
 @media(min-width:761px){#pf-b{margin-right:auto}}
 @media(max-width:760px){#pf-b{order:3;flex-basis:100%;padding:0;font-size:15px}header.cp .pfr{padding:4px 12px 8px}}
 html.hid #tw-x input:not(:focus){color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:0 0 11px var(--ink)}
-.hco h3{margin:0 0 12px;font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.02em}#phf .g2>div{min-width:0}
+/* Help and For companies stand upright beside each other: title, text, form (29 Dec 23:59) */.connect .wrap:has(>.hcol){grid-template-columns:repeat(2,minmax(0,1fr))}.hcol{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:24px;min-width:0}.hcol>form{height:100%;box-sizing:border-box;grid-auto-rows:min-content}.hco h3{margin:0 0 14px;font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-.02em}.hco p{margin:0}@media(max-width:900px){.connect .wrap:has(>.hcol){grid-template-columns:minmax(0,1fr);gap:48px}.hcol{grid-row:auto;grid-template-rows:auto auto}}
 .fnl{display:flex;flex-wrap:wrap;gap:20px 72px;margin:24px 0 8px}.fnl nav{display:grid;align-content:start}.fnl b{margin-bottom:4px}.fnl a{color:var(--soft);padding:7px 0;font-size:15px;text-underline-offset:4px}.fnl a:hover{color:var(--ink)}
 #fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:20;width:60px;height:60px;border-radius:50%;border:0;background:#16A085;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35)}#fab svg{width:26px;height:26px;stroke:#fff;stroke-width:2.6;stroke-linecap:round;fill:none}
 #fab{transition:transform .28s,opacity .2s}#fab.away{transform:translateY(110px);opacity:0;pointer-events:none}
@@ -1376,6 +1376,7 @@ body:has(#v-signin.on) #connect{display:none}
 @media(prefers-reduced-motion:no-preference){#to-sign.star{animation:sago 5s linear infinite}}
 </style>
 <section class="band connect" id="connect"><div class="wrap">
+  <div class="hcol">
   <div>
     <h2>Help</h2>
     <p class="lead">Write to us. A person reads every message and answers by email.</p>
@@ -1395,14 +1396,19 @@ body:has(#v-signin.on) #connect{display:none}
     <button class="btn coral" type="submit" style="justify-self:start">Send</button>
     <p class="prk" id="hf-k" tabindex="-1" hidden></p>
   </form>
+  </div>
+  <div class="hcol">
   <div class="hco" id="companies"><h3>For companies</h3><p class="lead">Give Fundora to your freshers. Your new joiners learn to handle their first salary: in-hand pay, PF, tax and rent. You never see what they enter.</p></div>
   <form class="rcol hlf_" id="phf" novalidate>
-    <div class="g2"><div><label for="ph-nm">Your name</label><input id="ph-nm" type="text" autocomplete="name" maxlength="60"></div><div><label for="ph-co">Company</label><input id="ph-co" type="text" autocomplete="organization" maxlength="80"></div></div>
-    <div class="g2"><div><label for="ph-e">Work email</label><input id="ph-e" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="100"></div><div><label for="ph-no">New joiners a year</label><select id="ph-no"><option>Up to 20</option><option>21 to 100</option><option>101 to 500</option><option>More than 500</option></select></div></div>
+    <div><label for="ph-nm">Your name</label><input id="ph-nm" type="text" autocomplete="name" maxlength="60"></div>
+    <div><label for="ph-co">Company</label><input id="ph-co" type="text" autocomplete="organization" maxlength="80"></div>
+    <div><label for="ph-e">Work email</label><input id="ph-e" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="100"></div>
+    <div><label for="ph-no">New joiners a year</label><select id="ph-no"><option>Up to 20</option><option>21 to 100</option><option>101 to 500</option><option>More than 500</option></select></div>
     <p class="err" id="ph-x" role="alert"></p>
     <button class="btn coral" type="submit" style="justify-self:start">Ask for details</button>
     <p class="prk" id="ph-k" tabindex="-1" hidden></p>
   </form>
+  </div>
 </div></section>
 <section class="band" id="c-old" hidden><div class="wrap">
   <div>
