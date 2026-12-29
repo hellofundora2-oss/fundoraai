@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-8Ks4+KuTCKzA3i4FwVlRzCWBioNMcGRoCijEAbRcFY0=' 'sha256-pmz80nWMuF96k12xCu35h6lfeDN4PaMGi3ew9b0dFbs=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LglV2HoELzth9M3qW1dnv2eTWD80Egj7JhQeZ/OlVec=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-E7/qUjZsheGlU/fLb+arAjrpa+mA7yWQS4NC6a+MzJI=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-kmzjtIhlo4S6Yp6ANZuthe9Z6N8ipKZRIIxvdDtT+l0=' 'sha256-B7lBf9FNiEHbZpgBtENGoU1ReKgE3Dmy8f0TCAR/4q4=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LglV2HoELzth9M3qW1dnv2eTWD80Egj7JhQeZ/OlVec=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-E7/qUjZsheGlU/fLb+arAjrpa+mA7yWQS4NC6a+MzJI=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -16,7 +16,7 @@ try{trustedTypes.createPolicy('default',{createHTML:clean,createScriptURL:u=>u==
 <script>/* The address bar shows the name of the open page: /home, /dashboard/budgetplan. Which entry is open (for example which client) stands only in the history of the tab.
    The rest of the code uses SITEAT.hash, SITEAT.rep() and SITEAT.show(), never the address itself */
 const SITEAT=(()=>{
-  const FILES=/^#(about|contact|privacy|terms|disclaimer)$/,AT="/fundoraai/",NAMES={"welcome": "welcome", "login": "login", "signin": "login", "home": "home", "start": "start", "news": "news", "sheet": "balancesheet", "salary": "dashboard/budgetplan", "budget": "dashboard/budgetplan/expenses", "goals": "dashboard/budgetplan/goals", "track": "dashboard/dailytracker", "health": "dashboard/healthscore", "connect": "help"},ALSO={"dashboard": "salary", "dashboard/budgetplan/income": "salary"};
+  const FILES=/^#(about|contact|privacy|terms|disclaimer)$/,AT="/fundoraai/",NAMES={"login": "login", "signin": "login", "connect": "help", "welcome": "personal-finance/welcome", "home": "personal-finance/home", "start": "personal-finance/start", "news": "personal-finance/news", "sheet": "personal-finance/balancesheet", "salary": "personal-finance/dashboard/budgetplan", "budget": "personal-finance/dashboard/budgetplan/expenses", "goals": "personal-finance/dashboard/budgetplan/goals", "track": "personal-finance/dashboard/dailytracker", "health": "personal-finance/dashboard/healthscore"},ALSO={"personalfinance": "home", "personalfinance/dashboard": "salary", "personalfinance/dashboard/budgetplan/income": "salary", "dashboard": "salary", "dashboard/budgetplan/income": "salary", "welcome": "welcome", "home": "home", "start": "start", "news": "news", "balancesheet": "sheet", "dashboard/budgetplan": "salary", "dashboard/budgetplan/expenses": "budget", "dashboard/budgetplan/goals": "goals", "dashboard/dailytracker": "track", "dashboard/healthscore": "health"};
   const root=location.pathname.startsWith(AT)?AT:location.pathname.replace(/[^/]*$/,''),norm=x=>(x=String(x).replace(/^[^#]*#?/,''))?'#'+x:'';
   const nameOf=h=>{h=h.replace(/^#/,'');return NAMES[h]??(h.includes('/')?NAMES[h.split('/')[0]+'/']:undefined)??''},plain=x=>x.toLowerCase().replace(/\.html$|[-_]|%20/g,'').replace(/\/+$/,'');
   const read=()=>{const p=plain(location.pathname.slice(root.length));if(!p)return '';for(const k in NAMES)if(!k.endsWith('/')&&plain(NAMES[k])===p)return '#'+k;return p in ALSO?ALSO[p]&&'#'+ALSO[p]:''};
@@ -45,7 +45,7 @@ const USUAL=new Set('a an and are as at be been before after but by can can\'t c
 function plainWords(t,own){
   return String(t==null?'':t).slice(0,500).replace(/\S*:\/\/\S*/g,'…').replace(/[A-Za-z_$][\w$]*(?:'t|'s)?|\d+(?:[.,:]\d+)*|[^\x20-\x7e]|["'`]/g,w=>/^\d/.test(w)?'#':/^[A-Za-z_$]/.test(w)?(USUAL.has(w.toLowerCase())||own(w)?w:'…'):/["'`]/.test(w)?"'":'…')
     .replace(/…(?:[\s'#.,:;()_-]*…)+/g,'…').replace(/\s+/g,' ').trim().slice(0,160)}
-const VER='2026-12-29.1545',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+SITEAT.root,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
+const VER='2026-12-29.1914',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+SITEAT.root,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
 const get=()=>{try{const v=JSON.parse(localStorage.getItem('fdr:bug'));return v&&Array.isArray(v.s)&&Array.isArray(v.q)?v:{d:0,s:[],q:[]}}catch(e){return ram}},put=v=>{ram=v;try{localStorage.setItem('fdr:bug',JSON.stringify(v))}catch(e){}},day=()=>Math.floor(Date.now()/864e5);
 let ram={d:0,s:[],q:[]},own=null,tm=0,busy=false;
 const mine=w=>{if(!own)own=new Set([].concat(...[...document.scripts].map(s=>s.textContent.match(/[A-Za-z_$][\w$]*/g)||[])));return own.has(w)};
@@ -88,7 +88,7 @@ addEventListener('load',()=>{if(get().q.length)setTimeout(send,4000);
   setTimeout(()=>{const n=performance.getEntriesByType('navigation')[0],t=self.fdT||(n?n.loadEventEnd-n.startTime:0);if(shown&&t>9000)note('slow',{code:t>25e3?'SLOW_25':t>15e3?'SLOW_15':'SLOW_9'},'opening')},300);
   setTimeout(()=>{if(!document.querySelector('.view.on')&&!document.getElementById('intro'))note('code',{code:'BLANK'},'start')},12000)})
 })()</script>
-<meta name="fundora-version" content="2026-12-29.1545">
+<meta name="fundora-version" content="2026-12-29.1914">
 <meta name="description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score.">
 <meta property="og:title" content="Fundora"><meta property="og:description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -296,9 +296,7 @@ if(!still)requestAnimationFrame(loop);
 <header class="cp">
   <div class="top">
     <a class="logo" aria-label="Fundora welcome page" title="Welcome page" href="#welcome"><svg viewBox="284 288 708 642" width="44" height="40" aria-hidden="true"><defs><linearGradient id="flg1" gradientUnits="userSpaceOnUse" x1="0" y1="288" x2="0" y2="930"><stop offset="0" stop-color="#00868c"/><stop offset=".55" stop-color="#00757a"/><stop offset="1" stop-color="#005557"/></linearGradient></defs><path fill="url(#flg1)" d="M284 707 396 607V930H284Z M438 562 550 461V930H438Z M592 390 694 288H991L921 401H704V522H884L816 634H704V930H592Z"/></svg></a>
-    <nav class="tabs" aria-label="Sections">
-      <a href="#home" data-sec="home">Home</a><a href="#salary" data-sec="dashboard">Dashboard</a><a href="#sheet" data-sec="sheet">Balance sheet</a><a href="#news" data-sec="news">News</a>
-    </nav>
+    <a id="pf-b" href="#home">Personal Finance</a>
     
     <a class="clink" href="#connect">Help</a>
     <a class="clink" href="#signin" id="to-sign">Sign in</a>
@@ -310,6 +308,9 @@ if(!still)requestAnimationFrame(loop);
     <button type="button" id="h-me" aria-label="Your account"><span></span><img id="h-pic" alt="" hidden></button>
     <a class="btn coral" id="h-in" href="#login">Log in</a>
   </div>
+  <nav class="tabs pfr" aria-label="Personal Finance">
+      <a href="#home" data-sec="home">Home</a><a href="#salary" data-sec="dashboard">Dashboard</a><a href="#sheet" data-sec="sheet">Balance sheet</a><a href="#news" data-sec="news">News</a>
+    </nav>
   <div class="subnav" id="subnav" hidden></div>
   <div class="partnav" id="partnav" hidden></div>
   <div id="nightbar"></div>
@@ -425,6 +426,12 @@ dialog.sty{border:0;padding:0;margin:auto;background:none;color:#fff;width:min(4
 #demobar{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;background:#F4B544;color:#231500;padding:8px max(3vw,16px);font-size:14px}@media(max-width:600px){#demobar{flex-wrap:nowrap;justify-content:space-between}#demobar span{font-size:0}#demobar b{font-size:14px}}#demobar button{flex:none;border:0;border-radius:999px;padding:6px 14px;background:#231500;color:#fff;cursor:pointer;font-size:14px}
 /* names, numbers and buttons of the pages are not text to be marked. What people want to copy still is: news, chat, help, questions, the notes about privacy and the client ID */
 body{-webkit-user-select:none;user-select:none}:is(input,textarea,select,[contenteditable],#v-news,#ai-bd,#connect,dialog p,dialog li,details p,.cid,.code,code,#c-code,#bs-m){-webkit-user-select:text;user-select:text}
+#pf-b{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;line-height:1.3;padding:9px 0;white-space:nowrap}
+#pf-b:hover{color:var(--mint)}
+.out #pf-b{display:none}
+header.cp .pfr{width:100%;max-width:1320px;margin:0 auto;padding:0 max(3vw,16px) 9px calc(max(3vw,16px) + 48px)}
+@media(min-width:761px){#pf-b{margin-right:auto}}
+@media(max-width:760px){#pf-b{order:3;flex-basis:100%;padding:0;font-size:15px}header.cp .pfr{padding:4px 12px 8px}}
 .fnl{display:flex;flex-wrap:wrap;gap:20px 72px;margin:24px 0 8px}.fnl nav{display:grid;align-content:start}.fnl b{margin-bottom:4px}.fnl a{color:var(--soft);padding:7px 0;font-size:15px;text-underline-offset:4px}.fnl a:hover{color:var(--ink)}
 #fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:20;width:60px;height:60px;border-radius:50%;border:0;background:#16A085;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35)}#fab svg{width:26px;height:26px;stroke:#fff;stroke-width:2.6;stroke-linecap:round;fill:none}
 #fab{transition:transform .28s,opacity .2s}#fab.away{transform:translateY(110px);opacity:0;pointer-events:none}

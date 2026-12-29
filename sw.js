@@ -38,7 +38,7 @@ addEventListener('activate', e => e.waitUntil((async () => {
   await clients.claim();
 })()));
 /* the names of the pages that are all this one page: /home, /dashboard/budgetplan */
-const NAMES = /^(balancesheet|dashboard|dashboard\/budgetplan|dashboard\/budgetplan\/expenses|dashboard\/budgetplan\/goals|dashboard\/dailytracker|dashboard\/healthscore|help|home|login|news|start|welcome)$/;
+const NAMES = /^(balancesheet|dashboard|dashboard\/budgetplan|dashboard\/budgetplan\/expenses|dashboard\/budgetplan\/goals|dashboard\/budgetplan\/income|dashboard\/dailytracker|dashboard\/healthscore|help|home|login|news|personal-finance|personal-finance\/balancesheet|personal-finance\/dashboard|personal-finance\/dashboard\/budgetplan|personal-finance\/dashboard\/budgetplan\/expenses|personal-finance\/dashboard\/budgetplan\/goals|personal-finance\/dashboard\/budgetplan\/income|personal-finance\/dashboard\/dailytracker|personal-finance\/dashboard\/healthscore|personal-finance\/home|personal-finance\/news|personal-finance\/start|personal-finance\/welcome|start|welcome)$/;
 /* only when someone opens Fundora itself. Everything else goes its usual way */
 addEventListener('fetch', e => {
   const r = e.request;
