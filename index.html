@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-4ij1PMFA9zKXKZUXlqZMjUat5XX/RTBeV26v3pCoqRk=' 'sha256-T10F7CWAODUgpUEzgp94xCVp4NaVZVgPFcvVGlmUrFA=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LglV2HoELzth9M3qW1dnv2eTWD80Egj7JhQeZ/OlVec=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-UdblzImNqsz4+9VkADtfJaRESSyi4ckBpnY6kVWSu4g=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-8Ks4+KuTCKzA3i4FwVlRzCWBioNMcGRoCijEAbRcFY0=' 'sha256-qpfCxAV1eeUvHsteH0wDEzbcmFUMqMiezuXFKT+4ijM=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LglV2HoELzth9M3qW1dnv2eTWD80Egj7JhQeZ/OlVec=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-E7/qUjZsheGlU/fLb+arAjrpa+mA7yWQS4NC6a+MzJI=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -13,23 +13,28 @@ const clean=s=>{if(busy||!hint.test(s))return s;busy=true;try{const t=document.c
     for(const a of[...e.attributes]){const n=a.name.toLowerCase();if(/^on/.test(n)||n==='srcdoc'||n==='formaction'||n==='action'||(/^(href|src|xlink:href|poster|data)$/.test(n)&&!okUrl.test(a.value.trim())))e.removeAttribute(a.name)}}
   return t.innerHTML}catch(x){return ''}finally{busy=false}};
 try{trustedTypes.createPolicy('default',{createHTML:clean,createScriptURL:u=>u==='https://hellofundora2-oss.github.io/fundoraai/sw.js'||u==='https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js'?u:null})}catch(x){}})()</script>
-<script>/* The address bar shows only the name of the site, on every page. Which page is open stands in the history of the tab, so Refresh, Back and Forward work.
-   The rest of the code uses SITEAT.hash and SITEAT.rep(), never the address itself */
+<script>/* The address bar shows the name of the open page: /home, /dashboard/budgetplan. Which entry is open (for example which client) stands only in the history of the tab.
+   The rest of the code uses SITEAT.hash, SITEAT.rep() and SITEAT.show(), never the address itself */
 const SITEAT=(()=>{
-  const FILES=/^#(about|contact|privacy|terms|disclaimer)$/,base=()=>location.pathname.replace(/index\.html$/,'')+location.search,norm=x=>(x=String(x).replace(/^[^#]*#?/,''))?'#'+x:'';
+  const FILES=/^#(about|contact|privacy|terms|disclaimer)$/,AT="/fundoraai/",NAMES={"welcome": "welcome", "login": "login", "signin": "login", "home": "home", "start": "start", "news": "news", "sheet": "balancesheet", "salary": "dashboard/budgetplan", "budget": "dashboard/budgetplan/expenses", "goals": "dashboard/budgetplan/goals", "track": "dashboard/dailytracker", "health": "dashboard/healthscore", "connect": "help"},ALSO={"dashboard": "salary", "dashboard/budgetplan/income": "salary"};
+  const root=location.pathname.startsWith(AT)?AT:location.pathname.replace(/[^/]*$/,''),norm=x=>(x=String(x).replace(/^[^#]*#?/,''))?'#'+x:'';
+  const nameOf=h=>{h=h.replace(/^#/,'');return NAMES[h]??(h.includes('/')?NAMES[h.split('/')[0]+'/']:undefined)??''},plain=x=>x.toLowerCase().replace(/\.html$|[-_]|%20/g,'').replace(/\/+$/,'');
+  const read=()=>{const p=plain(location.pathname.slice(root.length));if(!p)return '';for(const k in NAMES)if(!k.endsWith('/')&&plain(NAMES[k])===p)return '#'+k;return p in ALSO?ALSO[p]&&'#'+ALSO[p]:''};
   let cur='';
   /* the answer of a login never goes into the history */
-  const secret=h=>h.includes('='),put=(h,how)=>{cur=h;history[how](h&&!secret(h)?{h}:null,'',base())};
-  const file=()=>{const p=FILES&&FILES.exec(cur);if(p)location.replace(p[1]+'.html');return !!p};
+  const secret=h=>h.includes('='),mark=(how,at)=>history[how](cur&&!secret(cur)?{h:cur}:null,'',root+at),put=(h,how)=>{cur=h;mark(how,nameOf(h))};
+  const file=()=>{const p=FILES&&FILES.exec(cur);if(p)location.replace(root+p[1]);return !!p};
   const tell=()=>{if(!file())dispatchEvent(new HashChangeEvent('hashchange'))};
-  put(location.hash||norm(history.state?.h||''),'replaceState');if(file())document.documentElement.style.visibility='hidden';
+  put(location.hash||norm(history.state?.h||'')||read(),'replaceState');if(file())document.documentElement.style.visibility='hidden';
   /* somebody typed an address with # or opened a link of an email in this tab */
   addEventListener('hashchange',e=>{if(!e.isTrusted)return;const h=location.hash;if(h&&secret(h)){e.stopImmediatePropagation();return location.reload()}
     if(!h)return e.stopImmediatePropagation();put(h,'replaceState');if(file())e.stopImmediatePropagation()});
-  addEventListener('popstate',e=>{if(location.hash)return;cur=norm(e.state?.h||'');tell()});
+  addEventListener('popstate',e=>{if(location.hash)return;cur=norm(e.state?.h||'')||read();tell()});
   addEventListener('click',e=>{const a=e.target.closest?.('a[href*="#"]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target&&a.target!=='_self'||a.origin+a.pathname!==location.origin+location.pathname)return;
     if(document.getElementById(a.hash.slice(1)))return;e.preventDefault();H.hash=a.hash});
-  const H={get hash(){return cur},set hash(x){const h=norm('#'+String(x).replace(/^#/,''));if(h===cur)return;put(h,'pushState');setTimeout(tell,0)},rep(x){put(norm(x),'replaceState')}};
+  const H={root,get hash(){return cur},set hash(x){const h=norm('#'+String(x).replace(/^#/,''));if(h===cur)return;put(h,'pushState');setTimeout(tell,0)},rep(x){put(norm(x),'replaceState')},
+    /* the page that is really shown, also when nobody asked for one */
+    show(v){const at=nameOf(v);if(at&&location.pathname!==root+at)mark('replaceState',at)}};
   return H})();
 </script>
 <script>/* when something breaks, the team gets a short note, so that it can be repaired: what broke, on which page and in which browser.
@@ -40,7 +45,7 @@ const USUAL=new Set('a an and are as at be been before after but by can can\'t c
 function plainWords(t,own){
   return String(t==null?'':t).slice(0,500).replace(/\S*:\/\/\S*/g,'…').replace(/[A-Za-z_$][\w$]*(?:'t|'s)?|\d+(?:[.,:]\d+)*|[^\x20-\x7e]|["'`]/g,w=>/^\d/.test(w)?'#':/^[A-Za-z_$]/.test(w)?(USUAL.has(w.toLowerCase())||own(w)?w:'…'):/["'`]/.test(w)?"'":'…')
     .replace(/…(?:[\s'#.,:;()_-]*…)+/g,'…').replace(/\s+/g,' ').trim().slice(0,160)}
-const VER='2026-12-29.1510',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
+const VER='2026-12-29.1517',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+SITEAT.root,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
 const get=()=>{try{const v=JSON.parse(localStorage.getItem('fdr:bug'));return v&&Array.isArray(v.s)&&Array.isArray(v.q)?v:{d:0,s:[],q:[]}}catch(e){return ram}},put=v=>{ram=v;try{localStorage.setItem('fdr:bug',JSON.stringify(v))}catch(e){}},day=()=>Math.floor(Date.now()/864e5);
 let ram={d:0,s:[],q:[]},own=null,tm=0,busy=false;
 const mine=w=>{if(!own)own=new Set([].concat(...[...document.scripts].map(s=>s.textContent.match(/[A-Za-z_$][\w$]*/g)||[])));return own.has(w)};
@@ -83,7 +88,7 @@ addEventListener('load',()=>{if(get().q.length)setTimeout(send,4000);
   setTimeout(()=>{const n=performance.getEntriesByType('navigation')[0],t=self.fdT||(n?n.loadEventEnd-n.startTime:0);if(shown&&t>9000)note('slow',{code:t>25e3?'SLOW_25':t>15e3?'SLOW_15':'SLOW_9'},'opening')},300);
   setTimeout(()=>{if(!document.querySelector('.view.on')&&!document.getElementById('intro'))note('code',{code:'BLANK'},'start')},12000)})
 })()</script>
-<meta name="fundora-version" content="2026-12-29.1510">
+<meta name="fundora-version" content="2026-12-29.1517">
 <meta name="description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score.">
 <meta property="og:title" content="Fundora"><meta property="og:description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1259,7 +1264,7 @@ button.lk,a.lk{border:0;background:none;padding:9px 3px;margin:-9px -3px;font:in
         <div><label for="lg-a">Your age</label><input id="lg-a" type="number" inputmode="numeric" min="18" max="100" enterkeyhint="next"></div>
       </div>
       <label class="ck" data-m="up new"><input type="checkbox" id="lg-gd"><span>I confirm that I am 18 years or older.</span></label>
-      <label class="ck" data-m="up new"><input type="checkbox" id="lg-ok"><span>I agree to the <a href="./#terms" target="_blank" rel="noopener">Terms</a> and the <a href="./#privacy" target="_blank" rel="noopener">Privacy Policy</a>, and that the Fundora team can see what I enter.</span></label>
+      <label class="ck" data-m="up new"><input type="checkbox" id="lg-ok"><span>I agree to the <a href="/fundoraai/terms" target="_blank" rel="noopener">Terms</a> and the <a href="/fundoraai/privacy" target="_blank" rel="noopener">Privacy Policy</a>, and that the Fundora team can see what I enter.</span></label>
       <div data-m="in up forgot"><label for="lg-e">Email</label><input id="lg-e" type="email" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" enterkeyhint="next"></div>
       <p class="lgh" id="lg-gh" hidden><span id="lg-gt"></span> <button type="button" class="lk" id="lg-gk">Continue with Google</button></p>
       <div id="lg-wd" data-m="in up again newpw"><label for="lg-w" id="lg-wl">Password</label><div class="pw"><input id="lg-w" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="128" enterkeyhint="go"><button type="button" id="lg-s" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button></div><p class="small" id="lg-st" data-m="up newpw" aria-live="polite"></p></div>
@@ -1542,7 +1547,7 @@ footer p{margin:0 0 8px;font-size:14px;color:var(--soft);max-width:90ch}
   <p><b>How to erase it</b>Press your initial at the top of the page, then "Erase my data and close the account". Or write to us, and we delete it for you. Google also removes it from its backups, within 180 days.</p>
   <p><b>18 and older</b>Fundora is only for people who are 18 or older. If we learn that someone is younger, we close the account and delete the entries.</p>
   <p><b>Questions or complaints</b>Write to <a href="mailto:hellofundora2@gmail.com" style="color:var(--mint)">hellofundora2@gmail.com</a>.</p>
-  <p>The full <a href="./#privacy" style="color:var(--mint)">Privacy Policy</a> lists your rights too.</p>
+  <p>The full <a href="/fundoraai/privacy" style="color:var(--mint)">Privacy Policy</a> lists your rights too.</p>
 </div></dialog>
 <dialog class="lck" id="lck" aria-labelledby="lck-h"><div class="lk"><div class="bx">
   <svg viewBox="284 288 708 642" width="58" height="53" aria-hidden="true"><path fill="#2ED3A8" d="M284 707 396 607V930H284Z M438 562 550 461V930H438Z M592 390 694 288H991L921 401H704V522H884L816 634H704V930H592Z"/></svg>
@@ -1586,7 +1591,7 @@ footer p{margin:0 0 8px;font-size:14px;color:var(--soft);max-width:90ch}
 <footer class="band"><div class="wrap">
   <p><b style="color:var(--ink)">Fundora is for learning and planning.</b> It is not personalised investment advice and is not a SEBI-registered investment adviser. Mutual fund investments are subject to market risks; returns in these tools are assumptions you can change.</p>
   <p id="f-store"><span data-acc="yes">Your entries are saved privately to your Claude account when you're signed in, otherwise in this browser only.</span><span data-acc="no">Your entries are saved in your Fundora account, with a copy on this device. Your entries are sent and stored encrypted. When you have agreed, the people whom the owner of Fundora allows can see them, so that we can help you. We do not sell them. <button type="button" class="lk" data-pv>Privacy note</button></span></p>
-  <div class="fnl"><nav aria-label="Help"><b>Help</b><a href="./#about">About</a><a href="./#contact">Contact</a></nav><nav aria-label="Legal"><b>Legal</b><a href="./#privacy">Privacy</a><a href="./#terms">Terms</a><a href="./#disclaimer">Disclaimer</a></nav></div>
+  <div class="fnl"><nav aria-label="Help"><b>Help</b><a href="/fundoraai/about">About</a><a href="/fundoraai/contact">Contact</a></nav><nav aria-label="Legal"><b>Legal</b><a href="/fundoraai/privacy">Privacy</a><a href="/fundoraai/terms">Terms</a><a href="/fundoraai/disclaimer">Disclaimer</a></nav></div>
   <p style="margin:14px 0 0"><button type="button" class="pill" id="f-lock">Lock with a PIN</button> <button type="button" class="pill" id="f-erase">Erase my data</button></p>
 </div></footer>
 
@@ -3707,7 +3712,7 @@ function sCsv(t){
   return tx.length?{kind:/phonepe/i.test(t.slice(0,600))?'PhonePe':/paytm/i.test(t.slice(0,600))?'Paytm':'your file',tx}:null}
 
 /* the reader for PDF files comes from our own website, and only when someone needs it. It is 500 KB, so the page does not carry it all the time */
-const PDFAT=location.origin+location.pathname.replace(/[^/]*$/,'');let sPdfP=null;
+const PDFAT=location.origin+SITEAT.root;let sPdfP=null;
 const sPdf=()=>sPdfP=sPdfP||import(PDFAT+'pdf-6.5.js').then(m=>{m.GlobalWorkerOptions.workerSrc=PDFAT+'pdf-6.5-worker.js';return m}).catch(e=>{sPdfP=null;throw Object.assign(new Error('NOREADER'),{code:'NOREADER'})});
 async function sRead(file,pw){
   const no=c=>Object.assign(new Error(c),{code:c});if(file.size>20e6)throw no('BIG');const b=new Uint8Array(await file.arrayBuffer());if(!b.length)throw no('EMPTY');
@@ -3908,7 +3913,7 @@ let wasHere=!!rawGet('fdr:had'),LM=wasHere?'in':'up',NEXT='',GB=null,CD=null,lgB
 const MAILRE=/^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;.]{2,}$/,finger=matchMedia('(pointer:coarse)').matches;
 const SS={get(k){try{return jp(sessionStorage.getItem('fdr:'+k))}catch(e){return null}},set(k,v){try{v==null?sessionStorage.removeItem('fdr:'+k):sessionStorage.setItem('fdr:'+k,JSON.stringify(v))}catch(e){}}};
 /* the address Google sends people back to: only Fundora's own */
-const HOME=()=>{const h=location.origin+location.pathname.replace(/[^/]*$/,'');return FB.homes.includes(h)?h:''};
+const HOME=()=>{const h=location.origin+SITEAT.root;return FB.homes.includes(h)?h:''};
 /* Gmail often puts our emails in spam. For a Gmail address Google itself can say that it is theirs, so no email is needed */
 const GMR=/@(gmail|googlemail)\.com$/i,inApp=()=>{const ua=navigator.userAgent;return/Instagram/.test(ua)?'Instagram':/FBAN|FBAV/.test(ua)?'Facebook':/Snapchat/.test(ua)?'Snapchat':/LinkedInApp/.test(ua)?'LinkedIn':/; wv\)|Line\/|MicroMessenger/.test(ua)||(/iPhone|iPad/.test(ua)&&/AppleWebKit/.test(ua)&&!/Safari\//.test(ua))?'this app':''};
 const gUse=em=>GMR.test(em||'')&&!!HOME()&&!inApp(),gWay=()=>!!AU&&gUse(AU.em),mailed=()=>!!AU&&(!gWay()||!!AU.ms);
@@ -4253,7 +4258,7 @@ const PLAN=['salary','budget','goals'];
 /* from one part of the plan to another it glides, from another page it is there at once */
 function planGo(k,soft){const e=$('v-'+k),b=document.querySelector('header.cp').getBoundingClientRect();window.scrollTo({top:k==='salary'?0:e.getBoundingClientRect().top+scrollY-Math.max(0,b.bottom)-24,behavior:soft&&!calm?'smooth':'auto'})}
 function route(){const h=gate(SITEAT.hash.slice(1));
-  let v=VIEWS.includes(h)?h:'home';if(FIRST&&(!h||(h==='home'&&!routed))){v='welcome';if(h)SITEAT.rep('#welcome')}routed=true;if(v!=='welcome'&&h)FIRST=false;
+  let v=VIEWS.includes(h)?h:'home';if(FIRST&&(!h||(h==='home'&&!routed))){v='welcome';if(h)SITEAT.rep('#welcome')}routed=true;SITEAT.show(h==='connect'?h:v);if(v!=='welcome'&&h)FIRST=false;
   if(h==='connect'){const cur=[...document.querySelectorAll('.view.on')].map(x=>x.id.slice(2)).find(x=>!MV.includes(x)&&x!=='signin'&&x!=='welcome');v=cur||'home'}
   const isM=MV.includes(v);
   document.body.classList.toggle('mm',isM);

@@ -3,13 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lBj/pStmeypoHU7IhFVQIdiGjjvdNAdlksQ/reN5wcI='; style-src 'self'; font-src 'self'; img-src data:; form-action 'none'; base-uri 'none'">
-<script id="nm">(()=>{const P=/^#(about|contact|privacy|terms|disclaimer)$/,me='#'+(/([a-z]+)(\.html)?$/.exec(location.pathname)||[])[1];if(!P.test(me))return;
-const keep=(h,how)=>history[how](h?{h}:null,'','./'),go=h=>{const p=P.exec(h);if(p)location.replace(p[1]+'.html');else location.reload()};
-keep(me,'replaceState');
-addEventListener('click',e=>{const a=e.target.closest?.('a[href^="./"]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target)return;e.preventDefault();if(a.hash===me)return scrollTo(0,0);keep(a.hash,'pushState');go(a.hash)});
-addEventListener('hashchange',()=>{const h=location.hash;if(!h)return;if(h.includes('='))return location.reload();keep(h,'replaceState');if(h!==me)go(h)});
-addEventListener('popstate',e=>{if(location.hash)return;const h=e.state?.h||'';if(h!==me)go(h)})})();</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2x3MYk0Wjp4m0+txpsJovKSkW77bI/Edpy28zWcbUfc='; style-src 'self'; font-src 'self'; img-src data:; form-action 'none'; base-uri 'none'">
+<script id="nm">if(/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/\.html$/,''));</script>
 <meta name="referrer" content="no-referrer">
 <title>Terms of use | Fundora</title>
 <meta name="description" content="The rules for using Fundora.">
@@ -18,7 +13,7 @@ addEventListener('popstate',e=>{if(location.hash)return;const h=e.state?.h||'';i
 <link rel="stylesheet" href="pages.css">
 </head>
 <body>
-<header><div class="in"><a class="logo" href="./#welcome"><svg viewBox="284 288 708 642" width="44" height="40" aria-hidden="true"><path d="M284 707 396 607V930H284Z M438 562 550 461V930H438Z M592 390 694 288H991L921 401H704V522H884L816 634H704V930H592Z"/></svg>Fundora</a><a class="btn" href="./">Open Fundora</a></div></header>
+<header><div class="in"><a class="logo" href="welcome"><svg viewBox="284 288 708 642" width="44" height="40" aria-hidden="true"><path d="M284 707 396 607V930H284Z M438 562 550 461V930H438Z M592 390 694 288H991L921 401H704V522H884L816 634H704V930H592Z"/></svg>Fundora</a><a class="btn" href="./">Open Fundora</a></div></header>
 <main class="in">
 <h1>Terms of use</h1>
 <p class="when">Last updated 29 December 2026</p>
@@ -30,7 +25,7 @@ addEventListener('popstate',e=>{if(location.hash)return;const h=e.state?.h||'';i
 <p>You must be 18 or older and able to enter into a contract under Indian law. Fundora is made for people in India and for personal use.</p>
 
 <h2>2. What Fundora does</h2>
-<p>Fundora helps you plan a budget, log spends, set goals and learn about money. It does not hold, move, lend or invest your money, and it does not connect to your bank. It does not give investment, tax or legal advice. The <a href="./#disclaimer">disclaimer</a> is part of these terms.</p>
+<p>Fundora helps you plan a budget, log spends, set goals and learn about money. It does not hold, move, lend or invest your money, and it does not connect to your bank. It does not give investment, tax or legal advice. The <a href="disclaimer">disclaimer</a> is part of these terms.</p>
 
 <h2>3. Your account</h2>
 <ul>
@@ -41,7 +36,7 @@ addEventListener('popstate',e=>{if(location.hash)return;const h=e.state?.h||'';i
 </ul>
 
 <h2>4. What you enter</h2>
-<p>Your entries stay yours. You allow us to store them, to look at them and to process them only to run Fundora and to help you, as the <a href="./#privacy">privacy policy</a> explains. Upload statements and messages only if you have the right to use them. Results depend on what you enter, and reading a statement can go wrong, so check the amounts.</p>
+<p>Your entries stay yours. You allow us to store them, to look at them and to process them only to run Fundora and to help you, as the <a href="privacy">privacy policy</a> explains. Upload statements and messages only if you have the right to use them. Results depend on what you enter, and reading a statement can go wrong, so check the amounts.</p>
 
 <h2>5. Fair use</h2>
 <p>Do not:</p>
@@ -62,7 +57,7 @@ addEventListener('popstate',e=>{if(location.hash)return;const h=e.state?.h||'';i
 
 <h2>8. Our content and other people’s</h2>
 <p>The Fundora name, logo, design, text and code belong to us or to the people who let us use them. You may read, share a link to and print our pages for your own use. News headlines, company names and logos belong to their owners. Links to other sites are for convenience. We do not control those sites and are not responsible for them.</p>
-<p>If you think something here uses your work without permission, <a href="./#contact">write to us</a> and we will look into it.</p>
+<p>If you think something here uses your work without permission, <a href="contact">write to us</a> and we will look into it.</p>
 
 <h2>9. Changes and interruptions</h2>
 <p>We try to keep Fundora running and correct, but we cannot promise that it will always be available or free of mistakes. We may change or stop parts of it. If we close Fundora for good, we will tell you beforehand where we can, so that you can save your entries.</p>
@@ -88,8 +83,8 @@ addEventListener('popstate',e=>{if(location.hash)return;const h=e.state?.h||'';i
 <p>Send a complaint about Fundora or your personal data to our Grievance Officer at <a href="mailto:hellofundora2@gmail.com">hellofundora2@gmail.com</a>, with “Complaint” in the subject. We confirm that we have it within 48 hours and settle it within one month.</p>
 </main>
 <footer><div class="in">
-<nav aria-label="Help"><h2>Help</h2><a href="./#about">About</a><a href="./#contact">Contact</a></nav>
-<nav aria-label="Legal"><h2>Legal</h2><a href="./#privacy">Privacy</a><a href="./#terms" aria-current="page">Terms</a><a href="./#disclaimer">Disclaimer</a></nav>
+<nav aria-label="Help"><h2>Help</h2><a href="about">About</a><a href="contact">Contact</a></nav>
+<nav aria-label="Legal"><h2>Legal</h2><a href="privacy">Privacy</a><a href="terms" aria-current="page">Terms</a><a href="disclaimer">Disclaimer</a></nav>
 <p>Fundora is for learning and planning. It is not investment advice, and Fundora is not a SEBI-registered investment adviser.</p>
 </div></footer>
 </body>

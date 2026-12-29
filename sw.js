@@ -37,11 +37,14 @@ addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith('fundora-page-') && k !== KEEP) await caches.delete(k);
   await clients.claim();
 })()));
+/* the names of the pages that are all this one page: /home, /dashboard/budgetplan */
+const NAMES = /^(balancesheet|dashboard|dashboard/budgetplan|dashboard/budgetplan/expenses|dashboard/budgetplan/goals|dashboard/dailytracker|dashboard/healthscore|help|home|login|news|start|welcome)$/;
 /* only when someone opens Fundora itself. Everything else goes its usual way */
 addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || r.mode !== 'navigate') return;
   const u = new URL(r.url);
-  if (u.search || u.origin + u.pathname !== HOME) return;
+  const at = u.origin + u.pathname;
+  if (u.search || !at.startsWith(HOME) || at !== HOME && !NAMES?.test(at.slice(HOME.length).replace(/\/$/, ''))) return;
   e.respondWith(show(e));
 });

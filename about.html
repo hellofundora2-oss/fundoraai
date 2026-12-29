@@ -3,13 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lBj/pStmeypoHU7IhFVQIdiGjjvdNAdlksQ/reN5wcI='; style-src 'self'; font-src 'self'; img-src data:; form-action 'none'; base-uri 'none'">
-<script id="nm">(()=>{const P=/^#(about|contact|privacy|terms|disclaimer)$/,me='#'+(/([a-z]+)(\.html)?$/.exec(location.pathname)||[])[1];if(!P.test(me))return;
-const keep=(h,how)=>history[how](h?{h}:null,'','./'),go=h=>{const p=P.exec(h);if(p)location.replace(p[1]+'.html');else location.reload()};
-keep(me,'replaceState');
-addEventListener('click',e=>{const a=e.target.closest?.('a[href^="./"]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target)return;e.preventDefault();if(a.hash===me)return scrollTo(0,0);keep(a.hash,'pushState');go(a.hash)});
-addEventListener('hashchange',()=>{const h=location.hash;if(!h)return;if(h.includes('='))return location.reload();keep(h,'replaceState');if(h!==me)go(h)});
-addEventListener('popstate',e=>{if(location.hash)return;const h=e.state?.h||'';if(h!==me)go(h)})})();</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2x3MYk0Wjp4m0+txpsJovKSkW77bI/Edpy28zWcbUfc='; style-src 'self'; font-src 'self'; img-src data:; form-action 'none'; base-uri 'none'">
+<script id="nm">if(/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/\.html$/,''));</script>
 <meta name="referrer" content="no-referrer">
 <title>About Fundora | Fundora</title>
 <meta name="description" content="A free money planner for people in their first job in India.">
@@ -18,7 +13,7 @@ addEventListener('popstate',e=>{if(location.hash)return;const h=e.state?.h||'';i
 <link rel="stylesheet" href="pages.css">
 </head>
 <body>
-<header><div class="in"><a class="logo" href="./#welcome"><svg viewBox="284 288 708 642" width="44" height="40" aria-hidden="true"><path d="M284 707 396 607V930H284Z M438 562 550 461V930H438Z M592 390 694 288H991L921 401H704V522H884L816 634H704V930H592Z"/></svg>Fundora</a><a class="btn" href="./">Open Fundora</a></div></header>
+<header><div class="in"><a class="logo" href="welcome"><svg viewBox="284 288 708 642" width="44" height="40" aria-hidden="true"><path d="M284 707 396 607V930H284Z M438 562 550 461V930H438Z M592 390 694 288H991L921 401H704V522H884L816 634H704V930H592Z"/></svg>Fundora</a><a class="btn" href="./">Open Fundora</a></div></header>
 <main class="in">
 <h1>About Fundora</h1>
 <p class="lead">Fundora is a free money planner for people in their first job in India.</p>
@@ -32,14 +27,14 @@ addEventListener('popstate',e=>{if(location.hash)return;const h=e.state?.h||'';i
 <li>Read money news and ask money questions.</li>
 </ul>
 <h2>What we do not do</h2>
-<p>Fundora does not connect to your bank, and we never ask for a PIN or OTP. There are no ads, and we do not sell your data. We do not tell you which share or fund to buy. The <a href="./#disclaimer">disclaimer</a> explains the limits.</p>
+<p>Fundora does not connect to your bank, and we never ask for a PIN or OTP. There are no ads, and we do not sell your data. We do not tell you which share or fund to buy. The <a href="disclaimer">disclaimer</a> explains the limits.</p>
 <h2>Who it is for</h2>
 <p>Fundora is for people aged 18 and over. It is made in India and free to use.</p>
-<p><a class="btn" href="./#login">Start free</a></p>
+<p><a class="btn" href="login">Start free</a></p>
 </main>
 <footer><div class="in">
-<nav aria-label="Help"><h2>Help</h2><a href="./#about" aria-current="page">About</a><a href="./#contact">Contact</a></nav>
-<nav aria-label="Legal"><h2>Legal</h2><a href="./#privacy">Privacy</a><a href="./#terms">Terms</a><a href="./#disclaimer">Disclaimer</a></nav>
+<nav aria-label="Help"><h2>Help</h2><a href="about" aria-current="page">About</a><a href="contact">Contact</a></nav>
+<nav aria-label="Legal"><h2>Legal</h2><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="disclaimer">Disclaimer</a></nav>
 <p>Fundora is for learning and planning. It is not investment advice, and Fundora is not a SEBI-registered investment adviser.</p>
 </div></footer>
 </body>
