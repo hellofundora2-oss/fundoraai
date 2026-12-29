@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-kmzjtIhlo4S6Yp6ANZuthe9Z6N8ipKZRIIxvdDtT+l0=' 'sha256-B7lBf9FNiEHbZpgBtENGoU1ReKgE3Dmy8f0TCAR/4q4=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LglV2HoELzth9M3qW1dnv2eTWD80Egj7JhQeZ/OlVec=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-E7/qUjZsheGlU/fLb+arAjrpa+mA7yWQS4NC6a+MzJI=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-kmzjtIhlo4S6Yp6ANZuthe9Z6N8ipKZRIIxvdDtT+l0=' 'sha256-65YL9gV+DfB6NEorCHpeLEB9FeMcXI8nezl27IQc2kA=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LglV2HoELzth9M3qW1dnv2eTWD80Egj7JhQeZ/OlVec=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-kyrDGNQOH9JwVawYn/sG8oMULJPXydSzVufvDyLw1Ds=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -45,7 +45,7 @@ const USUAL=new Set('a an and are as at be been before after but by can can\'t c
 function plainWords(t,own){
   return String(t==null?'':t).slice(0,500).replace(/\S*:\/\/\S*/g,'…').replace(/[A-Za-z_$][\w$]*(?:'t|'s)?|\d+(?:[.,:]\d+)*|[^\x20-\x7e]|["'`]/g,w=>/^\d/.test(w)?'#':/^[A-Za-z_$]/.test(w)?(USUAL.has(w.toLowerCase())||own(w)?w:'…'):/["'`]/.test(w)?"'":'…')
     .replace(/…(?:[\s'#.,:;()_-]*…)+/g,'…').replace(/\s+/g,' ').trim().slice(0,160)}
-const VER='2026-12-29.1914',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+SITEAT.root,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
+const VER='2026-12-29.2251',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+SITEAT.root,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
 const get=()=>{try{const v=JSON.parse(localStorage.getItem('fdr:bug'));return v&&Array.isArray(v.s)&&Array.isArray(v.q)?v:{d:0,s:[],q:[]}}catch(e){return ram}},put=v=>{ram=v;try{localStorage.setItem('fdr:bug',JSON.stringify(v))}catch(e){}},day=()=>Math.floor(Date.now()/864e5);
 let ram={d:0,s:[],q:[]},own=null,tm=0,busy=false;
 const mine=w=>{if(!own)own=new Set([].concat(...[...document.scripts].map(s=>s.textContent.match(/[A-Za-z_$][\w$]*/g)||[])));return own.has(w)};
@@ -88,7 +88,7 @@ addEventListener('load',()=>{if(get().q.length)setTimeout(send,4000);
   setTimeout(()=>{const n=performance.getEntriesByType('navigation')[0],t=self.fdT||(n?n.loadEventEnd-n.startTime:0);if(shown&&t>9000)note('slow',{code:t>25e3?'SLOW_25':t>15e3?'SLOW_15':'SLOW_9'},'opening')},300);
   setTimeout(()=>{if(!document.querySelector('.view.on')&&!document.getElementById('intro'))note('code',{code:'BLANK'},'start')},12000)})
 })()</script>
-<meta name="fundora-version" content="2026-12-29.1914">
+<meta name="fundora-version" content="2026-12-29.2251">
 <meta name="description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score.">
 <meta property="og:title" content="Fundora"><meta property="og:description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -724,7 +724,8 @@ body:has(:is(#v-welcome,#v-signin,#v-start).on) #nightbar{display:none!important
 .twc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:baseline}.twc .n{font-size:15px;overflow-wrap:anywhere}.twc b{font-size:16px;font-variant-numeric:tabular-nums;text-align:right}.twc small{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--soft)}.twc i{display:block;flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.twc u{display:block;height:100%;border-radius:3px}
 .twc.over b,.twc.over .m{color:var(--no)}.twr.sum>div{border-top:1.5px solid var(--edge);background:var(--sel)}.twr.sum .n{font-weight:700}
 .twv{padding:14px clamp(12px,2vw,26px);border-top:1.5px solid var(--edge);font-size:16px;line-height:1.5}.twv.bad{color:var(--no);font-weight:600}.twv a{color:var(--mint);font-weight:600}
-@media(max-width:600px){.twc{grid-template-columns:minmax(0,1fr)}.twc .n{font-size:14px}.twc b{text-align:left}.twc small{flex-wrap:wrap;gap:4px 8px}.twc i{flex:1 0 100%}}
+#tw-x .twi{display:flex;align-items:center;width:clamp(116px,12vw,150px)}#tw-x .twi i{flex:none;width:auto;height:auto;margin-right:8px;background:none;font-style:normal;font-size:16px;color:var(--soft)}#tw-x .twi input{flex:1;width:100%;min-width:0;min-height:44px;padding:8px 12px;font-size:16px;font-weight:700;text-align:right}.twc.over .twi input{color:var(--no)}.twr:empty{display:none}
+@media(max-width:600px){#tw-x .twi{width:100%}.twc{grid-template-columns:minmax(0,1fr)}.twc .n{font-size:14px}.twc b{text-align:left}.twc small{flex-wrap:wrap;gap:4px 8px}.twc i{flex:1 0 100%}}
 /* the plan is one page: three parts, each with a big title */
 #v-salary h2:first-of-type,#v-budget .wrap>h2:first-of-type,#v-goals .wrap>h2:first-of-type{font-size:clamp(38px,6.4vw,76px);letter-spacing:-.035em;line-height:1.05}
 #v-budget,#v-goals{border-top:1px solid var(--line)}#v-salary .band,#v-budget .band,#v-goals .band{padding-top:clamp(40px,7vw,96px);padding-bottom:clamp(48px,8vw,120px)}#v-salary .band{padding-top:clamp(24px,4vw,48px)}
@@ -1642,7 +1643,7 @@ const CATS=[['food','Food & chai','#16A085'],['transport','Transport','var(--k-t
 const CAT=bare(Object.fromEntries(CATS.map(c=>[c[0],c])));
 
 /* ---------- state ---------- */
-const DEF={name:'',age:0,pn:0,nt:0,ag:0,ns:[],chips:null,share:false,stage:'earner',income:30000,remind:'21:00',budget:null,sal:null,salPre:'std',city:null,bs:null,sf:null,
+const DEF={name:'',age:0,pn:0,nt:0,ag:0,ns:[],chips:null,share:false,stage:'earner',income:30000,remind:'21:00',budget:null,now:null,sal:null,salPre:'std',city:null,bs:null,sf:null,
   em:{exp:15000,months:6,have:0,add:3000},hq:{emi:0,card:'none',sip:false,ins:false}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const jp=t=>{try{return JSON.parse(t)}catch(e){return null}};
@@ -1692,18 +1693,26 @@ function lastSpends(){
   const t=today(),d0=parseD(t);d0.setDate(d0.getDate()-29);const a=d0.getFullYear()+'-'+pad(d0.getMonth()+1)+'-'+pad(d0.getDate()),K=Object.keys(DAYS).filter(k=>DAYS[k]&&DAYS[k].length&&k<=t).sort(),by={};let s=0;
   for(const k of K)if(k>=a)for(const x of DAYS[k]){const c=CAT[x.cat]?x.cat:'other',v=+x.amt||0;by[c]=(by[c]||0)+v;s+=v}
   return{by,s,n:!K.length?0:K[0]<=a?30:Math.round((parseD(t)-parseD(K[0]))/864e5)+1}}
+/* what somebody has typed for a group, or null: then the amount of the tracker counts */
+const nowOf=k=>{const v=P.now&&typeof P.now==='object'&&Object.hasOwn(P.now,k)?P.now[k]:null;return typeof v==='number'&&v>=0?v:null};
 function renderTwo(){
-  const inc=okInc()?+P.income||0:0,L=lastSpends(),pk=isPok(),my=pk?'pocket money':'salary',X=$('tw-x');L.by=to4(L.by);
-  $('tw-lead').textContent=inc>0?`On the left is what you do now, on the right what fits your ${my}.`:'What you do now, and what you should do for your money.';
-  if(!(inc>0)){X.innerHTML='<p class="twv" style="border:0;margin:0">Set what comes in each month first. Then you see here what you spend and what fits your money. <a href="#salary">Set my income</a></p>';return}
-  const S=to4(guideAmt()),sp=C4.reduce((a,c)=>a+(S[c[0]]||0),0),pc=v=>{const p=v/inc*100;return(p>0&&p<1?'under 1':Math.round(p))+'%'},mx=Math.max(1,...C4.flatMap(c=>[S[c[0]]||0,L.by[c[0]]||0])),full=L.n>=25,left=inc-L.s,aim=inc-sp;
-  const cell=(n,v,c,x='')=>`<div><div class="twc${x?' over':''}"><span class="n">${n}</span><b>${inr(v)}</b><small>${c?`<i><u style="width:${(Math.max(0,v)/mx*100).toFixed(1)}%;background:${x?'var(--bad)':c}"></u></i>`:''}<span class="m">${pc(v)}${x?', '+x:''}</span></small></div></div>`;
-  const over=C4.map(c=>[c[1],(L.by[c[0]]||0)-(S[c[0]]||0)]).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]);
-  let h=`<div class="twr twh"><div><b>What you do now</b><span>${L.n>=30?'Your spends of the last 30 days':L.n?`Your spends since ${esc(saidOn(ymdBack(L.n-1)))}, ${L.n===1?'1 day':L.n+' days'}`:'No spends yet'}</span></div><div><b>What you should do</b><span>For ${inr(inc)} a month</span></div></div>`;
-  h+=C4.map(c=>{const a=L.by[c[0]]||0,b=S[c[0]]||0,n=c[0]==='bills'&&!pk?P.salPre==='home'?'Help at home & bills':'Rent & bills':c[1];return`<div class="twr">${cell(n,a,'var(--coral)',a-b>=1?inr(a-b)+' too much':'')}${cell(n,b,'var(--coral)')}</div>`}).join('');
-  h+=`<div class="twr sum">${cell('Spent together',L.s,'',L.s-sp>=1?inr(L.s-sp)+' too much':'')}${cell('Spend at most',sp,'')}</div><div class="twr sum">${left<0?`<div><div class="twc over"><span class="n">More than you earn</span><b>${inr(-left)}</b><small><span class="m">${pc(-left)}</span></small></div></div>`:cell(full?'Left to save':'Left so far',left,'',full&&aim-left>=1?inr(aim-left)+' too little':'')}${cell('Save at least',aim,'')}</div>`;
-  h+=!L.n?'<p class="twv" style="margin:0">Log your spends and the left side fills by itself. <a href="#track">Open the Daily tracker</a></p>':over.length?`<p class="twv bad" style="margin:0">To fit your ${my}, spend less on ${andJoin(over.slice(0,3).map(x=>`${esc(x[0])} (${inr(x[1])})`))}${over.length>3?' and some others':''}.</p>`:`<p class="twv" style="margin:0">${full?`Well done. Your spends fit your ${my}.`:`Good so far. No category is over what fits your ${my}.`}</p>`;
-  X.innerHTML=h}
+  const inc=okInc()?+P.income||0:0,L=lastSpends(),pk=isPok(),my=pk?'pocket money':'salary',X=$('tw-x'),log=to4(L.by),typed=C4.filter(c=>nowOf(c[0])!==null).length;
+  for(const c of C4)L.by[c[0]]=nowOf(c[0])??log[c[0]];L.s=C4.reduce((a,c)=>a+L.by[c[0]],0);
+  $('tw-lead').textContent='Write on the left what you spend in a month. '+(inc>0?`On the right you see what fits your ${my}.`:'Set your income too, and the right side shows what fits your money.');
+  const S=inc>0?to4(guideAmt()):{},sp=C4.reduce((a,c)=>a+(S[c[0]]||0),0),pc=v=>{if(!(inc>0))return'';const p=v/inc*100;return(p>0&&p<1?'under 1':Math.round(p))+'%'},mx=Math.max(1,...C4.flatMap(c=>[S[c[0]]||0,L.by[c[0]]||0])),full=typed===4||L.n>=25,left=inc-L.s,aim=inc-sp;
+  const low=(v,c,x)=>`<small>${c?`<i><u style="width:${(Math.max(0,v)/mx*100).toFixed(1)}%;background:${x?'var(--bad)':c}"></u></i>`:''}<span class="m">${[pc(v),x].filter(Boolean).join(', ')}</span></small>`;
+  const cell=(n,v,c,x='')=>`<div><div class="twc${x?' over':''}"><span class="n">${n}</span><b>${v===null?'–':inr(v)}</b>${low(v||0,c,x)}</div></div>`;
+  const box=(k,n,v,x)=>{const o=nowOf(k);return`<div><div class="twc${x?' over':''}"><label class="n" for="tn-${k}">${n}</label><span class="twi"><i>₹</i><input id="tn-${k}" data-now="${k}" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" value="${o??''}" placeholder="${HIDE?'•••':Math.round(log[k])}"></span>${low(v,'var(--coral)',[x,o===null&&log[k]>0?'from your tracker':''].filter(Boolean).join(', ')).replace('var(--bad)',x?'var(--bad)':'var(--coral)')}</div></div>`};
+  const over=inc>0?C4.map(c=>[c[1],L.by[c[0]]-(S[c[0]]||0)]).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]):[];
+  let h=`<div class="twr twh"><div><b>What you do now</b><span>Write your amounts for a month. An empty box takes ${L.n?L.n>=30?'your spends of the last 30 days':`your spends since ${esc(saidOn(ymdBack(L.n-1)))}`:'the spends'} from the Daily tracker.</span></div><div><b>What you should do</b><span>${inc>0?`For ${inr(inc)} a month`:'<a href="#salary">Set my income</a>'}</span></div></div>`;
+  h+=C4.map(c=>{const a=L.by[c[0]],b=S[c[0]]||0,n=c[0]==='bills'&&!pk?P.salPre==='home'?'Help at home & bills':'Rent & bills':c[1];return`<div class="twr">${box(c[0],n,a,inc>0&&a-b>=1?inr(a-b)+' too much':'')}${cell(n,inc>0?b:null,'var(--coral)')}</div>`}).join('');
+  h+=`<div class="twr sum">${cell('Spent together',L.s,'',inc>0&&L.s-sp>=1?inr(L.s-sp)+' too much':'')}${cell('Spend at most',inc>0?sp:null,'')}</div>`;
+  h+=inc>0?`<div class="twr sum">${left<0?`<div><div class="twc over"><span class="n">More than you earn</span><b>${inr(-left)}</b><small><span class="m">${pc(-left)}</span></small></div></div>`:cell(full?'Left to save':'Left so far',left,'',full&&aim-left>=1?inr(aim-left)+' too little':'')}${cell('Save at least',aim,'')}</div>`:'<div class="twr sum"></div>';
+  h+=!L.n&&!typed?'<p class="twv" style="margin:0">Write your amounts on the left. Or log your spends, and the boxes fill by themselves. <a href="#track">Open the Daily tracker</a></p>':!(inc>0)?'<p class="twv" style="margin:0">Set what comes in each month, and you see if this fits your money. <a href="#salary">Set my income</a></p>':over.length?`<p class="twv bad" style="margin:0">To fit your ${my}, spend less on ${andJoin(over.slice(0,3).map(x=>`${esc(x[0])} (${inr(x[1])})`))}${over.length>3?' and some others':''}.</p>`:`<p class="twv" style="margin:0">${full?`Well done. Your spends fit your ${my}.`:`Good so far. No category is over what fits your ${my}.`}</p>`;
+  /* while somebody types, the box itself stays as it is: only the rest around it is drawn again */
+  const f=document.activeElement,me=X.contains(f)&&f.dataset.now?f:null;if(!me){X.innerHTML=h;return}
+  const T=document.createElement('div');T.innerHTML=h;const O=[...X.children],N=[...T.children];
+  N.forEach((n,i)=>{const o=O[i];if(!o)return X.append(n);if(!o.contains(me))return o.replaceWith(n);const a=o.querySelector('.twc'),b=n.querySelector('.twc');a.className=b.className;a.querySelector('small').replaceWith(b.querySelector('small'));o.children[1].replaceWith(n.children[1])})}
 const ymdBack=n=>{const d=parseD(today());d.setDate(d.getDate()-n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 function budget(){return P.budget||guideAmt()}
 /* ---------- income: pocket money or salary. Each shows its own lines and keeps its own numbers ---------- */
@@ -2024,7 +2033,7 @@ $('buf').addEventListener('submit',e=>{e.preventDefault();const B=bsMut(),now=ym
 /* the sheet as a file for Excel or Google Sheets */
 const bsQ=v=>typeof v==='number'?String(Math.round(v)):'"'+(/^[=+\-@\t\r]/.test(v)?"'"+v:String(v)).replace(/"/g,'""')+'"';
 function bsCsv(){
-  const R=bsRange(),F=bsFlow(R.ms),B=bs(),end=BO?ymEnd(R.end):'Today',T=btData(R.end),q=G=>G.flatMap(([n,l])=>[[n,''],...l.map(x=>[x.n,x.v]),['','']]),l=q(T.L),r=q(T.A),X=[['Balance sheet as at '+btDay(R.end)],[],['Liabilities','Amount','Assets','Amount'],...Array.from({length:Math.max(l.length,r.length)},(_,i)=>[...(l[i]||['','']),...(r[i]||['',''])]),['Total',T.tot,'Total',T.tot],[],['How it changed',bsSpan(R.ms)],[]];
+  const R=bsRange(),F=bsFlow(R.ms),B=bs(),end=BO?ymEnd(R.end):'Today',T=btData(R.end),q=G=>G.flatMap(([n,l])=>[[n,''],...l.map(x=>[x.n,x.v]),['','']]),l=q(T.L),r=q(T.A),X=[['Balance sheet as on '+btDay(R.end)],[],['Liabilities','Amount','Assets','Amount'],...Array.from({length:Math.max(l.length,r.length)},(_,i)=>[...(l[i]||['','']),...(r[i]||['',''])]),['Total',T.tot,'Total',T.tot],[],['How it changed',bsSpan(R.ms)],[]];
   for(const s of['a','l']){X.push([s==='a'?'What I own':'What I owe',ymEnd(R.pre),end,'Change']);Object.values(B.i).filter(i=>BK[i.k][1]===s).forEach(i=>{const a=Math.round(bsVal(i,R.pre)),b=Math.round(bsVal(i,R.end));X.push([i.n,a,b,b-a])});if(s==='a'&&goalAt(R.end)>0)X.push(['Money in my goals',goalAt(R.pre),goalAt(R.end),goalAt(R.end)-goalAt(R.pre)]);const a=Math.round(bsSide(s,R.pre)),b=Math.round(bsSide(s,R.end));X.push(['Total',a,b,b-a],[])}
   const a=Math.round(bsNet(R.pre)),b=Math.round(bsNet(R.end));X.push(['Net worth',a,b,b-a],[],['Money in',''],...F.I.map(x=>[x.n,x.v]),['Total in',F.in],[],['Money out',''],...F.O.map(x=>[x.n,x.v]),['Total out',F.out],[],['Left over',F.in-F.out]);return'\ufeff'+X.map(r=>r.map(bsQ).join(',')).join('\r\n')}
 /* ---------- the balance sheet in T format: on the left what they owe and what is really theirs, on the right what they own. Only what they entered is on it ---------- */
@@ -2038,14 +2047,14 @@ const btWho=()=>(DEMO?'Sample client':myName())||'My balance sheet',btDay=end=>e
 function renderT(){
   const R=bsRange(),D=btData(R.end),row=x=>{const c=`<span>${esc(x.n)}</span><b>${inr(x.v)}</b>`;return x.to?`<a class="btr" href="${x.to}">${c}</a>`:x.id?`<button type="button" class="btr" data-bi="${x.id}">${c}</button>`:`<div class="btr">${c}</div>`};
   const side=(t,G,e,k,ad)=>`<div class="bts" id="bt-${k}"><div class="btg btk" style="padding-top:9px"><span>${t}</span><b>Amount</b></div>${G.map(([n,l])=>`<div class="btg"><span>${n}</span>${l.length>1?`<b>${inr(l.reduce((a,x)=>a+x.v,0))}</b>`:''}</div>${l.map(row).join('')}`).join('')||`<p class="bte">${e}</p>`}<div class="bta"><button type="button" data-ba="${k}">${ad}</button></div><div class="bto"><span>Total</span><b>${inr(D.tot)}</b></div></div>`;
-  $('bt').innerHTML=`<div class="bth"><b>${esc(btWho())}</b><span>Balance sheet as at ${btDay(R.end)}</span></div><div class="btt">${side('Liabilities',D.L,'What you owe comes here: card bill, EMI, loans.','l','+ Add what I owe')}${side('Assets',D.A,'What you own comes here: bank balance, SIP, gold, bike.','a','+ Add what I own')}</div>`;
+  $('bt').innerHTML=`<div class="bth"><b>${esc(btWho())}</b><span>Balance sheet as on ${btDay(R.end)}</span></div><div class="btt">${side('Liabilities',D.L,'What you owe comes here: card bill, EMI, loans.','l','+ Add what I owe')}${side('Assets',D.A,'What you own comes here: bank balance, SIP, gold, bike.','a','+ Add what I own')}</div>`;
   $('bt-pdf').hidden=!D.any}
 /* the same sheet as a picture on an A4 page, put into a small PDF file. It is made on this device, nothing is sent anywhere */
 async function btPic(){
   const D=btData(bsRange().end),W=1654,H=2339,c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=H;try{await Promise.all([400,600,700].map(w=>document.fonts.load(w+' 30px Inter')))}catch(e){}
   const M=110,w=W-2*M,mid=W/2,aw=250,fl=q=>q.flatMap(([n,l])=>[null,{h:n},...l]),L=fl(D.L),A=fl(D.A),n=Math.max(L.length,A.length,6)+1,top=430,rh=Math.min(56,(H-top-330)/(n+1)),fs=Math.min(31,rh*.56);
   const box=(a,b,ww,hh,f)=>{x.fillStyle=f;x.fillRect(a,b,ww,hh)},tx=(t,a,b,s,wt,al='left',mw)=>{x.font=`${wt} ${s}px Inter, Arial, sans-serif`;x.textAlign=al;x.textBaseline='middle';x.fillStyle='#10212E';let q=String(t);if(mw)while(q.length>2&&x.measureText(q).width>mw)q=q.replace(/…$/,'').slice(0,-1)+'…';x.fillText(q,a,b)};
-  box(0,0,W,H,'#fff');box(M,140,w,76,'#D7EFE8');box(M,216,w,128,'#EEF6F8');tx('Balance sheet',mid,179,38,700,'center');tx(btWho(),mid,256,34,600,'center',w-60);tx('as at '+btDay(bsRange().end),mid,306,30,400,'center');
+  box(0,0,W,H,'#fff');box(M,140,w,76,'#D7EFE8');box(M,216,w,128,'#EEF6F8');tx('Balance sheet',mid,179,38,700,'center');tx(btWho(),mid,256,34,600,'center',w-60);tx('as on '+btDay(bsRange().end),mid,306,30,400,'center');
   const y0=344,Y=i=>y0+i*rh,cell=(l,i,s)=>{const a=s?mid:M,q=l[i-1];if(!q)return;const y=Y(i)+rh/2;if(q.h)tx(q.h,a+18,y,fs,700,'left',mid-M-36);else{tx(q.n,a+18,y,fs,400,'left',mid-M-aw-30);tx(rup(q.v),a+(mid-M)-18,y,fs,400,'right')}};
   box(M,y0,w,rh,'#F3F6F7');[['Liabilities',M],['Assets',mid]].forEach(([t,a])=>{tx(t,a+(mid-M-aw)/2,y0+rh/2,fs,700,'center');tx('Amount',a+(mid-M)-18,y0+rh/2,fs,700,'right')});
   for(let i=1;i<=n;i++){cell(L,i,0);cell(A,i,1)}box(M,Y(n+1),w,rh,'#D7EFE8');[M,mid].forEach(a=>{tx('Total',a+18,Y(n+1)+rh/2,fs,700);tx(rup(D.tot),a+(mid-M)-18,Y(n+1)+rh/2,fs,700,'right')});
@@ -2546,6 +2555,8 @@ $('s-tb').addEventListener('focusout',()=>setTimeout(()=>{if(!$('s-tb').contains
 $('b-lim').addEventListener('focusout',()=>setTimeout(()=>{if(!$('b-lim').contains(document.activeElement))renderBudget()},0));
 
 /* budget */
+$('tw-x').addEventListener('input',e=>{const k=e.target.dataset.now;if(!k)return;const n={},v=e.target.value.trim();for(const c of C4){const o=nowOf(c[0]);if(o!==null)n[c[0]]=o}
+  if(v===''||!Number.isFinite(+v))delete n[k];else n[k]=Math.min(1e9,Math.max(0,+v));P.now=Object.keys(n).length?n:null;saveP();renderTwo()});
 $('b-lim').addEventListener('input',e=>{const k=e.target.dataset.bud;if(!k)return;const b={...Object.fromEntries(CATS.map(c=>[c[0],0])),...(okBud()?to4(budget()):{})};b[k]=Math.max(0,+e.target.value||0);P.budget=b;saveP();renderBudget();renderHome();renderTrack()});
 $('b-auto').addEventListener('click',()=>{if(!okInc()){toast('Add your monthly money first.');SITEAT.hash='#salary';return}P.budget=null;saveP();$('b-lim').innerHTML='';renderAll()});
 
