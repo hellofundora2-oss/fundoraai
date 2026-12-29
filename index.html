@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-cecoNUcx7TTFp9SXbHJ1TukvhCTsmZA2Ik/1eZJaAYQ=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LB3whWB2eOF9KaJSP+m7zlFvqlf8w+VoBFFR49JZx6Q=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-AwA65FiV/9X5+O3N7vKJUjuNr8OflgdK2SRqWRoTcxk=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-oEN9PlF7k9xOaqjlK1AT5xr3Zczxowxb74FvY0SECJQ=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LB3whWB2eOF9KaJSP+m7zlFvqlf8w+VoBFFR49JZx6Q=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-Uvc8glZKd5mAt4mYU6oMfZcdlok8c6cg02aHFr/6T10=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -21,7 +21,7 @@ const USUAL=new Set('a an and are as at be been before after but by can can\'t c
 function plainWords(t,own){
   return String(t==null?'':t).slice(0,500).replace(/\S*:\/\/\S*/g,'…').replace(/[A-Za-z_$][\w$]*(?:'t|'s)?|\d+(?:[.,:]\d+)*|[^\x20-\x7e]|["'`]/g,w=>/^\d/.test(w)?'#':/^[A-Za-z_$]/.test(w)?(USUAL.has(w.toLowerCase())||own(w)?w:'…'):/["'`]/.test(w)?"'":'…')
     .replace(/…(?:[\s'#.,:;()_-]*…)+/g,'…').replace(/\s+/g,' ').trim().slice(0,160)}
-const VER='2026-12-29.1038',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
+const VER='2026-12-29.1340',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
 const get=()=>{try{const v=JSON.parse(localStorage.getItem('fdr:bug'));return v&&Array.isArray(v.s)&&Array.isArray(v.q)?v:{d:0,s:[],q:[]}}catch(e){return ram}},put=v=>{ram=v;try{localStorage.setItem('fdr:bug',JSON.stringify(v))}catch(e){}},day=()=>Math.floor(Date.now()/864e5);
 let ram={d:0,s:[],q:[]},own=null,tm=0,busy=false;
 const mine=w=>{if(!own)own=new Set([].concat(...[...document.scripts].map(s=>s.textContent.match(/[A-Za-z_$][\w$]*/g)||[])));return own.has(w)};
@@ -64,7 +64,7 @@ addEventListener('load',()=>{if(get().q.length)setTimeout(send,4000);
   setTimeout(()=>{const n=performance.getEntriesByType('navigation')[0],t=self.fdT||(n?n.loadEventEnd-n.startTime:0);if(shown&&t>9000)note('slow',{code:t>25e3?'SLOW_25':t>15e3?'SLOW_15':'SLOW_9'},'opening')},300);
   setTimeout(()=>{if(!document.querySelector('.view.on')&&!document.getElementById('intro'))note('code',{code:'BLANK'},'start')},12000)})
 })()</script>
-<meta name="fundora-version" content="2026-12-29.1038">
+<meta name="fundora-version" content="2026-12-29.1340">
 <meta name="description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score.">
 <meta property="og:title" content="Fundora"><meta property="og:description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1168,7 +1168,7 @@ body:has(#v-welcome.on) :is(#connect,#fab,#sc-b,#sync){display:none!important}
       <p id="w-gt"></p>
     </div>
   </div></div></section></div>
-  <div class="w5"><div class="hlf" data-hl="padlock"></div><div class="wtx"><h2>No bank login. No PIN. No OTP from your bank.</h2><p>You type your spends or paste a message. <span data-acc="yes">They are saved in your browser, or in your private Claude account when that is available.</span><span data-acc="no">They are saved in your own free account, and you can erase them whenever you like.</span></p><p><span data-acc="yes">The Fundora team sees your records only if you switch sharing on.</span><span data-acc="no">Your financial data is private and encrypted. Our team can only view an entry if you explicitly share it with support. The <button type="button" class="lk" data-pv>privacy note</button> tells you exactly what we keep.</span></p></div></div>
+  <div class="w5"><div class="hlf" data-hl="padlock"></div><div class="wtx"><h2>No bank login. No PIN. No OTP from your bank.</h2><p>You type your spends or paste a message. <span data-acc="yes">They are saved in your browser, or in your private Claude account when that is available.</span><span data-acc="no">They are saved in your own free account, and you can erase them whenever you like.</span></p><p><span data-acc="yes">The Fundora team sees your records only if you switch sharing on.</span><span data-acc="no">Your entries are sent and stored encrypted. When you have agreed, the people whom the owner of Fundora allows can see them, so that we can help you. We do not sell them. The <button type="button" class="lk" data-pv>privacy note</button> tells you exactly what we keep.</span></p></div></div>
   <div class="w10" id="plus">
     <h2>Fundora is free. What should come next?</h2><p class="w10p">We are testing one idea. Tell us if you want it. You pay nothing now.</p>
     <div class="prs">
@@ -1179,7 +1179,7 @@ body:has(#v-welcome.on) :is(#connect,#fab,#sc-b,#sync){display:none!important}
   <div class="w6"><h2>Good to know</h2><div>
     <details><summary>Is it free?</summary><p>Yes. Everything you see here is free to use.</p></details>
     <details><summary>Who is it for?</summary><p>For people of 18 and older in their first job in India: first salary, CTC and in-hand pay, PF, tax, rent and the first savings.</p></details>
-    <details><summary>Can the Fundora team see my money?</summary><p>Your financial data is private and encrypted. Our team can only view an entry if you explicitly share it with support.</p></details>
+    <details><summary>Can the Fundora team see my money?</summary><p>Your entries are sent and stored encrypted. When you have agreed, the people whom the owner of Fundora allows can see them, so that we can help you. We do not sell them.</p></details>
     <details><summary>Do I have to type every spend?</summary><p>No. Two numbers are enough to know what you can spend a day. For the rest, upload a statement from PhonePe, Google Pay, Paytm or your bank as PDF or CSV. It is read on your device.</p></details>
     <details><summary>Do I need an account?</summary><p>Yes, a free one. Log in with Google or your email. Then your entries are safe if you lose your phone, and they open on every phone and computer you use. <span data-acc="yes">Sign in with WhatsApp only when you want to send the team a question.</span><span data-acc="no" class="wa1">If you have a question for the team, message us on WhatsApp.</span></p></details>
     
@@ -1240,13 +1240,13 @@ button.lk,a.lk{border:0;background:none;padding:9px 3px;margin:-9px -3px;font:in
         <div><label for="lg-a">Your age</label><input id="lg-a" type="number" inputmode="numeric" min="18" max="100" enterkeyhint="next"></div>
       </div>
       <label class="ck" data-m="up new"><input type="checkbox" id="lg-gd"><span>I confirm that I am 18 years or older.</span></label>
-      <label class="ck" data-m="up new"><input type="checkbox" id="lg-ok"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+      <label class="ck" data-m="up new"><input type="checkbox" id="lg-ok"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>, and that the Fundora team can see what I enter.</span></label>
       <div data-m="in up forgot"><label for="lg-e">Email</label><input id="lg-e" type="email" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" enterkeyhint="next"></div>
       <p class="lgh" id="lg-gh" hidden><span id="lg-gt"></span> <button type="button" class="lk" id="lg-gk">Continue with Google</button></p>
       <div id="lg-wd" data-m="in up again newpw"><label for="lg-w" id="lg-wl">Password</label><div class="pw"><input id="lg-w" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="128" enterkeyhint="go"><button type="button" id="lg-s" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button></div><p class="small" id="lg-st" data-m="up newpw" aria-live="polite"></p></div>
       <p class="err" id="lg-x" role="alert"></p>
       <button class="btn coral" type="submit" id="lg-b">Create account</button>
-      <p class="small" data-m="up new">Your financial data is private and encrypted. Our team can only view an entry if you explicitly share it with support. We see your name, email and age, and how many minutes a day you use Fundora. <button type="button" class="lk" data-pv>Read the privacy note</button></p>
+      <p class="small" data-m="up new">The Fundora team can see what you enter: income, expenses, goals, balance sheet and city. Only people whom the owner allows can open it, to help you. We also see your name, email and age, and how many minutes a day you use Fundora. <button type="button" class="lk" data-pv>Read the privacy note</button></p>
     </form>
     <div class="lgm" data-m="mail">
       <p id="lg-mt"></p>
@@ -1486,10 +1486,11 @@ footer p{margin:0 0 8px;font-size:14px;color:var(--soft);max-width:90ch}
 <dialog class="dl" id="lod" aria-labelledby="lo-h"><div class="dlh"><h2 id="lo-h">Some entries are not saved online</h2></div><div class="dlb">
   <p style="margin:0" id="lo-t"></p><div class="acts"><button type="button" class="btn coral" data-dx>Stay logged in</button><button type="button" class="btn ghost" id="lo-go">Log out and lose them</button></div>
 </div></dialog>
-<dialog class="dl" id="ptd" aria-labelledby="pt-h"><div class="dlh"><h2 id="pt-h">Our privacy note has changed</h2></div><div class="dlb">
-  <p style="margin:0">Your entries are private now. The Fundora team can no longer open them in its portal. Only if you share them with support, for 7 days, and you can stop it at any time.</p>
-  <p style="margin:0" id="pt-3">We now count how many minutes a day you use Fundora, to find out if it helps people. The Fundora team sees the number. We don't note what you look at.</p>
-  <div class="acts"><button type="button" class="btn coral" id="pt-ok">OK</button><button type="button" class="btn ghost" id="pt-no">Don't count my time</button></div>
+<dialog class="dl" id="ptd" aria-labelledby="pt-h"><div class="dlh"><h2 id="pt-h">May the Fundora team see your entries?</h2></div><div class="dlb">
+  <p style="margin:0">So that we can help you better, the Fundora team would like to see what you enter: your income, expenses, goals, balance sheet and city.</p>
+  <p style="margin:0">Only people whom the owner of Fundora allows can open it, and each opening is written down. It starts when you press I agree. You can take it back at any time: press your initial at the top, then "Make my entries private".</p>
+  <p style="margin:0" id="pt-3">We also count how many minutes a day you use Fundora, to find out if it helps people. We don't note what you look at, and you can switch it off in the same menu.</p>
+  <div class="acts"><button type="button" class="btn coral" id="pt-ok">I agree</button><button type="button" class="btn ghost" id="pt-no">Not now</button></div>
   <p class="small" style="margin:0"><button type="button" class="lk" data-pv>Read the privacy note</button></p>
   <p class="small" id="pt-4" style="margin:0">Don't want this? <button type="button" class="lk" id="pt-er">Erase my data and close the account</button></p>
 </div></dialog>
@@ -1512,8 +1513,8 @@ footer p{margin:0 0 8px;font-size:14px;color:var(--soft);max-width:90ch}
   <p><b>Why</b>To run your account and show you the same plan on every phone and computer you use. The minutes tell us whether Fundora helps people.</p>
   <p><b>Statements</b>If you upload a statement, your browser reads it on your own device. The file is not sent to us. Only the spends that you choose are saved in your account.</p>
   <p><b>Where</b>Your entries are in a Google Firebase database in Mumbai. They are encrypted on their way there and in the database. Google checks your email and password in the United States and keeps a log of internet addresses for a few weeks to stop misuse. The emails that confirm your address or give you a new password come from our own Gmail account. A copy of your entries stays in this browser until you log out.</p>
-  <p><b>Who can open it</b>Your financial data is private and encrypted. Our team can only view an entry if you explicitly share it with support. To share, press your initial at the top of the page, then "Share my entries with support". It ends by itself after 7 days, and you can stop it at any time. Each time someone on the team opens your entries, we write down who it was and when.</p>
-  <p><b>What the team sees without that</b>Your name, email, age and client ID, when you joined, when you were last here, and your minutes on Fundora. No amounts. The owner of Fundora runs the database at Google and has technical access to it. That access is used only for repairs, or when the law asks for it.</p>
+  <p><b>Who can open it</b>You, and the people on the Fundora team whom the owner allows, if you have agreed to it. They see everything you enter: income, expenses, goals, balance sheet, city and what is in your bank account. We use it to help you and to run Fundora. We do not sell it or use it for advertising. You can take your agreement back at any time: press your initial at the top of the page, then "Make my entries private". After that you can still share them with support for 7 days if you want help. Each time someone on the team opens your entries, we write down who it was and when.</p>
+  <p><b>What the team sees without your agreement</b>Your name, email, age and client ID, when you joined, when you were last here, and your minutes on Fundora. No amounts. The owner of Fundora runs the database at Google and has technical access to it. That access is used only for repairs, or when the law asks for it.</p>
   <p><b>Messages to us</b>What you write in the Help form or on the waiting list goes to the team, with your email address, so that we can answer. We delete it after one year at the latest.</p>
   <p><b>Your password</b>Fundora never stores it and nobody on the team can see it. Google keeps it in scrambled form.</p>
   <p><b>What you won't find here</b>No ads, and no trackers of other companies. We never ask for a bank login, card number, UPI PIN or OTP, so please don't write them anywhere in Fundora.</p>
@@ -1565,7 +1566,7 @@ footer p{margin:0 0 8px;font-size:14px;color:var(--soft);max-width:90ch}
 <div id="toast" role="status" hidden></div>
 <footer class="band"><div class="wrap">
   <p><b style="color:var(--ink)">Fundora is for learning and planning.</b> It is not personalised investment advice and is not a SEBI-registered investment adviser. Mutual fund investments are subject to market risks; returns in these tools are assumptions you can change.</p>
-  <p id="f-store"><span data-acc="yes">Your entries are saved privately to your Claude account when you're signed in, otherwise in this browser only.</span><span data-acc="no">Your entries are saved in your Fundora account, with a copy on this device. Your financial data is private and encrypted. Our team can only view an entry if you explicitly share it with support. <button type="button" class="lk" data-pv>Privacy note</button></span></p>
+  <p id="f-store"><span data-acc="yes">Your entries are saved privately to your Claude account when you're signed in, otherwise in this browser only.</span><span data-acc="no">Your entries are saved in your Fundora account, with a copy on this device. Your entries are sent and stored encrypted. When you have agreed, the people whom the owner of Fundora allows can see them, so that we can help you. We do not sell them. <button type="button" class="lk" data-pv>Privacy note</button></span></p>
   <div class="fnl"><nav aria-label="Help"><b>Help</b><a href="about.html">About</a><a href="contact.html">Contact</a></nav><nav aria-label="Legal"><b>Legal</b><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav></div>
   <p style="margin:14px 0 0"><button type="button" class="pill" id="f-lock">Lock with a PIN</button> <button type="button" class="pill" id="f-erase">Erase my data</button></p>
 </div></footer>
@@ -1610,7 +1611,7 @@ const CATS=[['food','Food & chai','#16A085'],['transport','Transport','var(--k-t
 const CAT=bare(Object.fromEntries(CATS.map(c=>[c[0],c])));
 
 /* ---------- state ---------- */
-const DEF={name:'',age:0,pn:0,nt:0,ns:[],chips:null,share:false,stage:'earner',income:30000,remind:'21:00',budget:null,sal:null,salPre:'std',city:null,bs:null,sf:null,
+const DEF={name:'',age:0,pn:0,nt:0,ag:0,ns:[],chips:null,share:false,stage:'earner',income:30000,remind:'21:00',budget:null,sal:null,salPre:'std',city:null,bs:null,sf:null,
   em:{exp:15000,months:6,have:0,add:3000},hq:{emi:0,card:'none',sip:false,ins:false}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const jp=t=>{try{return JSON.parse(t)}catch(e){return null}};
@@ -2903,7 +2904,7 @@ $('v-welcome').addEventListener('click',e=>{const b=e.target.closest('[data-w]')
   location.hash='#'+(b.dataset.n||'home');if(b.dataset.q)setTimeout(()=>{aiOpen(true);aiAsk(b.dataset.q)},400)});
 /* The amount chosen on the welcome page is kept when the person really starts (Start or Skip), not when the step only opens: leaving halfway
    brings the welcome page back. It is used only while nothing but a name is saved, so it never replaces an amount or a plan of their own */
-const wSigOf=o=>{const v=load(o),e=q=>Object.entries(q).sort();const B=okBs(v.bs);return JSON.stringify({...v,name:'',age:0,pn:0,nt:0,stage:'',sf:null,bs:B&&(Object.keys(B.i).length||Object.keys(B.f).length)?B:null,did:{...v.did,src:0,sfq:0},sal:e(v.sal||SPC[v.salPre]||SPC.std),pok:e(v.pok||POK0)})},W0=wSigOf();let wSig=W0;
+const wSigOf=o=>{const v=load(o),e=q=>Object.entries(q).sort();const B=okBs(v.bs);return JSON.stringify({...v,name:'',age:0,pn:0,nt:0,ag:0,stage:'',sf:null,bs:B&&(Object.keys(B.i).length||Object.keys(B.f).length)?B:null,did:{...v.did,src:0,sfq:0},sal:e(v.sal||SPC[v.salPre]||SPC.std),pok:e(v.pok||POK0)})},W0=wSigOf();let wSig=W0;
 function wKeep(){
   if(!wMoved||DEMO||localDays||localGoals||Object.keys(DAYS).length||Object.keys(GOALS).length||(pRef&&!rd.p)||![W0,wSig].includes(wSigOf(P)))return;
   P.income=+$('w-inc').value;P.did.inc=1;if(P.did.src!==1){P.stage=P.income<10000?'student':'earner';P.did.src=2}P.salPre='std';P.sal=P.pok=null;fill();saveP();wSig=wSigOf(P);renderAll()}
@@ -3300,7 +3301,7 @@ const RD=[
 {id:'hadd',q:'How do I add a spend in Fundora?',k:/how (do|to|can) (i )?(add|log|enter|record|write|track)[^.]*(spend|expense|purchase|kharch)|(add|log) (a |my )?(spend|expense)/,a:()=>'Press the green **+** at the bottom right, type the amount and choose a category.\nYou can also open Dashboard, then Daily tracker. There you can paste your bank\'s SMS, and Fundora picks out the amount, the name and the date. The message is read in your browser and is not sent anywhere.',go:['Open my daily tracker','#track'],n:['spent','hbud','left']},
 {id:'hbud',q:'How do I set my budget in Fundora?',k:/(set|change|edit|update)[^.]*(income|salary|budget|limit)[^.]*(app|here|fundora|site|website)|(how|where)[^.]*(set|change|edit|open)[^.]*(budget|limit|plan|income)[^.]*(here|fundora|app|site)?|fundora[^.]*budget/,w:'fundora 1.5,budget 1',a:()=>'Open Dashboard, then Budget plan. It has three parts:\n- **Income**: choose pocket money or salary, write what comes in, and split it\n- **Expenses**: a limit for each category\n- **Goals**: what you are saving for, with a price and a date\nHome then shows how much you can spend each day.',go:['Open my budget plan','#salary'],n:['split','hadd','left']},
 {id:'hscore',q:'What is the Fundora health score?',k:/health score|financial health|fundora score/,a:()=>'A number out of 100 that shows how healthy your money is today. It looks at your saving rate, emergency money, loans, tracking habit and investing habit. You fill in nothing: it comes from your income plan, tracker, goals and balance sheet.\nIt is Fundora\'s own score. Banks can\'t see it, and it is not your credit score. The page also shows what would raise it most.',go:['Open my health score','#health'],n:['em','score','save']},
-{id:'hsafe',q:'Is my data safe in Fundora?',k:/(is )?my (data|information|details|money)[^.]*(safe|private|secure|stored|saved|shared)|(where|who|do you)[^.]*(store|see|sell|share|keep)[^.]*(data|information|spends)|(do|will|can|would) (you|u|fundora) (ever )?(share|sell|see|store|keep|read)[^.]*(my|data|details|information)|privacy|is (fundora|this (app|site|website)) (safe|free|real|legit)/,a:()=>`${ACC==='yes'?'Your entries are saved to your own account. Other users can\'t see them.':'Your entries are saved in your own Fundora account, in a Google data centre in Mumbai, with a copy on this device. Your financial data is private and encrypted. Our team can only view an entry if you explicitly share it with support.'}\n- Fundora never asks for your bank login, card number, PIN or OTP\n- You can lock it with a PIN, at the bottom of the page\n- "Erase my data", in the same place, removes everything\nIf you lose the phone, log in on another one and your entries are there. No website can promise that nothing ever goes wrong, so don't write secrets here.`,n:['hadd','scam','who']},
+{id:'hsafe',q:'Is my data safe in Fundora?',k:/(is )?my (data|information|details|money)[^.]*(safe|private|secure|stored|saved|shared)|(where|who|do you)[^.]*(store|see|sell|share|keep)[^.]*(data|information|spends)|(do|will|can|would) (you|u|fundora) (ever )?(share|sell|see|store|keep|read)[^.]*(my|data|details|information)|privacy|is (fundora|this (app|site|website)) (safe|free|real|legit)/,a:()=>`${ACC==='yes'?'Your entries are saved to your own account. Other users can\'t see them.':'Your entries are saved in your own Fundora account, in a Google data centre in Mumbai, with a copy on this device. Your entries are sent and stored encrypted. When you have agreed, the people whom the owner of Fundora allows can see them, so that we can help you. We do not sell them.'}\n- Fundora never asks for your bank login, card number, PIN or OTP\n- You can lock it with a PIN, at the bottom of the page\n- "Erase my data", in the same place, removes everything\nIf you lose the phone, log in on another one and your entries are there. No website can promise that nothing ever goes wrong, so don't write secrets here.`,n:['hadd','scam','who']},
 {id:'who',q:'Are you a real AI?',k:/\b(are|r) (you|u) (a |an )?(real|human|person|robot|bot|ai|chat ?gpt|gpt|gemini|claude|machine)\b|who (are|made|r) (you|u)|what are you|(real|live) (ai|person|human)|talk to (a |an )?(human|person|agent)|tum kaun|aap kaun/,a:()=>({t:'No. These are ready answers. Fundora matches your words to the closest answer and works out the numbers from your own details, here in your browser. It is not a live AI and not a person.\nThe answers are general information, not advice made for you.',free:1}),n:['can','hsafe','split']},
 {id:'can',q:'What can I ask you?',k:/what (all |topics |things |else |questions )?(can|do) (you|u) (do|help|know|answer)|what all (can )?(you|u)|what (all |else |topics |questions )?(can|should|do) i ask|how (can|do) you help|what (you|u) can (do|help)|^ (help|menu|start|options|topics) $|kya kar sakte/,a:()=>({t:'Ask me about these:\n- Your own spends: "How much did I spend on food?"\n- Budget, saving, emergency fund and goals\n- What a month costs in your city, and your net worth\n- EMIs, loans, credit cards and credit score\n- FD, RD, PPF, SIP and what to know before investing\n- First salary, tax, PF and insurance\n- UPI scams and loan apps\nI can also work out an EMI: "EMI for 50,000 at 14% for 12 months".',free:1}),n:['left','split','emicalc']},
 {id:'secret',q:'',k:/(?:\d[ -]?){12,19}|\b(otp|pin|cvv|password)( is|:| =)? ?\d{3,8}\b/,a:()=>({t:'Please don\'t type card, account or Aadhaar numbers, PINs or OTPs in any chat. Nothing you type here is sent or saved, so this one is safe. If you gave it to someone else, call your bank and **1930** now.',call:'1930',free:1}),n:['cheated','scam','hsafe']},
@@ -3788,8 +3789,8 @@ function tok(fresh){
    In the account there is one record for the plan and the goals, and one for each month of spends */
 const FN='projects/'+FB.project+'/databases/(default)/documents',FS='https://firestore.googleapis.com/v1/'+FN,DRE=/^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/,IDR=/^[A-Za-z0-9-]{1,40}$/;
 const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v),srt=v=>Array.isArray(v)?v.map(srt):isObj(v)?Object.keys(v).filter(k=>k!=='__proto__').sort().reduce((o,k)=>(o[k]=srt(v[k]),o),{}):v,canon=v=>JSON.stringify(srt(v));
-/* PNV: the version of the privacy note. 3 says that we count the time on Fundora, 4 that the team opens entries only when they are shared. clAt: when this person joined, as the account knows it */
-const PNV=4;let clAt='',clOff=false;
+/* PNV: the version of the privacy note. 3 says that we count the time on Fundora, 4 that the team opens entries only when they are shared, 5 that this person has agreed that the team sees what they enter (only the button I agree and the sign-up set it). clAt: when this person joined, as the account knows it */
+const PNV=5;let clAt='',clOff=false;
 let SYX=false,syGone=false,syQ=false,syOn=false,syT=null,syPl=true,syAt=0,sySt='ok',syBack=0;const syBad=new Set();
 const syGet=()=>{const s=LS.get('sy');return isObj(s)&&isObj(s.t)&&isObj(s.b)&&isObj(s.f)?s:{t:{},b:{},f:{},s:''}},syPut=s=>LS.set('sy',s),syIds=()=>Object.keys(syGet().b).filter(k=>!syBad.has(k));
 const monthOf=(days,m)=>{const o={};for(const d of Object.keys(days||{}))if(d.slice(0,7)===m&&DRE.test(d)&&Array.isArray(days[d])&&days[d].length)o[d]=days[d];return o};
@@ -3960,7 +3961,7 @@ async function enter(j,pv,pf){
   if(own&&own!==uid){freshAll();LS.del('old')}else if(!own)oldAside();
   AU={uid,em:j.email||c.email||'',pv,rt:j.refreshToken,it:j.idToken,ex:Date.now()+(+j.expiresIn||3600)*1000,vf:c.email_verified===true,at:Date.now(),st:'load'};LS.set('own',uid);auSave();syPl=true;
   if(pf){setMe(pf);return}await opened()}
-function setMe(f){P.name=f.n;P.age=f.a;P.pn=PNV;AU.st='';auSave();saveP()}
+function setMe(f){P.name=f.n;P.age=f.a;P.pn=PNV;P.ag=Date.now();AU.st='';auSave();saveP()}
 /* fetches what the account holds. When it is empty, name and age come first */
 async function opened(){let r;if(AU.st==='out')AU.st='load';try{r=await syPull()}catch(e){if(AU&&AU.st==='new')return lgMode('new');throw e}if(r==='new'){AU.st='new';auSave();lgMode('new');return}AU.st='';auSave();lights()}
 function lights(){lgAll=true;lgCity();setTimeout(go,calm?0:800)}
@@ -4026,7 +4027,7 @@ $('lgf').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.type==='che
 $('lg-s').addEventListener('click',()=>{const w=$('lg-w'),on=w.type==='password';w.type=on?'text':'password';$('lg-s').setAttribute('aria-pressed',on);$('lg-s').setAttribute('aria-label',on?'Hide password':'Show password');w.focus()});
 $('lgf').addEventListener('submit',async e=>{
   e.preventDefault();if(lgBusy)return;const m=LM,n=clName($('lg-n').value),a=Math.round(+$('lg-a').value),g=$('lg-gd').checked,em=$('lg-e').value.trim().toLowerCase(),w=$('lg-w').value,no=(t,f)=>{lgE('lg-x',t);$('lg-'+f).focus()};
-  if(m==='up'||m==='new'){if(!n)return no('Write your name.','n');const q=ageBad(a,g);if(q)return no(...q);if(!$('lg-ok').checked)return no('Tick the box to agree to the Terms and the Privacy Policy.','ok')}
+  if(m==='up'||m==='new'){if(!n)return no('Write your name.','n');const q=ageBad(a,g);if(q)return no(...q);if(!$('lg-ok').checked)return no('Tick the second box to agree. Without it we can not open an account.','ok')}
   if(['in','up','forgot'].includes(m)&&!MAILRE.test(em))return no(LTX.INVALID_EMAIL,'e');
   if(m==='up'||m==='newpw'){const q=pwInfo(w,em,n);if(q.s<2)return no(q.s?q.t:'Use at least 8 characters for the password.','w')}
   if((m==='in'||m==='again')&&!w)return no('Write your password.','w');
@@ -4079,7 +4080,7 @@ function askOld(){
   $('oe-t').textContent='This browser still has entries from before you logged in'+(l.length?': '+l.join(l.length>2?', ':' and '):'')+'. If they are yours, add them. If someone else made them, delete them.';$('oed').showModal()}
 $('oe-y').addEventListener('click',()=>{
   const o=LS.get('old')||{},p=o.p&&okP(o.p);if(DEMO)demoOff();for(const d of Object.keys(o.days||{}))for(const x of okMonth({[d]:o.days[d]},d.slice(0,7))[d]||[])if(!(DAYS[d]||[]).some(y=>y.id===x.id))(DAYS[d]=DAYS[d]||[]).push(x);
-  GOALS={...okGoals(o.goals),...GOALS};if(p){const ns=[...new Set([...P.ns,...p.ns])].filter(d=>!DAYS[d]?.length);if(wSigOf({...P,ns:[]})===W0)P={...p,name:P.name,age:P.age,pn:P.pn,share:false};if(p.bs&&P.bs!==p.bs){const b=bsMut(),o=okBs(p.bs);if(o){b.i={...o.i,...b.i};b.f={...o.f,...b.f};b.n={...o.n,...b.n};b.g={...o.g,...b.g}}}P.ns=ns}
+  GOALS={...okGoals(o.goals),...GOALS};if(p){const ns=[...new Set([...P.ns,...p.ns])].filter(d=>!DAYS[d]?.length);if(wSigOf({...P,ns:[]})===W0)P={...p,name:P.name,age:P.age,pn:P.pn,ag:P.ag,share:false};if(p.bs&&P.bs!==p.bs){const b=bsMut(),o=okBs(p.bs);if(o){b.i={...o.i,...b.i};b.f={...o.f,...b.f};b.n={...o.n,...b.n};b.g={...o.g,...b.g}}}P.ns=ns}
   if(o.ai&&!LS.get('ai'))LS.set('ai',o.ai);saveP();saveDay(today());saveGoal('');LS.del('old');$('oed').close();$('s-tb').replaceChildren();$('b-lim').replaceChildren();fill();renderAll();toast('Added to your account.')});
 $('oe-n').addEventListener('click',()=>{LS.del('old');$('oed').close();toast('Deleted from this browser.')});$('oed').addEventListener('cancel',e=>e.preventDefault());
 
@@ -4181,21 +4182,26 @@ function tmUI(){$('me-t').textContent='Count my time on Fundora: '+(P.nt||!(P.pn
 function tmSet(on){P.nt=on?0:1;if(on)P.pn=Math.max(P.pn,3);LS.del('tm');tmS=0;tmB=null;saveP();tmUI()}
 /* people who joined before a part of the note was there are told about it once */
 let ntOn=false,ntT;
-function askNote(){clearTimeout(ntT);if(ntOn||DEMO||LOCKED||!inside()||!AU.vf||noteOk()||!grown())return;
-  if($('intro')||document.querySelector('dialog[open]')||$('v-login').classList.contains('on')){ntT=setTimeout(askNote,1200);return}ntOn=true;$('pt-3').hidden=$('pt-4').hidden=$('pt-no').hidden=P.pn>=3;$('ptd').showModal()}
-for(const i of['pt-ok','pt-no'])$(i).addEventListener('click',()=>{P.pn=PNV;if(i==='pt-no')P.nt=1;saveP();$('ptd').close()});$('pt-er').addEventListener('click',()=>{$('ptd').close();erOpen()});
+function askNote(){clearTimeout(ntT);if(ntOn||DEMO||LOCKED||!inside()||!AU.vf||noteOk()||!grown()||P.ag===-1||Date.now()-(LS.get('ntl')||0)<7*864e5)return;
+  if($('intro')||document.querySelector('dialog[open]')||$('v-login').classList.contains('on')){ntT=setTimeout(askNote,1200);return}ntOn=true;$('pt-3').hidden=P.pn>=3;$('ptd').showModal()}
+/* I agree: from now on the team sees the entries. Not now, or closing the window: nothing changes, and the question comes back after a week */
+$('pt-ok').addEventListener('click',()=>{P.pn=PNV;P.ag=Date.now();saveP();$('ptd').close();toast('Thank you. You can change this in the menu behind your initial.')});$('pt-no').addEventListener('click',()=>$('ptd').close());$('ptd').addEventListener('close',()=>{if(!noteOk())LS.set('ntl',Date.now())});$('pt-er').addEventListener('click',()=>{$('ptd').close();erOpen()});
 /* ---------- sharing the entries with support: only this person can switch it on, it ends after 7 days, and one press ends it at once.
    The record holds nothing but the moment of the yes. Without it the database gives the entries to nobody else ---------- */
 const SHD=7*864e5;let shAt=0,shBusy=false,shAsk=0; /* shAt: when it was switched on, 0: not shared */
 const shOn=()=>shAt>0&&Date.now()<shAt+SHD,shDay=()=>new Date(shAt+SHD).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
-function shUI(){const on=shOn();$('me-sh').textContent=on?'Shared with support until '+shDay()+'. Stop':'Share my entries with support';if(!$('shd').open)return;$('sh-h').textContent=on?'Your entries are shared with support':'Share your entries with support?';
-  $('sh-t').textContent=on?`Until ${shDay()} our team can open your spends, your plan, your goals and your balance sheet, to help you. Then it ends by itself.`:'Our team can not open your entries. If you want help with them, share them for 7 days. Then the team can see your spends, your plan, your goals and your balance sheet. You can stop it at any time.';$('sh-y').hidden=on;$('sh-n').hidden=!on}
+const agOn=()=>P.pn>=5&&P.ag!==-1;
+function shUI(){const on=shOn(),ag=agOn();$('me-sh').textContent=ag?'Make my entries private':on?'Shared with support until '+shDay()+'. Stop':'Share my entries with support';if(!$('shd').open)return;$('sh-h').textContent=ag?'Make your entries private?':on?'Your entries are shared with support':'Share your entries with support?';
+  $('sh-t').textContent=ag?'You agreed that the Fundora team can see what you enter. When you take that back, nobody on the team can open your entries any more. If you want help later, you can share them for 7 days.':on?`Until ${shDay()} our team can open your spends, your plan, your goals and your balance sheet, to help you. Then it ends by itself.`:'Our team can not open your entries. If you want help with them, share them for 7 days. Then the team can see your spends, your plan, your goals and your balance sheet. You can stop it at any time.';$('sh-y').hidden=on||ag;$('sh-n').hidden=!on&&!ag;$('sh-n').textContent=ag?'Yes, make them private':'Stop sharing now'}
 async function shLoad(){if(!inside()||!AU.vf||shBusy||Date.now()-shAsk<3e4)return;const u=AU.uid;shAsk=Date.now();let a=0;try{a=Date.parse((await fs('/share/'+u)).fields?.t?.timestampValue)||0}catch(e){if(e.code!=='NOT_FOUND'){shAsk=0;return}}if(AU&&AU.uid===u&&!shBusy){shAt=a;shUI()}}
 async function shSet(on){
   const n=FN+'/share/'+AU.uid;shBusy=true;try{const r=await fs(':commit',{writes:[on?{update:{name:n,fields:{}},updateTransforms:[{fieldPath:'t',setToServerValue:'REQUEST_TIME'}]}:{delete:n}]});shAt=on?Date.parse(r.commitTime)||Date.now():0;shAsk=Date.now()}finally{shBusy=false}shUI()}
 function shOpen(){$('sh-x').textContent='';$('shd').showModal();shUI();shLoad()}
 for(const[i,on]of[['sh-y',true],['sh-n',false]])$(i).addEventListener('click',async()=>{
   if(shBusy||!inside())return;const x=$('sh-x');x.textContent='';if(!AU.vf)return x.textContent='Confirm your email first. Until then your entries are only on this device.';for(const b of['sh-y','sh-n'])$(b).disabled=true;
+  /* taking the agreement back: it counts as soon as the line in the account says so */
+  if(!on&&agOn()){const ok=()=>{const t=jp(syGet().l||'');return Array.isArray(t)&&t[0]?.c?.integerValue==='4'};P.pn=4;P.ag=-1;saveP();sySoon(0);const end=Date.now()+12000;while(!ok()&&Date.now()<end&&inside())await new Promise(r=>setTimeout(r,200));if(shAt)await shSet(false).catch(()=>{});for(const b of['sh-y','sh-n'])$(b).disabled=false;$('shd').close();shUI();
+    return toast(ok()?'Your entries are private now. Nobody on the team can open them.':'Saved on this device. Your entries become private as soon as the internet is back.')}
   try{await shSet(on);$('shd').close();toast(on?'Shared with support until '+shDay()+'.':'Sharing has ended. Our team can not open your entries any more.')}catch(e){x.textContent=LTX[e.code]||'Something went wrong. Please try again in a minute.';if(!LTX[e.code])oops('save',e,'share')}for(const b of['sh-y','sh-n'])$(b).disabled=false});
 /* ---------- messages to the team: help and the waiting list. They go into a letter box that only the team can open. There is room for 60 of a kind on one day ---------- */
 const BXN={help:60,wait:60};
@@ -4207,7 +4213,7 @@ box=async(k,v)=>{
     try{return void await(on?fs(':commit',w):net(FS+':commit',w))}catch(e){if(!/^(ALREADY_EXISTS|FAILED_PRECONDITION|PERMISSION_DENIED)$/.test(e.code))throw e}}
   oops('save',{code:'BOX_FULL'},k);throw fail('FULL')};
 /* the Help form knows a logged-in person already, and can share the entries in the same step */
-function boxMe(){const on=inside(),v=on&&AU.vf;$('hf-sl').hidden=!v;if(!v)$('hf-s').checked=false;for(const i of['hf-e','pw-e'])if(on&&!$(i).value)$(i).value=AU.em}
+function boxMe(){const on=inside(),v=on&&AU.vf;$('hf-sl').hidden=!v||agOn();if(!v||agOn())$('hf-s').checked=false;for(const i of['hf-e','pw-e'])if(on&&!$(i).value)$(i).value=AU.em}
 $('connect').addEventListener('focusin',boxMe);new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))boxMe()}).observe($('connect'));$('plus').addEventListener('focusin',boxMe);
 /* ---------- this browser keeps a copy of the page (sw.js), so that Fundora opens at once on slow internet, and also without internet ---------- */
 {const w=navigator.serviceWorker,me=document.querySelector('meta[name=fundora-version]')?.content||'',go=()=>setTimeout(()=>w.register(HOME()+'sw.js',{scope:HOME(),updateViaCache:'none'}).catch(()=>{}),5000);
