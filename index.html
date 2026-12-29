@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-7+EMnhO8EDZRlqhwt4++fgNHP8ancAwpaA5fk8TVISk=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LB3whWB2eOF9KaJSP+m7zlFvqlf8w+VoBFFR49JZx6Q=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-m81D0C9Q3g3ku7wXPJLFtFiSxXmj+LpYLfFcyaVrAYs=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-cecoNUcx7TTFp9SXbHJ1TukvhCTsmZA2Ik/1eZJaAYQ=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LB3whWB2eOF9KaJSP+m7zlFvqlf8w+VoBFFR49JZx6Q=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-AwA65FiV/9X5+O3N7vKJUjuNr8OflgdK2SRqWRoTcxk=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -21,7 +21,7 @@ const USUAL=new Set('a an and are as at be been before after but by can can\'t c
 function plainWords(t,own){
   return String(t==null?'':t).slice(0,500).replace(/\S*:\/\/\S*/g,'…').replace(/[A-Za-z_$][\w$]*(?:'t|'s)?|\d+(?:[.,:]\d+)*|[^\x20-\x7e]|["'`]/g,w=>/^\d/.test(w)?'#':/^[A-Za-z_$]/.test(w)?(USUAL.has(w.toLowerCase())||own(w)?w:'…'):/["'`]/.test(w)?"'":'…')
     .replace(/…(?:[\s'#.,:;()_-]*…)+/g,'…').replace(/\s+/g,' ').trim().slice(0,160)}
-const VER='2026-12-29.1028',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
+const VER='2026-12-29.1038',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
 const get=()=>{try{const v=JSON.parse(localStorage.getItem('fdr:bug'));return v&&Array.isArray(v.s)&&Array.isArray(v.q)?v:{d:0,s:[],q:[]}}catch(e){return ram}},put=v=>{ram=v;try{localStorage.setItem('fdr:bug',JSON.stringify(v))}catch(e){}},day=()=>Math.floor(Date.now()/864e5);
 let ram={d:0,s:[],q:[]},own=null,tm=0,busy=false;
 const mine=w=>{if(!own)own=new Set([].concat(...[...document.scripts].map(s=>s.textContent.match(/[A-Za-z_$][\w$]*/g)||[])));return own.has(w)};
@@ -64,7 +64,7 @@ addEventListener('load',()=>{if(get().q.length)setTimeout(send,4000);
   setTimeout(()=>{const n=performance.getEntriesByType('navigation')[0],t=self.fdT||(n?n.loadEventEnd-n.startTime:0);if(shown&&t>9000)note('slow',{code:t>25e3?'SLOW_25':t>15e3?'SLOW_15':'SLOW_9'},'opening')},300);
   setTimeout(()=>{if(!document.querySelector('.view.on')&&!document.getElementById('intro'))note('code',{code:'BLANK'},'start')},12000)})
 })()</script>
-<meta name="fundora-version" content="2026-12-29.1034">
+<meta name="fundora-version" content="2026-12-29.1038">
 <meta name="description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score.">
 <meta property="og:title" content="Fundora"><meta property="og:description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -401,6 +401,7 @@ dialog.sty{border:0;padding:0;margin:auto;background:none;color:#fff;width:min(4
 #demobar{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;background:#F4B544;color:#231500;padding:8px max(3vw,16px);font-size:14px}@media(max-width:600px){#demobar{flex-wrap:nowrap;justify-content:space-between}#demobar span{font-size:0}#demobar b{font-size:14px}}#demobar button{flex:none;border:0;border-radius:999px;padding:6px 14px;background:#231500;color:#fff;cursor:pointer;font-size:14px}
 /* names, numbers and buttons of the pages are not text to be marked. What people want to copy still is: news, chat, help, questions, the notes about privacy and the client ID */
 body{-webkit-user-select:none;user-select:none}:is(input,textarea,select,[contenteditable],#v-news,#ai-bd,#connect,dialog p,dialog li,details p,.cid,.code,code,#c-code,#bs-m){-webkit-user-select:text;user-select:text}
+.fnl{display:flex;flex-wrap:wrap;gap:20px 72px;margin:24px 0 8px}.fnl nav{display:grid;align-content:start}.fnl b{margin-bottom:4px}.fnl a{color:var(--soft);padding:7px 0;font-size:15px;text-underline-offset:4px}.fnl a:hover{color:var(--ink)}
 #fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:20;width:60px;height:60px;border-radius:50%;border:0;background:#16A085;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35)}#fab svg{width:26px;height:26px;stroke:#fff;stroke-width:2.6;stroke-linecap:round;fill:none}
 #fab{transition:transform .28s,opacity .2s}#fab.away{transform:translateY(110px);opacity:0;pointer-events:none}
 /* ---------- PIN lock ---------- */
@@ -1416,7 +1417,6 @@ body:has(#v-signin.on) #connect{display:none}
 <style>
 footer{border-top:1px solid var(--line)}
 footer p{margin:0 0 8px;font-size:14px;color:var(--soft);max-width:90ch}
-.fnl{display:flex;flex-wrap:wrap;gap:20px 72px;margin:24px 0 8px}.fnl nav{display:grid;align-content:start}.fnl b{margin-bottom:4px}.fnl a{color:var(--soft);padding:7px 0;font-size:15px;text-underline-offset:4px}.fnl a:hover{color:var(--ink)}
 </style>
 <button type="button" id="fab" aria-label="Quick add a spend" title="Quick add (Ctrl or Cmd + K)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <dialog class="dl std" id="std" aria-labelledby="std-h"><form id="stf" novalidate>
@@ -2159,24 +2159,26 @@ function drawWif(id){
 $('g-list').addEventListener('input',e=>{const id=e.target.dataset.wi;if(!id)return;WIF[id]=+e.target.value;e.target.previousElementSibling.lastChild.textContent=' '+inr(WIF[id]);drawWif(id)});
 
 /* ---------- the river on the Income page ---------- */
-/* the frame never changes: every line has the same small place for its name plus its share of the money. All shares together are always 100, so the whole is always equally high.
-   Inside, each band is exactly as thick as its percent, and it glides to a new one */
+/* thick pipes, each as thick as its percent. The frame has a fixed height for the lines that are there, also for those at 0%. The scale is that of the usual plan,
+   so the money bar on the left keeps its size. Only when one line takes so much that the names would run into each other, everything gets a little thinner */
 function drawRiver(v=$('s-river'),inc=incNow(),f=inr){
   const W=v.clientWidth;if(!W)return;v.classList.toggle('dry',typing||!okInc());
   const s=salPct(),G=planOf().map(([n,b],i)=>({n,c:['#2E86C1','#F4B544','#16A085'][i],b:b.map(q=>({k:q[0],n:q[1],p:+s[q[0]]||0}))})),L=G.flatMap(g=>g.b),N=L.length,sm=W<520,key=W+'|'+G.map(g=>g.n+g.b.map(q=>q.n)).join(),T=x=>x.toFixed(1);G.forEach(g=>g.p=r1(g.b.reduce((a,q)=>a+q.p,0)));
-  const to=L.map(q=>q.p),nw=12,m=sm?29:31,H=Math.max(sm?380:400,N*(sm?41:39)+40),K=(H-16-N*m)/100,mg=Math.min(44,(H-16-100*K)/3),x1=sm?W*.27:W*.36,x2=W-(sm?118:182);
+  const to=L.map(q=>q.p),nw=12,H=sm?Math.max(330,66+N*39):Math.max(310,60+N*36.5),mp=sm?29:31,gg=sm?14:18,x1=sm?W*.27:W*.36,x2=W-(sm?118:182),sum=l=>l.reduce((p,q)=>p+q,0),D=isPok()?POK0:SPC[P.salPre]||SPC.std,rf=L.map(q=>D[q.k]??(SOP.find(o=>o[0]===q.k)||[,0])[1]),ref=rf.map(x=>x/sum(rf)*100);
+  /* how the lines stand for these percents at this scale, and the thickest scale at which everything has room */
+  const gp_=p=>{let k=0;return G.map(g=>sum(p.slice(k,k+=g.b.length)))},gap=(q,K)=>q.slice(1).map((x,i)=>Math.max(gg,38-(q[i]+x)*K/2)),fit=(p,K)=>{const h=p.map(x=>x*K),c=[Math.max(h[0]/2,13)+4],e=N-1;for(let i=1;i<=e;i++)c.push(c[i-1]+Math.max(mp,(h[i-1]+h[i])/2+6));return{c,end:Math.max(c[e]+Math.max(h[e]/2,16)+2,100*K+sum(gap(gp_(p),K))+8)}},big=p=>{let a=.3,z=6;for(let i=0;i<22;i++){const m=(a+z)/2;fit(p,m).end<=H?a=m:z=m}return a},K0=big(ref)*.96;
   if(v._k!==key||!v.firstChild){
     v._k=key;v._s=to.slice();cancelAnimationFrame(v._p);cancelAnimationFrame(v._g);v._g=0;v.classList.remove('pouring');v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.height=H+'px';
     const o=G.map((g,i)=>`<path data-r fill="${g.c}" opacity=".36"/><rect data-m x="${T(x1)}" width="${nw}" rx="3" fill="${g.c}"/>`+g.b.map(()=>`<path data-q fill="${g.c}" opacity=".36"/><rect data-e x="${T(x2)}" width="${nw}" rx="3" fill="${g.c}"/>`).join('')).join('');
-    v.innerHTML=`<g class="bed">${o}</g><g class="rv">${o}</g><rect x="0" y="${T(H/2-50*K)}" width="${nw}" height="${T(100*K)}" rx="3" fill="var(--ink)"/>`+G.map(g=>`<text data-gn data-x="${T(x1)}" x="${T(x1+nw+6)}">${sm&&g.n==='Save & invest'?'Save':g.n}</text><text data-g data-x="${T(x1)}" class="s" x="${T(x1+nw+6)}"></text>`).join('')
+    v.innerHTML=`<g class="bed">${o}</g><g class="rv">${o}</g><rect data-l x="0" width="${nw}" rx="3" fill="var(--ink)"/>`+G.map(g=>`<text data-gn data-x="${T(x1)}" x="${T(x1+nw+6)}">${sm&&g.n==='Save & invest'?'Save':g.n}</text><text data-g data-x="${T(x1)}" class="s" x="${T(x1+nw+6)}"></text>`).join('')
       +L.map(q=>`<text data-n data-x="${T(x2)}" x="${T(x2+nw+6)}" style="font-size:${sm?11:12}px">${sm?(isPok()&&SHORTP[q.k])||SHORT[q.k]||q.n:q.n}</text><text data-a data-x="${T(x2)}" class="s" x="${T(x2+nw+6)}" style="font-size:${sm?11:12}px"></text>`).join('')+`<text x="${nw+6}" y="${T(H/2-1)}">${sm?'Income':isPok()?'Pocket money':'Your salary'}</text><text class="s" data-i x="${nw+6}" y="${T(H/2+15)}"></text>`}
   const A=q=>[...v.querySelectorAll(q)],set=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])},rib=(xa,ya,xb,yy,h)=>{const c=T((xa+xb)/2);return h<.05?'':`M${T(xa)} ${T(ya)}C${c} ${T(ya)} ${c} ${T(yy)} ${T(xb)} ${T(yy)}V${T(yy+h)}C${c} ${T(yy+h)} ${c} ${T(ya+h)} ${T(xa)} ${T(ya+h)}Z`};
   /* the words: at once */
   A('[data-g]').forEach((e,i)=>e.textContent=G[i].p+'%');A('[data-a]').forEach((e,i)=>{e.dataset.a=inc*to[i]/100;e.textContent=f(inc*to[i]/100)});v.querySelector('[data-i]').textContent=f(inc);
   /* everything at its place for these percents */
-  const put=P=>{const B=A('.bed,.rv').map(g=>({r:g.querySelectorAll('[data-r]'),m:g.querySelectorAll('[data-m]'),q:g.querySelectorAll('[data-q]'),e:g.querySelectorAll('[data-e]')})),gn=A('[data-gn]'),gp=A('[data-g]'),n=A('[data-n]'),a=A('[data-a]');let yi=H/2-50*K,yg=(H-100*K-3*mg)/2,ye=8,k=0;
-    G.forEach((g,i)=>{const gh=P.slice(k,k+g.b.length).reduce((x,y)=>x+y,0)*K,y=yg+mg/2;let yo=y;B.forEach(b=>{set(b.r[i],{d:rib(nw,yi,x1,y,gh)});set(b.m[i],{y:T(gh<2?y+gh/2-1:y),height:T(Math.max(2,gh))})});gn[i].setAttribute('y',T(y+gh/2-1));gp[i].setAttribute('y',T(y+gh/2+15));
-      g.b.forEach(()=>{const h=P[k]*K,c=ye+(m+h)/2;B.forEach(b=>{set(b.q[k],{d:rib(x1+nw,yo,x2,c-h/2,h)});set(b.e[k],{y:T(c-Math.max(2,h)/2),height:T(Math.max(2,h))})});n[k].setAttribute('y',T(c-1));a[k].setAttribute('y',T(c+12));yo+=h;ye+=m+h;k++});yi+=gh;yg+=mg+gh})};
+  const put=P=>{const B=A('.bed,.rv').map(g=>({r:g.querySelectorAll('[data-r]'),m:g.querySelectorAll('[data-m]'),q:g.querySelectorAll('[data-q]'),e:g.querySelectorAll('[data-e]')})),gn=A('[data-gn]'),gp=A('[data-g]'),n=A('[data-n]'),a=A('[data-a]'),K=Math.min(K0,big(P)),F=fit(P,K),q=gp_(P),gs=gap(q,K),off=Math.max(0,(H-F.c[N-1]-Math.max(P[N-1]*K/2,16)-2)/2);let yi=(H-100*K)/2,yg=(H-100*K-sum(gs))/2,k=0;set(v.querySelector('[data-l]'),{y:T(yi),height:T(100*K)});
+    G.forEach((g,i)=>{const gh=q[i]*K;let yo=yg;B.forEach(b=>{set(b.r[i],{d:rib(nw,yi,x1,yg,gh)});set(b.m[i],{y:T(gh<2?yg+gh/2-1:yg),height:T(Math.max(2,gh))})});gn[i].setAttribute('y',T(yg+gh/2-1));gp[i].setAttribute('y',T(yg+gh/2+15));
+      g.b.forEach(()=>{const h=P[k]*K,c=F.c[k]+off;B.forEach(b=>{set(b.q[k],{d:rib(x1+nw,yo,x2,c-h/2,h)});set(b.e[k],{y:T(c-Math.max(2,h)/2),height:T(Math.max(2,h))})});n[k].setAttribute('y',T(c-1));a[k].setAttribute('y',T(c+12));yo+=h;k++});yi+=gh;yg+=gh+(gs[i]||0)})};
   v._t=to;if(calm||document.hidden){v._s=to.slice();return put(to)}put(v._s);v._put=put;if(v._g||to.every((x,i)=>Math.abs(x-v._s[i])<.02))return;
   let was=performance.now();const go=t=>{v._g=0;if(!v.isConnected||!v._t||v._t.length!==v._s.length)return;const d=1-Math.exp(-Math.min(60,Math.max(1,t-was))/70);was=t;let on=false;v._s=v._s.map((x,i)=>{const y=x+(v._t[i]-x)*d;if(Math.abs(v._t[i]-y)<.03)return v._t[i];on=true;return y});v._put(v._s);if(on)v._g=requestAnimationFrame(go)};v._g=requestAnimationFrame(go)}
 addEventListener('resize',()=>{if($('v-salary').classList.contains('on'))drawRiver()});
@@ -2603,13 +2605,13 @@ function wRiver(){
   const e=$('w-inc'),n=+e.value,v=$('w-river'),W=v.clientWidth,S=n<10000?SAL.pok:SAL.std;wv(e);$('w-io').textContent=rup(n);e.setAttribute('aria-valuetext',rup(n));if(!W)return;
   if(WR.W!==W||!v.firstChild){cancelAnimationFrame(WR.r);WR.r=0;WR.w=-1;WR.h=null;wBuild(v,W)}
   if(v.classList.contains('pouring')){cancelAnimationFrame(v._p);v.classList.remove('pouring');v.querySelector('.rv').removeAttribute('clip-path');WR.t.forEach(t=>{t.style.opacity='';t._s=null})}
-  const q=S.flatMap(g=>g[1]),sh=S.map(g=>g[1].reduce((a,b)=>a+b[2],0)),put=(t,s)=>{if(t._s!==s)t.textContent=t._s=s},amt=(t,m)=>put(t,rup(m));WR.to=q.map(b=>b[2]*WR.K*Math.sqrt(.35));
+  const q=S.flatMap(g=>g[1]),sh=S.map(g=>g[1].reduce((a,b)=>a+b[2],0)),put=(t,s)=>{if(t._s!==s)t.textContent=t._s=s},amt=(t,m)=>put(t,rup(m));WR.to=q.map(b=>b[2]*WR.K*Math.sqrt(n/1e5));
   S.forEach((g,i)=>{put(WR.t[i*2],(WR.sm&&i===2?'Save':g[0])+' '+sh[i]+'%');amt(WR.t[i*2+1],n*sh[i]/100)});
   q.forEach((b,i)=>{let s=WR.sm?b[1].split(/ [&\/] | on | index/)[0]:b[1];const mx=WR.sm?15:22;if(s.length>mx)s=s.slice(0,mx-1)+'…';put(WR.t[6+i*2],s);if(b[2])amt(WR.t[7+i*2],n*b[2]/100);else{delete WR.t[7+i*2].dataset.a;put(WR.t[7+i*2],'')}});
   put(WR.t[25],rup(n));v.setAttribute('aria-label',`${rup(n)} a month: `+S.map((g,i)=>`${g[0].toLowerCase()} ${rup(n*sh[i]/100)}`).join(', '));
   if(!WR.h||calm){WR.h=[0,1,2].map(()=>WR.to.slice());WR.n=n;return wDraw()}
   if(WR.n===n&&!WR.to.some((t,i)=>Math.abs(t-WR.h[2][i])>.03))return;
-  WR.n=n;
+  if(WR.n!==n){WR.n=n;if(WR.w<0)WR.w=0;else if(WR.w>.35)WR.q=1}
   if(!WR.r){WR.l=performance.now();WR.r=requestAnimationFrame(wStep)}}
 function wSmall(){const d=WD[wPick];$('w-st').textContent=d[2];document.querySelectorAll('.w-sn').forEach(e=>e.textContent=rup(d[1])+' '+d[0]);tw('wy',d[1]*365,v=>$('w-sy').textContent=rup(v),700);$('w-ch').innerHTML=WD.map((x,i)=>`<button type="button" data-wd="${i}" aria-pressed="${i===wPick}">${x[0][0].toUpperCase()+x[0].slice(1)} ${rup(x[1])}</button>`).join('')}
 /* the message is put together here, and the real reader of the daily tracker reads it. The marked words are the ones it finds */
