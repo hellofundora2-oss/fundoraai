@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-3PhoUnIoVjGrlQUKWeQpN+2PGneFJRzxCkCyEDxgkYg=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LB3whWB2eOF9KaJSP+m7zlFvqlf8w+VoBFFR49JZx6Q=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-K5LjYtKeOz/j9UJU5aivZnjRapUwyAo6ufd7FxVVTb8=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-jjrgq+zHipLTZIvmpHGjqmJUnuYFwTxePytavmpcXxY=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LB3whWB2eOF9KaJSP+m7zlFvqlf8w+VoBFFR49JZx6Q=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-BhX/CR1ZKgTjAk4P9hYmsJQ7hdgVZoM7rdCdzUnbntc=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -21,7 +21,7 @@ const USUAL=new Set('a an and are as at be been before after but by can can\'t c
 function plainWords(t,own){
   return String(t==null?'':t).slice(0,500).replace(/\S*:\/\/\S*/g,'…').replace(/[A-Za-z_$][\w$]*(?:'t|'s)?|\d+(?:[.,:]\d+)*|[^\x20-\x7e]|["'`]/g,w=>/^\d/.test(w)?'#':/^[A-Za-z_$]/.test(w)?(USUAL.has(w.toLowerCase())||own(w)?w:'…'):/["'`]/.test(w)?"'":'…')
     .replace(/…(?:[\s'#.,:;()_-]*…)+/g,'…').replace(/\s+/g,' ').trim().slice(0,160)}
-const VER='2026-12-29.0940',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
+const VER='2026-12-29.1009',TO='https://firestore.googleapis.com/v1/projects/fundoraai/databases/(default)/documents',ME=location.origin+location.pathname,SKIP=/^(NET|OUT|SOON|AbortError\b.*|ResizeObserver .*|Script error\.?)$/;
 const get=()=>{try{const v=JSON.parse(localStorage.getItem('fdr:bug'));return v&&Array.isArray(v.s)&&Array.isArray(v.q)?v:{d:0,s:[],q:[]}}catch(e){return ram}},put=v=>{ram=v;try{localStorage.setItem('fdr:bug',JSON.stringify(v))}catch(e){}},day=()=>Math.floor(Date.now()/864e5);
 let ram={d:0,s:[],q:[]},own=null,tm=0,busy=false;
 const mine=w=>{if(!own)own=new Set([].concat(...[...document.scripts].map(s=>s.textContent.match(/[A-Za-z_$][\w$]*/g)||[])));return own.has(w)};
@@ -64,7 +64,7 @@ addEventListener('load',()=>{if(get().q.length)setTimeout(send,4000);
   setTimeout(()=>{const n=performance.getEntriesByType('navigation')[0],t=self.fdT||(n?n.loadEventEnd-n.startTime:0);if(shown&&t>9000)note('slow',{code:t>25e3?'SLOW_25':t>15e3?'SLOW_15':'SLOW_9'},'opening')},300);
   setTimeout(()=>{if(!document.querySelector('.view.on')&&!document.getElementById('intro'))note('code',{code:'BLANK'},'start')},12000)})
 })()</script>
-<meta name="fundora-version" content="2026-12-29.0940">
+<meta name="fundora-version" content="2026-12-29.1009">
 <meta name="description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score.">
 <meta property="og:title" content="Fundora"><meta property="og:description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -693,6 +693,9 @@ body:has(:is(#v-welcome,#v-signin,#v-start).on) #nightbar{display:none!important
 .twc.over b,.twc.over .m{color:var(--no)}.twr.sum>div{border-top:1.5px solid var(--edge);background:var(--sel)}.twr.sum .n{font-weight:700}
 .twv{padding:14px clamp(12px,2vw,26px);border-top:1.5px solid var(--edge);font-size:16px;line-height:1.5}.twv.bad{color:var(--no);font-weight:600}.twv a{color:var(--mint);font-weight:600}
 @media(max-width:600px){.twc{grid-template-columns:minmax(0,1fr)}.twc .n{font-size:14px}.twc b{text-align:left}.twc small{flex-wrap:wrap;gap:4px 8px}.twc i{flex:1 0 100%}}
+/* the plan is one page: three parts, each with a big title */
+#v-salary h2:first-of-type,#v-budget .wrap>h2:first-of-type,#v-goals .wrap>h2:first-of-type{font-size:clamp(38px,6.4vw,76px);letter-spacing:-.035em;line-height:1.05}
+#v-budget,#v-goals{border-top:1px solid var(--line)}#v-salary .band,#v-budget .band,#v-goals .band{padding-top:clamp(40px,7vw,96px);padding-bottom:clamp(48px,8vw,120px)}#v-salary .band{padding-top:clamp(24px,4vw,48px)}
 </style>
 <section class="view" id="v-budget"><div class="band"><div class="wrap">
   <h2>Expenses</h2>
@@ -810,7 +813,7 @@ body:has(:is(#v-welcome,#v-signin,#v-start).on) #nightbar{display:none!important
 .empty{padding:28px;border:2px dashed var(--line);border-radius:16px;text-align:center;color:var(--soft)}
 </style>
 <section class="view" id="v-goals"><div class="band"><div class="wrap">
-  <h2>Goal planning dashboard</h2>
+  <h2>Goals</h2>
   <p class="lead">Every goal with a date, a target and the monthly amount it needs. Short goals assume safe returns; long ones assume an index fund.</p>
   <div class="kpis"><div><b id="g-n">0</b><span>Active goals</span></div><div class="hl"><b id="g-need">₹0</b><span>Needed each month, all goals</span></div><div><b id="g-can">₹0</b><span id="g-canl">Your monthly saving capacity</span></div></div>
   <div class="split">
@@ -1644,6 +1647,8 @@ const SAL={std:[['Needs',[['rent','Rent & bills',30],['groc','Food & groceries',
   pok:[['Needs',[['food','Food & snacks',25],['travel','Travel',15],['phone','Recharge & study',10]]],['Wants',[['fun','Fun & outings',20],['shop','Shopping',10],['','',0]]],['Save',[['save','Savings',20],['','',0],['','',0]]]]};
 const BUDR={food:.2,transport:.08,shopping:.09,bills:.27,education:.02,fun:.07,health:.05,other:.02},BUDP={home:{food:.15,transport:.07,shopping:.08,bills:.14,education:.02,fun:.07,health:.05,other:.02},saver:{food:.18,transport:.07,shopping:.05,bills:.27,education:.02,fun:.05,health:.05,other:.01}};
 const BUDS={food:.3,transport:.15,shopping:.1,bills:.08,education:.1,fun:.12,health:.02,other:.03};
+/* the four groups of the Expenses page. The colours are those of the tracker */
+const C4=['food','transport','bills','other'].map(k=>[k,k==='bills'?'Bills':CAT[k][1],CAT[k][2]]),to4=o=>{const r={food:0,transport:0,bills:0,other:0};for(const k in o||{})r[Object.hasOwn(r,k)?k:'other']+=+o[k]||0;return r};
 /* ---------- expenses, two sides: what they do now, and what fits their money ---------- */
 const guide=()=>isPok()?BUDS:Object.hasOwn(BUDP,P.salPre)?BUDP[P.salPre]:BUDR,guideAmt=()=>{const r=guide(),b={};for(const k in r)b[k]=Math.round(P.income*r[k]/100)*100;return b};
 /* the spends of the last 30 days. Somebody who started later has fewer days, and the page says so */
@@ -1652,14 +1657,14 @@ function lastSpends(){
   for(const k of K)if(k>=a)for(const x of DAYS[k]){const c=CAT[x.cat]?x.cat:'other',v=+x.amt||0;by[c]=(by[c]||0)+v;s+=v}
   return{by,s,n:!K.length?0:K[0]<=a?30:Math.round((parseD(t)-parseD(K[0]))/864e5)+1}}
 function renderTwo(){
-  const inc=okInc()?+P.income||0:0,L=lastSpends(),pk=isPok(),my=pk?'pocket money':'salary',X=$('tw-x');
+  const inc=okInc()?+P.income||0:0,L=lastSpends(),pk=isPok(),my=pk?'pocket money':'salary',X=$('tw-x');L.by=to4(L.by);
   $('tw-lead').textContent=inc>0?`On the left is what you do now, on the right what fits your ${my}.`:'What you do now, and what you should do for your money.';
   if(!(inc>0)){X.innerHTML='<p class="twv" style="border:0;margin:0">Set what comes in each month first. Then you see here what you spend and what fits your money. <a href="#salary">Set my income</a></p>';return}
-  const S=guideAmt(),sp=CATS.reduce((a,c)=>a+(S[c[0]]||0),0),pc=v=>{const p=v/inc*100;return(p>0&&p<1?'under 1':Math.round(p))+'%'},mx=Math.max(1,...CATS.flatMap(c=>[S[c[0]]||0,L.by[c[0]]||0])),full=L.n>=25,left=inc-L.s,aim=inc-sp;
+  const S=to4(guideAmt()),sp=C4.reduce((a,c)=>a+(S[c[0]]||0),0),pc=v=>{const p=v/inc*100;return(p>0&&p<1?'under 1':Math.round(p))+'%'},mx=Math.max(1,...C4.flatMap(c=>[S[c[0]]||0,L.by[c[0]]||0])),full=L.n>=25,left=inc-L.s,aim=inc-sp;
   const cell=(n,v,c,x='')=>`<div><div class="twc${x?' over':''}"><span class="n">${n}</span><b>${inr(v)}</b><small>${c?`<i><u style="width:${(Math.max(0,v)/mx*100).toFixed(1)}%;background:${x?'var(--bad)':c}"></u></i>`:''}<span class="m">${pc(v)}${x?', '+x:''}</span></small></div></div>`;
-  const over=CATS.map(c=>[c[1],(L.by[c[0]]||0)-(S[c[0]]||0)]).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]);
+  const over=C4.map(c=>[c[1],(L.by[c[0]]||0)-(S[c[0]]||0)]).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]);
   let h=`<div class="twr twh"><div><b>What you do now</b><span>${L.n>=30?'Your spends of the last 30 days':L.n?`Your spends since ${esc(saidOn(ymdBack(L.n-1)))}, ${L.n===1?'1 day':L.n+' days'}`:'No spends yet'}</span></div><div><b>What you should do</b><span>For ${inr(inc)} a month</span></div></div>`;
-  h+=CATS.map(c=>{const a=L.by[c[0]]||0,b=S[c[0]]||0,n=c[0]==='bills'&&!pk?P.salPre==='home'?'Help at home, bills & recharge':'Rent, bills & recharge':c[1];return`<div class="twr">${cell(n,a,'var(--coral)',a-b>=1?inr(a-b)+' too much':'')}${cell(n,b,'var(--coral)')}</div>`}).join('');
+  h+=C4.map(c=>{const a=L.by[c[0]]||0,b=S[c[0]]||0,n=c[0]==='bills'&&!pk?P.salPre==='home'?'Help at home & bills':'Rent & bills':c[1];return`<div class="twr">${cell(n,a,'var(--coral)',a-b>=1?inr(a-b)+' too much':'')}${cell(n,b,'var(--coral)')}</div>`}).join('');
   h+=`<div class="twr sum">${cell('Spent together',L.s,'',L.s-sp>=1?inr(L.s-sp)+' too much':'')}${cell('Spend at most',sp,'')}</div><div class="twr sum">${left<0?`<div><div class="twc over"><span class="n">More than you earn</span><b>${inr(-left)}</b><small><span class="m">${pc(-left)}</span></small></div></div>`:cell(full?'Left to save':'Left so far',left,'',full&&aim-left>=1?inr(aim-left)+' too little':'')}${cell('Save at least',aim,'')}</div>`;
   h+=!L.n?'<p class="twv" style="margin:0">Log your spends and the left side fills by itself. <a href="#track">Open the Daily tracker</a></p>':over.length?`<p class="twv bad" style="margin:0">To fit your ${my}, spend less on ${andJoin(over.slice(0,3).map(x=>`${esc(x[0])} (${inr(x[1])})`))}${over.length>3?' and some others':''}.</p>`:`<p class="twv" style="margin:0">${full?`Well done. Your spends fit your ${my}.`:`Good so far. No category is over what fits your ${my}.`}</p>`;
   X.innerHTML=h}
@@ -2151,23 +2156,23 @@ $('g-list').addEventListener('input',e=>{const id=e.target.dataset.wi;if(!id)ret
 
 /* ---------- the river on the Income page ---------- */
 function drawRiver(v=$('s-river'),inc=incNow(),f=inr){
-  const W=v.clientWidth;if(!W)return;cancelAnimationFrame(v._p);v.classList.remove('pouring');v.classList.toggle('dry',typing||!okInc());
-  const s=salPct(),G=planOf().map(([n,b],i)=>({n,c:['#2E86C1','#F4B544','#16A085'][i],b:b.map(q=>({k:q[0],n:q[1],p:+s[q[0]]||0})).filter(q=>q.p>0)})).filter(g=>g.b.length);G.forEach(g=>g.p=g.b.reduce((a,q)=>a+q.p,0));
-  const tot=G.reduce((a,g)=>a+g.p,0);if(tot<99.95)G.push({n:'Not planned',c:'#8FA3B8',p:100-tot,b:[{n:'Left over',p:100-tot}]});
+  const W=v.clientWidth;if(!W)return;v.classList.toggle('dry',typing||!okInc());
+  const s=salPct(),G=planOf().map(([n,b],i)=>({n,c:['#2E86C1','#F4B544','#16A085'][i],b:b.map(q=>({k:q[0],n:q[1],r:+s[q[0]]||0}))})),RN=G.reduce((a,g)=>a+g.b.length,0),RK=W+'|'+G.map(g=>g.n+g.b.map(q=>q.n)).join();G.forEach(g=>{g.b.forEach(q=>q.p=100/RN);g.p=100*g.b.length/RN;g.r=r1(g.b.reduce((a,q)=>a+q.r,0))});
+  if(v._k===RK&&v.firstChild){const T=v.querySelectorAll('[data-g]'),A=v.querySelectorAll('[data-a]');G.forEach((g,i)=>T[i].textContent=g.r+'%');G.flatMap(g=>g.b).forEach((q,i)=>{A[i].dataset.a=inc*q.r/100;A[i].textContent=f(inc*q.r/100)});v.querySelector('[data-i]').textContent=f(inc);return}v._k=RK;v.classList.remove('pouring');cancelAnimationFrame(v._p);
   /* as high as its lines need, and the widest river that still leaves room for every label */
-  const all=Math.max(100,tot),L=G.flatMap(g=>g.b),sm=W<520,H=sm?Math.max(330,66+L.length*39):Math.max(310,60+L.length*36.5),nw=12,mp=sm?29:31,gg=sm?14:18,x1=sm?W*.27:W*.36,x2=W-(sm?118:182),T=x=>x.toFixed(1);
+  const all=100,L=G.flatMap(g=>g.b),sm=W<520,H=sm?Math.max(330,66+L.length*39):Math.max(310,60+L.length*36.5),nw=12,mp=sm?29:31,gg=sm?14:18,x1=sm?W*.27:W*.36,x2=W-(sm?118:182),T=x=>x.toFixed(1);
   const gap=K=>G.slice(1).map((g,i)=>Math.max(gg,38-(G[i].p+g.p)*K/2)),sum=l=>l.reduce((p,q)=>p+q,0);
   const fit=K=>{const h=L.map(q=>q.p*K),c=[Math.max(h[0]/2,13)+4],e=h.length-1;for(let i=1;i<=e;i++)c.push(c[i-1]+Math.max(mp,(h[i-1]+h[i])/2+6));return{h,c,end:Math.max(c[e]+Math.max(h[e]/2,16)+2,all*K+sum(gap(K))+8)}};
   let a=.3,z=6;for(let i=0;i<24;i++){const m=(a+z)/2;fit(m).end<=H?a=m:z=m}const{h,c}=fit(a),gs=gap(a),off=Math.max(0,(H-c[c.length-1]-Math.max(h[h.length-1]/2,16)-2)/2),mid=(H-all*a)/2;
   let yi=mid,yg=(H-all*a-sum(gs))/2,k=0,o='',lab='';
   const rib=(xa,ya,xb,yy,hh,cl)=>{const m=T((xa+xb)/2);return `<path d="M${T(xa)} ${T(ya)}C${m} ${T(ya)} ${m} ${T(yy)} ${T(xb)} ${T(yy)}V${T(yy+hh)}C${m} ${T(yy+hh)} ${m} ${T(ya+hh)} ${T(xa)} ${T(ya+hh)}Z" fill="${cl}" opacity=".36"/>`};
   G.forEach((g,gi)=>{const gh=g.p*a;let yo=yg;o+=rib(nw,yi,x1,yg,gh,g.c)+`<rect x="${T(x1)}" y="${T(yg)}" width="${nw}" height="${T(gh)}" rx="3" fill="${g.c}"/>`;
-    lab+=`<text data-x="${T(x1)}" x="${T(x1+nw+6)}" y="${T(yg+gh/2-1)}">${sm&&g.n==='Save & invest'?'Save':g.n}</text><text data-x="${T(x1)}" class="s" x="${T(x1+nw+6)}" y="${T(yg+gh/2+15)}">${+g.p.toFixed(1)}%</text>`;
+    lab+=`<text data-x="${T(x1)}" x="${T(x1+nw+6)}" y="${T(yg+gh/2-1)}">${sm&&g.n==='Save & invest'?'Save':g.n}</text><text data-x="${T(x1)}" data-g class="s" x="${T(x1+nw+6)}" y="${T(yg+gh/2+15)}">${g.r}%</text>`;
     g.b.forEach(q=>{const y=c[k]+off,hh=h[k++],nm=sm?(isPok()&&SHORTP[q.k])||SHORT[q.k]||q.n:q.n;o+=rib(x1+nw,yo,x2,y-hh/2,hh,g.c)+`<rect x="${T(x2)}" y="${T(y-Math.max(2,hh)/2)}" width="${nw}" height="${T(Math.max(2,hh))}" rx="3" fill="${g.c}"/>`;yo+=hh;
-      lab+=`<text data-x="${T(x2)}" x="${T(x2+nw+6)}" y="${T(y-1)}" style="font-size:${sm?11:12}px">${nm}</text><text data-x="${T(x2)}" data-a="${inc*q.p/100}" class="s" x="${T(x2+nw+6)}" y="${T(y+12)}" style="font-size:${sm?11:12}px">${f(inc*q.p/100)}</text>`});
+      lab+=`<text data-x="${T(x2)}" x="${T(x2+nw+6)}" y="${T(y-1)}" style="font-size:${sm?11:12}px">${nm}</text><text data-x="${T(x2)}" data-a="${inc*q.r/100}" class="s" x="${T(x2+nw+6)}" y="${T(y+12)}" style="font-size:${sm?11:12}px">${f(inc*q.r/100)}</text>`});
     yi+=gh;yg+=gh+(gs[gi]||0)});
   v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.height=H+'px';
-  v.innerHTML=`<g class="bed">${o}</g><g class="rv">${o}</g><rect x="0" y="${T(mid)}" width="${nw}" height="${T(all*a)}" rx="3" fill="var(--ink)"/>${lab}<text x="${nw+6}" y="${T(H/2-1)}">${sm?'Income':isPok()?'Pocket money':'Your salary'}</text><text class="s" x="${nw+6}" y="${T(H/2+15)}">${f(inc)}</text>`}
+  v.innerHTML=`<g class="bed">${o}</g><g class="rv">${o}</g><rect x="0" y="${T(mid)}" width="${nw}" height="${T(all*a)}" rx="3" fill="var(--ink)"/>${lab}<text x="${nw+6}" y="${T(H/2-1)}">${sm?'Income':isPok()?'Pocket money':'Your salary'}</text><text class="s" data-i x="${nw+6}" y="${T(H/2+15)}">${f(inc)}</text>`}
 addEventListener('resize',()=>{if($('v-salary').classList.contains('on'))drawRiver()});
 let typing=false,tyT=null,poured=false;
 function whenSeen(el,cb){el._io?.disconnect();const q=el.getBoundingClientRect();if(q.top<innerHeight*.75&&q.bottom>90)return cb();el._io=new IntersectionObserver(l=>{if(l.some(x=>x.isIntersecting)){el._io.disconnect();cb()}},{threshold:.35});el._io.observe(el)}
@@ -2181,7 +2186,7 @@ function pour(v,ms=650,f=inr){
     L.forEach(t=>{const k=Math.max(0,Math.min(1,(x-t.dataset.x)/(W*.1)));t.style.opacity=k;if(t.dataset.a)t.textContent=f(t.dataset.a*k)});
     if(p<1)v._p=requestAnimationFrame(st);else fin()})(t0);
 }
-function typed(){const v=$('s-river');if(calm)return;if(!$('v-salary').classList.contains('on')){poured=false;return}typing=true;clearTimeout(tyT);tyT=setTimeout(()=>{typing=false;poured=true;whenSeen(v,()=>pour(v))},600)}
+function typed(){const v=$('s-river');if(calm||poured&&$('v-salary').classList.contains('on'))return;if(!$('v-salary').classList.contains('on')){poured=false;return}typing=true;clearTimeout(tyT);tyT=setTimeout(()=>{typing=false;poured=true;whenSeen(v,()=>pour(v))},600)}
 function openRiver(){drawRiver();if(okInc()&&!poured&&!calm){poured=true;const v=$('s-river');v.classList.add('dry');whenSeen(v,()=>pour(v))}}
 
 /* ---------- health what-if ---------- */
@@ -2211,7 +2216,7 @@ function renderTrack(){
   const fl=filtered();$('t-fx').hidden=!fl;if(fl)$('t-listh').textContent=fl.name;
   $('t-list').innerHTML=(fl?fl.list.length:it.length)?(fl?fl.list.slice(0,80):it.slice().reverse()).map(i=>{const c=CAT[i.cat]||CAT.other;return `<div class="item"><span class="dot" style="background:${c[2]}"></span><span><b>${esc(i.note||c[1])}</b><br><span class="small">${c[1]}${i.d?' · '+parseD(i.d).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}):''}${i.t?' · '+esc(i.t):''}</span></span><b>${inp(+i.amt)}</b><button class="x" data-dd="${i.d||sel}" data-del="${esc(i.id)}" aria-label="Delete">×</button></div>`}).join(''):`<div class="empty">${fl||(P.ns||[]).includes(sel)?'':'<div class="hlf" data-hl="plot"></div>'}${fl?'No spends match.':(P.ns||[]).includes(sel)?'A no-spend day. Nicely done.':'Nothing logged for this day yet.'}</div>`;
   drawHeat();
-  const b=okBud()?budget():{};
+  const b=okBud()?{...budget()}:{};if(!(b.shopping||b.education||b.fun||b.health))delete b.other;
   $('t-cat').innerHTML=CATS.filter(c=>m.by[c[0]]||b[c[0]]).map(c=>{const s=m.by[c[0]]||0,l=b[c[0]]||0;return `<div class="row"><span class="nm">${c[1]}</span><span class="amt">${inr(s)}${l?' / '+inr(l):''}</span><span class="bar"><i style="width:${l?Math.min(100,s/l*100):s?100:0}%;background:${l&&s>l?'var(--bad)':c[2]}"></i></span></div>`}).join('')||'<p class="small" style="margin:0">Log a spend and its category will show here.</p>';
 }
 function renderSalary(){
@@ -2237,15 +2242,15 @@ function renderSalary(){
 function fillSalaryAmounts(){const s=salPct(),inc=+P.income||0;document.querySelectorAll('#s-tb tr').forEach(tr=>{const inp=tr.querySelector('input');if(inp)tr.querySelectorAll('input').forEach(q=>{if(q!==document.activeElement)q.value=+s[q.dataset.sal]||0});if(inp)tr.lastElementChild.textContent=inr(inc*(+s[inp.dataset.sal]||0)/100)})}
 function renderBudget(){
   renderTwo();
-  const b=budget(),m=monthSpend();
-  if(!$('b-lim').contains(document.activeElement))$('b-lim').innerHTML='<h3 style="margin:0">Monthly limits</h3>'+CATS.map(c=>`<div class="row" style="grid-template-columns:minmax(0,1fr) 130px"><label for="bl-${c[0]}" style="margin:0">${c[1]}</label><input id="bl-${c[0]}" type="number" inputmode="decimal" min="0" step="any" data-bud="${c[0]}" ${okBud()?`value="${b[c[0]]||0}"`:`placeholder="e.g. ${b[c[0]]||0}"`}></div>`).join('');
+  const b=to4(budget()),m=monthSpend();m.by=to4(m.by);
+  if(!$('b-lim').contains(document.activeElement))$('b-lim').innerHTML=C4.map(c=>`<div class="row" style="grid-template-columns:minmax(0,1fr) 130px"><label for="bl-${c[0]}" style="margin:0">${c[1]}</label><input id="bl-${c[0]}" type="number" inputmode="decimal" min="0" step="any" data-bud="${c[0]}" ${okBud()?`value="${b[c[0]]||0}"`:`placeholder="e.g. ${b[c[0]]||0}"`}></div>`).join('')+'<p class="small" style="margin:0">Other is shopping, education, fun, health and everything else.</p>';
   const ob=okBud(),tot=budTotal();$('b-tot').textContent=ob?inr(tot):'–';$('b-sp').textContent=inr(m.t);
-  const left=tot-m.t;$('b-left').textContent=ob?inr(Math.abs(left)):'–';$('b-leftl').textContent=!ob||left>=0?'Left for the month':'Over budget';
+  const left=tot-m.t;$('b-left').textContent=ob?inr(Math.abs(left)):'–';$('b-leftl').textContent=!ob||left>=0?'Left for the month':'Over budget';$('b-left').style.color=ob&&left<0?'var(--bad)':'';
   const dleft=daysInMonth()-new Date().getDate()+1;
-  if(!ob){$('b-rows').innerHTML=CATS.filter(c=>m.by[c[0]]).map(c=>`<div class="row"><span class="nm">${c[1]}</span><span class="amt">${inr(m.by[c[0]])}</span></div>`).join('');$('b-note').innerHTML='No limits yet. <a href="#salary" style="color:var(--mint)">Add your monthly money</a> and we will suggest some, or type your own.';return}
+  if(!ob){$('b-rows').innerHTML=C4.filter(c=>m.by[c[0]]).map(c=>`<div class="row"><span class="nm">${c[1]}</span><span class="amt">${inr(m.by[c[0]])}</span></div>`).join('');$('b-note').innerHTML='No limits yet. <a href="#salary" style="color:var(--mint)">Add your monthly money</a> and we will suggest some, or type your own.';return}
   const pace=(new Date().getDate()/daysInMonth()*100).toFixed(1);
-  $('b-rows').innerHTML=CATS.map(c=>{const s=m.by[c[0]]||0,l=b[c[0]]||0,p=l?s/l*100:0;return `<div class="row"><span class="nm">${c[1]}</span><span class="amt" style="color:${s>l&&l?'var(--bad)':'inherit'}">${inr(s)} / ${inr(l)}</span><span class="bar"><i style="width:${Math.min(100,p)}%;background:${s>l?'var(--bad)':p>=80?'var(--warn)':c[2]}"></i><u style="left:${pace}%"></u></span></div>`}).join('')+`<p class="small" style="margin:0">The thin line is today: ${new Date().getDate()} of ${daysInMonth()} days gone.</p>`;
-  const over=CATS.filter(c=>(m.by[c[0]]||0)>(b[c[0]]||0)&&b[c[0]]).map(c=>c[1]);
+  $('b-rows').innerHTML=C4.map(c=>{const s=m.by[c[0]]||0,l=b[c[0]]||0,p=l?s/l*100:0;return `<div class="row"><span class="nm">${c[1]}</span><span class="amt" style="color:${s>l&&l?'var(--bad)':'inherit'}">${inr(s)} / ${inr(l)}</span><span class="bar"><i style="width:${Math.min(100,p)}%;background:${s>l?'var(--bad)':p>=80?'var(--warn)':c[2]}"></i><u style="left:${pace}%"></u></span></div>`}).join('')+`<p class="small" style="margin:0">The thin line is today: ${new Date().getDate()} of ${daysInMonth()} days gone.</p>`;
+  const over=C4.filter(c=>(m.by[c[0]]||0)>(b[c[0]]||0)&&b[c[0]]).map(c=>c[1]);
   $('b-note').textContent=(over.length?'Over the limit: '+over.join(', ')+'. ':'All categories within limits. ')+(left>0?'You can spend about '+inr(left/dleft)+' a day for the remaining '+dleft+' days.':'');
   const inc=+P.income||0;if(inc&&tot>inc)$('b-note').textContent+=' Your limits add up to more than your monthly money.';
 }
@@ -2499,7 +2504,7 @@ $('s-tb').addEventListener('focusout',()=>setTimeout(()=>{if(!$('s-tb').contains
 $('b-lim').addEventListener('focusout',()=>setTimeout(()=>{if(!$('b-lim').contains(document.activeElement))renderBudget()},0));
 
 /* budget */
-$('b-lim').addEventListener('input',e=>{const k=e.target.dataset.bud;if(!k)return;const b=okBud()?budget():Object.fromEntries(CATS.map(c=>[c[0],0]));b[k]=Math.max(0,+e.target.value||0);P.budget=b;saveP();renderBudget();renderHome();renderTrack()});
+$('b-lim').addEventListener('input',e=>{const k=e.target.dataset.bud;if(!k)return;const b={...Object.fromEntries(CATS.map(c=>[c[0],0])),...(okBud()?to4(budget()):{})};b[k]=Math.max(0,+e.target.value||0);P.budget=b;saveP();renderBudget();renderHome();renderTrack()});
 $('b-auto').addEventListener('click',()=>{if(!okInc()){toast('Add your monthly money first.');location.hash='#salary';return}P.budget=null;saveP();$('b-lim').innerHTML='';renderAll()});
 
 /* goals */
@@ -2590,13 +2595,13 @@ function wRiver(){
   const e=$('w-inc'),n=+e.value,v=$('w-river'),W=v.clientWidth,S=n<10000?SAL.pok:SAL.std;wv(e);$('w-io').textContent=rup(n);e.setAttribute('aria-valuetext',rup(n));if(!W)return;
   if(WR.W!==W||!v.firstChild){cancelAnimationFrame(WR.r);WR.r=0;WR.w=-1;WR.h=null;wBuild(v,W)}
   if(v.classList.contains('pouring')){cancelAnimationFrame(v._p);v.classList.remove('pouring');v.querySelector('.rv').removeAttribute('clip-path');WR.t.forEach(t=>{t.style.opacity='';t._s=null})}
-  const q=S.flatMap(g=>g[1]),sh=S.map(g=>g[1].reduce((a,b)=>a+b[2],0)),put=(t,s)=>{if(t._s!==s)t.textContent=t._s=s},amt=(t,m)=>put(t,rup(m));WR.to=q.map(b=>b[2]*WR.K*Math.sqrt(n/1e5));
+  const q=S.flatMap(g=>g[1]),sh=S.map(g=>g[1].reduce((a,b)=>a+b[2],0)),put=(t,s)=>{if(t._s!==s)t.textContent=t._s=s},amt=(t,m)=>put(t,rup(m));WR.to=q.map(b=>b[2]*WR.K*Math.sqrt(.35));
   S.forEach((g,i)=>{put(WR.t[i*2],(WR.sm&&i===2?'Save':g[0])+' '+sh[i]+'%');amt(WR.t[i*2+1],n*sh[i]/100)});
   q.forEach((b,i)=>{let s=WR.sm?b[1].split(/ [&\/] | on | index/)[0]:b[1];const mx=WR.sm?15:22;if(s.length>mx)s=s.slice(0,mx-1)+'…';put(WR.t[6+i*2],s);if(b[2])amt(WR.t[7+i*2],n*b[2]/100);else{delete WR.t[7+i*2].dataset.a;put(WR.t[7+i*2],'')}});
   put(WR.t[25],rup(n));v.setAttribute('aria-label',`${rup(n)} a month: `+S.map((g,i)=>`${g[0].toLowerCase()} ${rup(n*sh[i]/100)}`).join(', '));
   if(!WR.h||calm){WR.h=[0,1,2].map(()=>WR.to.slice());WR.n=n;return wDraw()}
   if(WR.n===n&&!WR.to.some((t,i)=>Math.abs(t-WR.h[2][i])>.03))return;
-  if(WR.n!==n){WR.n=n;if(WR.w<0)WR.w=0;else if(WR.w>.35)WR.q=1}
+  WR.n=n;
   if(!WR.r){WR.l=performance.now();WR.r=requestAnimationFrame(wStep)}}
 function wSmall(){const d=WD[wPick];$('w-st').textContent=d[2];document.querySelectorAll('.w-sn').forEach(e=>e.textContent=rup(d[1])+' '+d[0]);tw('wy',d[1]*365,v=>$('w-sy').textContent=rup(v),700);$('w-ch').innerHTML=WD.map((x,i)=>`<button type="button" data-wd="${i}" aria-pressed="${i===wPick}">${x[0][0].toUpperCase()+x[0].slice(1)} ${rup(x[1])}</button>`).join('')}
 /* the message is put together here, and the real reader of the daily tracker reads it. The marked words are the ones it finds */
@@ -2771,8 +2776,8 @@ if(!calm){const L=[...document.querySelectorAll('.wl>:not(.scn):is(.w1,.w8,.w7)>
     ask=()=>{if(!fq)fq=requestAnimationFrame(step)},io=new IntersectionObserver(ask);addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);new ResizeObserver(ask).observe(document.querySelector('.wl'));
   L.forEach(m=>{m.e.classList.add('fv');io.observe(m.e);fvPut(m)})}
 /* the clients' portal: which parts of a page move (pages.js). The welcome page has a list of its own (scene.js). The city on Home stands still, it has its own life */
-const PGB='header.cp',pgRoots=()=>[document.querySelector('.view.on:not(#v-welcome):not(.mv)'),$('connect')].filter(Boolean),PGQ=[
-  '.wrap>:is(.lead,.srcs,.ctx,.kpis,.bsp,.bst,.bse,.bsd,.nf,.ndate,#safe,#n-range)','.split>:not(.col)','.split>.col:not(:has(>.card))','.split>.col:has(>.card)>*','.bsg>:not(.bsq)','.bsq>*',
+const PGB='header.cp',pgRoots=()=>[...document.querySelectorAll('.view.on:not(#v-welcome):not(.mv)'),$('connect')].filter(Boolean),PGQ=[
+  '.wrap>:is(.twx,.bt,.btd,.lead,.srcs,.ctx,.kpis,.bsp,.bst,.bse,.bsd,.nf,.ndate,#safe,#n-range)','.split>:not(.col)','.split>.col:not(:has(>.card))','.split>.col:has(>.card)>*','.bsg>:not(.bsq)','.bsq>*',
   '.dhead','.sfc','.kgrid>*','.mrow>.pane','.mrow>.mid>*','.low>*','.dash>h2','.tiles>a','#sg-1 .lead','#sg-1>form','#sg-1>button','#sg-2 output','#sg-2 p:not(.err)','#sg-2>svg','#sg-2>.sfq','#sg-2>.act',
   '.lgc>:not(h1)','.si .lead','.si .wacard','.si>.sp>*','#connect .lead','#connect ul','#connect .wrap>div>p.small','#connect form'].join();
 /* the totals of a page count up when it is opened, like the sum of the year on the welcome page. If the page writes a new figure meanwhile, the new figure stays */
@@ -2780,7 +2785,7 @@ function pgCount(e){
   const to=e.textContent,n=+to.replace(/\D/g,'');if(calm||document.hidden||!n||!/^₹[\d,]+$/.test(to))return;let was=e.textContent=inr(0);
   const t0=Math.max(performance.now(),landAt),f=x=>{if(e.textContent!==was)return;const p=Math.min(1,Math.max(0,(x-t0)/400));was=e.textContent=p<1?inr(n*(1-Math.pow(1-p,3))):to;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 let pgAt=null;
-function pgTurn(){const v=document.querySelector('.view.on');if(v===pgAt)return;pgAt=v;pgOpen();if(v)v.querySelectorAll('.kpis b').forEach(pgCount)}
+function pgTurn(){const v=document.querySelector('.view.on');if(v===pgAt)return;pgAt=v;pgOpen();if(v)(v.id==='v-salary'?document.querySelectorAll('.view.on .kpis b'):v.querySelectorAll('.kpis b')).forEach(pgCount)}
 /* ---------- every page moves like the welcome page ----------
    The big title of a page stands wide apart and closes. Its cards and texts come in softly from below and go out softly under the top bar (glide.js). What stands on the first screen comes in when the page is opened. Everything further down hangs on the scrolling, so up is down played backwards.
    Nobody has to wait for it: every field and every button works from the first moment, a card in which somebody types stands still, and what is only drawn anew
@@ -4209,22 +4214,25 @@ const VIEWS=['welcome','home','start','track','salary','budget','health','sheet'
 const GROUPS=[['Budget plan',['salary','budget','goals']],['Daily tracker',['track']],['Health score',['health']]];
 const PARTL={salary:'Income',budget:'Expenses',goals:'Goals'};
 let routed=false;
+const PLAN=['salary','budget','goals'];
+/* from one part of the plan to another it glides, from another page it is there at once */
+function planGo(k,soft){const e=$('v-'+k),b=document.querySelector('header.cp').getBoundingClientRect();window.scrollTo({top:k==='salary'?0:e.getBoundingClientRect().top+scrollY-Math.max(0,b.bottom)-24,behavior:soft&&!calm?'smooth':'auto'})}
 function route(){const h=gate(location.hash.slice(1));
   let v=VIEWS.includes(h)?h:'home';if(FIRST&&(!h||(h==='home'&&!routed))){v='welcome';if(h)history.replaceState(null,'','#welcome')}routed=true;if(v!=='welcome'&&h)FIRST=false;
   if(h==='connect'){const cur=[...document.querySelectorAll('.view.on')].map(x=>x.id.slice(2)).find(x=>!MV.includes(x)&&x!=='signin'&&x!=='welcome');v=cur||'home'}
   const isM=MV.includes(v);
   document.body.classList.toggle('mm',isM);
-  VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));queueMicrotask(pgTurn);if(v==='welcome')wOn();if(v==='login')lgShow();
+  const was=$('v-salary').classList.contains('on'),plan=PLAN.includes(v);VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v||plan&&PLAN.includes(x)));queueMicrotask(pgTurn);if(v==='welcome')wOn();if(v==='login')lgShow();
   if(!isM)$('qs')?.remove();hang();
   if(isM){document.querySelectorAll('header.mh .tabs a').forEach(a=>{if(a.dataset.m===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});renderM();window.scrollTo(0,0);return}
   const grp=GROUPS.find(g=>g[1].includes(v)),top=grp?'dashboard':v;
   document.querySelectorAll('header.cp .tabs a').forEach(a=>{if(a.dataset.sec===top)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const sn=$('subnav'),pn=$('partnav');
   sn.innerHTML=grp?GROUPS.map(g=>`<a href="#${g[1][0]}"${g===grp?' aria-current="page"':''}>${g[0]}</a>`).join(''):'';sn.hidden=!grp;
-  pn.innerHTML=grp&&grp[1].length>1?grp[1].map(x=>`<a href="#${x}"${x===v?' aria-current="page"':''}>${PARTL[x]}</a>`).join(''):'';pn.hidden=!pn.innerHTML;
+  pn.hidden=true;
   if(h==='connect'){setTimeout(()=>$('connect').scrollIntoView(),0);return}
-  if(VIEWS.includes(h))window.scrollTo(0,0)}
-function onNav(){route();const h=location.hash;if(h==='#salary'){openRiver();renderCity()}if(h==='#sheet'){stopTw('bs');renderSheet()}if(h==='#health'){stopTw('hs');renderHealth();drawHealthCity()}if(h==='#home'||!h)drawHomeCity();if(h==='#goals')drawSite();$('fab').classList.remove('away')}
+  if(PLAN.includes(h))planGo(h,was);else if(VIEWS.includes(h))window.scrollTo(0,0)}
+function onNav(){route();const h=location.hash;if(PLAN.includes(h.slice(1))){openRiver();renderCity();drawSite()}if(h==='#sheet'){stopTw('bs');renderSheet()}if(h==='#health'){stopTw('hs');renderHealth();drawHealthCity()}if(h==='#home'||!h)drawHomeCity();$('fab').classList.remove('away')}
 addEventListener('hashchange',()=>navTo(onNav));
 if($('intro')){const mo=new MutationObserver(()=>{if(!$('intro')){mo.disconnect();['k1','k2','k3','k4'].forEach(stopTw);renderHome()}});mo.observe(document.body,{childList:true})}
 
@@ -4234,7 +4242,7 @@ $('n-prev').addEventListener('click',()=>shiftNews(-1));
 $('n-next').addEventListener('click',()=>shiftNews(1));
 $('n-today').addEventListener('click',()=>{newsPicked=false;$('n-day').value=latestKey();renderNews()});
 $('n-list').addEventListener('click',e=>{if(e.target.id==='n-last'){newsPicked=false;$('n-day').value=latestKey();renderNews()}});
-fill();route();renderAll();if($('v-salary').classList.contains('on')){openRiver();renderCity()}if($('v-health').classList.contains('on'))drawHealthCity();if($('v-goals').classList.contains('on'))drawSite();
+fill();route();renderAll();if($('v-salary').classList.contains('on')){openRiver();renderCity()}if($('v-health').classList.contains('on'))drawHealthCity();if($('v-goals').classList.contains('on')){drawSite();if(/^#(budget|goals)$/.test(location.hash))planGo(location.hash.slice(1),false)}
 const tick=setInterval(nightCheck,60000);
 if(!LOCKED)connect();
 
