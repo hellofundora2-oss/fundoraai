@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-7+EMnhO8EDZRlqhwt4++fgNHP8ancAwpaA5fk8TVISk=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LB3whWB2eOF9KaJSP+m7zlFvqlf8w+VoBFFR49JZx6Q=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-vZJp0gh6p4EHNutEuI0pwD6eaWJ9nWQarV3JL+/h5A8=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKt1jvmQjg5UWen5g5aaDg6WxH4G4tSZc5lqBTvoq0M=' 'sha256-7+EMnhO8EDZRlqhwt4++fgNHP8ancAwpaA5fk8TVISk=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LB3whWB2eOF9KaJSP+m7zlFvqlf8w+VoBFFR49JZx6Q=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-m81D0C9Q3g3ku7wXPJLFtFiSxXmj+LpYLfFcyaVrAYs=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://hellofundora2-oss.github.io/fundoraai/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://hellofundora2-oss.github.io/fundoraai/sw.js https://hellofundora2-oss.github.io/fundoraai/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -64,7 +64,7 @@ addEventListener('load',()=>{if(get().q.length)setTimeout(send,4000);
   setTimeout(()=>{const n=performance.getEntriesByType('navigation')[0],t=self.fdT||(n?n.loadEventEnd-n.startTime:0);if(shown&&t>9000)note('slow',{code:t>25e3?'SLOW_25':t>15e3?'SLOW_15':'SLOW_9'},'opening')},300);
   setTimeout(()=>{if(!document.querySelector('.view.on')&&!document.getElementById('intro'))note('code',{code:'BLANK'},'start')},12000)})
 })()</script>
-<meta name="fundora-version" content="2026-12-29.1028">
+<meta name="fundora-version" content="2026-12-29.1034">
 <meta name="description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score.">
 <meta property="og:title" content="Fundora"><meta property="og:description" content="Fundora is a free money planner for your first job in India: what you can safely spend a day, a budget plan, savings goals and a health score."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -513,7 +513,7 @@ button.lk{border:0;background:none;padding:9px 3px;margin:-9px -3px;font:inherit
 .sul{list-style:none;margin:0;padding:0;max-height:min(46vh,420px);overflow:auto;border-top:1px solid var(--line)}.sul li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(82px,auto);gap:6px 14px;align-items:center;padding:8px 4px 8px 2px;border-bottom:1px solid var(--line)}.suc{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:400;cursor:pointer}.suc input{flex:none;width:22px;height:22px;accent-color:var(--coral)}.suc span{min-width:0;display:grid}.suc b{font-weight:600;overflow-wrap:anywhere}.suc small{color:var(--soft);font-size:13px}.sul select{min-height:40px;max-width:170px;padding:4px 30px 4px 10px;font-size:14px}.sua{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.sul li:has(input:not(:checked)) :is(.suc span,select,.sua){opacity:.45}
 @media(max-width:560px){.sul li{grid-template-columns:minmax(0,1fr) auto}.sul select{grid-column:1;grid-row:2;justify-self:start;margin-left:34px}.sua{grid-column:2;grid-row:1}}
 /* ---------- help and the waiting list ---------- */
-label.ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;margin:0;padding:13px 14px;border-radius:12px;background:var(--note);font-weight:400;font-size:15px;line-height:1.45;cursor:pointer}label.ck[hidden]{display:none}.ck input{width:22px!important;height:22px!important;min-height:0!important;margin:0;padding:0;accent-color:var(--coral)}
+label.ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;margin:0;padding:13px 14px;border-radius:12px;background:var(--note);font-weight:400;font-size:15px;line-height:1.45;cursor:pointer}label.ck[hidden]{display:none}.ck a{color:var(--mint);text-underline-offset:3px}.ck input{width:22px!important;height:22px!important;min-height:0!important;margin:0;padding:0;accent-color:var(--coral)}
 .hlc{list-style:none;margin:22px 0;padding:0;display:grid;gap:16px}.hlc li{display:grid;gap:2px}.hlc a{color:inherit;text-underline-offset:4px;overflow-wrap:anywhere}.hlf_{display:grid;gap:14px;align-content:start}.hlf_.sent>:not(.prk),.prc.sent>:not(h3,.prn,.prk){display:none}.prk{margin:0;font-size:18px;font-weight:600;line-height:1.45;outline:0}
 .wl .w10>.w10p{margin-top:16px}.prs{display:grid;grid-template-columns:minmax(0,1fr);margin-top:28px}
 /* on a wide screen the question stands on the left and the box on the right */
@@ -1239,6 +1239,7 @@ button.lk,a.lk{border:0;background:none;padding:9px 3px;margin:-9px -3px;font:in
         <div><label for="lg-a">Your age</label><input id="lg-a" type="number" inputmode="numeric" min="18" max="100" enterkeyhint="next"></div>
       </div>
       <label class="ck" data-m="up new"><input type="checkbox" id="lg-gd"><span>I confirm that I am 18 years or older.</span></label>
+      <label class="ck" data-m="up new"><input type="checkbox" id="lg-ok"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
       <div data-m="in up forgot"><label for="lg-e">Email</label><input id="lg-e" type="email" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" enterkeyhint="next"></div>
       <p class="lgh" id="lg-gh" hidden><span id="lg-gt"></span> <button type="button" class="lk" id="lg-gk">Continue with Google</button></p>
       <div id="lg-wd" data-m="in up again newpw"><label for="lg-w" id="lg-wl">Password</label><div class="pw"><input id="lg-w" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="128" enterkeyhint="go"><button type="button" id="lg-s" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button></div><p class="small" id="lg-st" data-m="up newpw" aria-live="polite"></p></div>
@@ -1415,6 +1416,7 @@ body:has(#v-signin.on) #connect{display:none}
 <style>
 footer{border-top:1px solid var(--line)}
 footer p{margin:0 0 8px;font-size:14px;color:var(--soft);max-width:90ch}
+.fnl{display:flex;flex-wrap:wrap;gap:20px 72px;margin:24px 0 8px}.fnl nav{display:grid;align-content:start}.fnl b{margin-bottom:4px}.fnl a{color:var(--soft);padding:7px 0;font-size:15px;text-underline-offset:4px}.fnl a:hover{color:var(--ink)}
 </style>
 <button type="button" id="fab" aria-label="Quick add a spend" title="Quick add (Ctrl or Cmd + K)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <dialog class="dl std" id="std" aria-labelledby="std-h"><form id="stf" novalidate>
@@ -1520,6 +1522,7 @@ footer p{margin:0 0 8px;font-size:14px;color:var(--soft);max-width:90ch}
   <p><b>How to erase it</b>Press your initial at the top of the page, then "Erase my data and close the account". Or write to us, and we delete it for you. Google also removes it from its backups, within 180 days.</p>
   <p><b>18 and older</b>Fundora is only for people who are 18 or older. If we learn that someone is younger, we close the account and delete the entries.</p>
   <p><b>Questions or complaints</b>Write to <a href="mailto:hellofundora2@gmail.com" style="color:var(--mint)">hellofundora2@gmail.com</a>.</p>
+  <p>The full <a href="privacy.html" style="color:var(--mint)">Privacy Policy</a> lists your rights too.</p>
 </div></dialog>
 <dialog class="lck" id="lck" aria-labelledby="lck-h"><div class="lk"><div class="bx">
   <svg viewBox="284 288 708 642" width="58" height="53" aria-hidden="true"><path fill="#2ED3A8" d="M284 707 396 607V930H284Z M438 562 550 461V930H438Z M592 390 694 288H991L921 401H704V522H884L816 634H704V930H592Z"/></svg>
@@ -1563,6 +1566,7 @@ footer p{margin:0 0 8px;font-size:14px;color:var(--soft);max-width:90ch}
 <footer class="band"><div class="wrap">
   <p><b style="color:var(--ink)">Fundora is for learning and planning.</b> It is not personalised investment advice and is not a SEBI-registered investment adviser. Mutual fund investments are subject to market risks; returns in these tools are assumptions you can change.</p>
   <p id="f-store"><span data-acc="yes">Your entries are saved privately to your Claude account when you're signed in, otherwise in this browser only.</span><span data-acc="no">Your entries are saved in your Fundora account, with a copy on this device. Your financial data is private and encrypted. Our team can only view an entry if you explicitly share it with support. <button type="button" class="lk" data-pv>Privacy note</button></span></p>
+  <div class="fnl"><nav aria-label="Help"><b>Help</b><a href="about.html">About</a><a href="contact.html">Contact</a></nav><nav aria-label="Legal"><b>Legal</b><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav></div>
   <p style="margin:14px 0 0"><button type="button" class="pill" id="f-lock">Lock with a PIN</button> <button type="button" class="pill" id="f-erase">Erase my data</button></p>
 </div></footer>
 
@@ -3978,7 +3982,7 @@ function emptied(){LS.del('own');oldAside();LS.set('own',AU.uid);AU.st='new';auS
 /* ---------- Google ---------- */
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),rnd=()=>hex(crypto.getRandomValues(new Uint8Array(20)));
 async function gGo(why){
-  const h=HOME();if(!h)return;const n=rnd(),g={s:rnd(),n,t:Date.now(),y:why,x:NEXT,w:wMoved?+$('w-inc').value:0,nm:$('lg-n').value.slice(0,24),ag:$('lg-a').value.slice(0,3),gd:$('lg-gd').checked?1:0};SS.set('g',g);SS.set('intro',1);if(!SS.get('g'))throw fail('NOSTORE');
+  const h=HOME();if(!h)return;const n=rnd(),g={s:rnd(),n,t:Date.now(),y:why,x:NEXT,w:wMoved?+$('w-inc').value:0,nm:$('lg-n').value.slice(0,24),ag:$('lg-a').value.slice(0,3),gd:$('lg-gd').checked?1:0,ok:$('lg-ok').checked?1:0};SS.set('g',g);SS.set('intro',1);if(!SS.get('g'))throw fail('NOSTORE');
   const q=new URLSearchParams({client_id:FB.client,redirect_uri:h,response_type:'id_token',scope:'openid email',state:g.s,nonce:hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(n)))});if(AU&&AU.em)q.set('login_hint',AU.em);else q.set('prompt','select_account');
   location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+q)}
 /* back from Google: the answer stands behind the # of the address and is taken out of it at once */
@@ -3997,7 +4001,7 @@ async function newPw(w){
   const em=CD.em;CD=null;try{await enter(await idt('signInWithPassword',{email:em,password:w,returnSecureToken:true}),'password');toast('Your new password is saved.')}catch(e){if(AU&&AU.st==='load')throw e;lgMode('in');$('lg-e').value=em;$('lg-p').textContent='Your new password is saved. Now log in with it.'}}
 async function gBack(){
   const {g,tk,no,ok}=GB;GB=null;const m=AU?(AU.st==='out'?'again':'load'):g&&g.y==='in'?'in':'up',stay=t=>{if(inside()){location.hash='#home';toast(t)}else lgMode(m,t)};
-  if(g){NEXT=g.x||'';if(g.nm)$('lg-n').value=clName(String(g.nm));if(g.ag)$('lg-a').value=g.ag;if(g.gd)$('lg-gd').checked=true;if(g.w){$('w-inc').value=g.w;wMoved=true}}
+  if(g){NEXT=g.x||'';if(g.nm)$('lg-n').value=clName(String(g.nm));if(g.ag)$('lg-a').value=g.ag;if(g.gd)$('lg-gd').checked=true;if(g.ok)$('lg-ok').checked=true;if(g.w){$('w-inc').value=g.w;wMoved=true}}
   if(no==='access_denied')return stay('Google login was cancelled.');if(!ok||no||!tk)return stay('That login did not finish. Please try again.');
   const c=claims(tk);if(c.aud!==FB.client||c.nonce!==hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(g.n))))return stay('That login did not finish. Please try again.');
   lgMode('load');
@@ -4020,7 +4024,7 @@ $('lgf').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.type==='che
 $('lg-s').addEventListener('click',()=>{const w=$('lg-w'),on=w.type==='password';w.type=on?'text':'password';$('lg-s').setAttribute('aria-pressed',on);$('lg-s').setAttribute('aria-label',on?'Hide password':'Show password');w.focus()});
 $('lgf').addEventListener('submit',async e=>{
   e.preventDefault();if(lgBusy)return;const m=LM,n=clName($('lg-n').value),a=Math.round(+$('lg-a').value),g=$('lg-gd').checked,em=$('lg-e').value.trim().toLowerCase(),w=$('lg-w').value,no=(t,f)=>{lgE('lg-x',t);$('lg-'+f).focus()};
-  if(m==='up'||m==='new'){if(!n)return no('Write your name.','n');const q=ageBad(a,g);if(q)return no(...q)}
+  if(m==='up'||m==='new'){if(!n)return no('Write your name.','n');const q=ageBad(a,g);if(q)return no(...q);if(!$('lg-ok').checked)return no('Tick the box to agree to the Terms and the Privacy Policy.','ok')}
   if(['in','up','forgot'].includes(m)&&!MAILRE.test(em))return no(LTX.INVALID_EMAIL,'e');
   if(m==='up'||m==='newpw'){const q=pwInfo(w,em,n);if(q.s<2)return no(q.s?q.t:'Use at least 8 characters for the password.','w')}
   if((m==='in'||m==='again')&&!w)return no('Write your password.','w');
@@ -4064,7 +4068,7 @@ async function vCheck(){
 function vBar(){const on=inside()&&!AU.vf;$('vbar').hidden=!on;if(!on)return;const g=gWay(),m=mailed();$('vb-t').textContent=g&&!m?'Google can do it with one press for ':g?'Press Confirm with Google, or the link we sent to ':'Press the link we sent to ';$('vb-e').textContent=AU.em;$('vb-g').hidden=!g;$('vb-ok').hidden=!m;$('vb-re').textContent=m?'Send it again':'Send me a link instead'}
 const vAgain=async say=>{try{await vSend();say(AU&&AU.mg?'It is on its way and comes within two minutes.':'Sent. Look in your inbox and in the spam folder.',1)}catch(e){say(e.code==='SOON'?'We just sent it. Please wait a minute.':ltx(e))}},vAsk=async say=>{if(!await vCheck())say('Not confirmed yet. Press the link in the email first.')};
 $('lg-mo').addEventListener('click',()=>vAsk(lgX));for(const i of['lg-mr','lg-ms'])$(i).addEventListener('click',()=>vAgain(lgX));$('lg-mh').addEventListener('click',lights);$('vb-ok').addEventListener('click',()=>vAsk(toast));$('vb-re').addEventListener('click',()=>vAgain(toast));
-$('lg-mw').addEventListener('click',async()=>{if(lgBusy)return;lgWait(true);let x='';try{await idt('delete',{idToken:await tok()})}catch(e){x=ltx(e)}lgWait(false);if(x)return lgE('lg-mx',x);const q={n:P.name,a:P.age,o:LS.get('old')};freshAll();['own','acc'].forEach(k=>LS.del(k));AU=null;vfAt=0;lgMode('up');$('lg-n').value=q.n;$('lg-a').value=q.a;$('lg-gd').checked=true;lgCity();$('lg-e').focus()});
+$('lg-mw').addEventListener('click',async()=>{if(lgBusy)return;lgWait(true);let x='';try{await idt('delete',{idToken:await tok()})}catch(e){x=ltx(e)}lgWait(false);if(x)return lgE('lg-mx',x);const q={n:P.name,a:P.age,o:LS.get('old')};freshAll();['own','acc'].forEach(k=>LS.del(k));AU=null;vfAt=0;lgMode('up');$('lg-n').value=q.n;$('lg-a').value=q.a;$('lg-gd').checked=$('lg-ok').checked=true;lgCity();$('lg-e').focus()});
 setInterval(()=>{if(!document.hidden&&LM==='mail'&&mailed()&&inside()&&!AU.vf&&$('v-login').classList.contains('on')&&Date.now()-AU.at<9e5)vCheck()},6000);
 
 /* ---------- entries from before ---------- */
