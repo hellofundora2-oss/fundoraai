@@ -1,5 +1,5 @@
 {
- "v": "2026-12-31.1447",
+ "v": "2026-12-31.1540",
  "pages": [
   "personal-finance",
   "personal-finance/welcome",
@@ -336,8 +336,8 @@
  },
  "files": {
   "index.html": {
-   "size": 5436935,
-   "sha": "f273396b932b2cd1557142598c7c151232c455a444bfde86f5ca31a8bd5d22f7",
+   "size": 5502250,
+   "sha": "fe3b7f24573d6e00c267a5ac9d03cf479eaab2043d4ef0666aee4b48a676c228",
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
@@ -580,6 +580,22 @@
    "size": 560588,
    "sha": "55a72c977d04053a2665561be9d39ca3ea752779df6958a1e062b29b7efbc737",
    "type": "application/json; charset=utf-8",
+   "head": {
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
+   }
+  },
+  "pdf-letters.json": {
+   "size": 280761,
+   "sha": "e57990bfc4dda82cf7c4a4ada885a31c7bc7d4c0d31e39b98068b8b6f6300e35",
+   "type": "application/json; charset=utf-8",
+   "head": {
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
+   }
+  },
+  "pdf-letters-license.txt": {
+   "size": 35638,
+   "sha": "be81969e63f1c98b0c24a9fed1d56a686b1744905f03ec2cd2d4d7b0c06a417d",
+   "type": "text/plain; charset=utf-8",
    "head": {
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
    }
