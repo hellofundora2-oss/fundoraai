@@ -1,5 +1,5 @@
 {
- "v": "2026-12-31.1621",
+ "v": "2026-12-31.1735",
  "pages": [
   "personal-finance",
   "personal-finance/welcome",
@@ -336,8 +336,8 @@
  },
  "files": {
   "index.html": {
-   "size": 5502219,
-   "sha": "03c88fd48463fea97a17246344509b254e5e51d6aff9b289339bb19aa7d81f0e",
+   "size": 5502854,
+   "sha": "9fd78ce9aea07a26b2dd44535c9f85f00ffa0c0c5639a6f4b2a629ebe74dabf7",
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
@@ -553,32 +553,32 @@
    "sha": "3f570d4feaf6d8448ebe99f70d365e16d112db1897495c47cd0c4478f89f8b9f"
   },
   "souvenirs-udaipur.json": {
-   "size": 518509,
-   "sha": "28ed0f3c190812439da1e439dc41dc6f9248788372531b0007b68aa2136497bf",
+   "size": 1198557,
+   "sha": "dbce30dfdb0b524482105b05867eea7a62a76e19389e61ed433547a1c19cc9d1",
    "type": "application/json; charset=utf-8",
    "head": {
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
    }
   },
   "souvenirs-darjeeling.json": {
-   "size": 507542,
-   "sha": "e8cac8b66b29713f0df376cabb77f7902defe952e7a0261c027f3911e2a2c3ff",
+   "size": 1161082,
+   "sha": "a07918ae9e25c9590f924a322d365eb6e105a8dc154e5bcc27feb015ff04c36f",
    "type": "application/json; charset=utf-8",
    "head": {
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
    }
   },
   "souvenirs-japan.json": {
-   "size": 538345,
-   "sha": "debd8a46c64e4beb703c4872d2832ce60630a988eab1932d0af9ab91e679fc1d",
+   "size": 1238249,
+   "sha": "8d0ce689893583bcbf68453d91d4ea5f375307a232b6572a60bb0f0892135cb6",
    "type": "application/json; charset=utf-8",
    "head": {
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
    }
   },
   "souvenirs-egypt.json": {
-   "size": 560588,
-   "sha": "55a72c977d04053a2665561be9d39ca3ea752779df6958a1e062b29b7efbc737",
+   "size": 1290448,
+   "sha": "d17c56d589894e6939add70f80990529e75085fbaaf71d7ed0ef9a2613ce710e",
    "type": "application/json; charset=utf-8",
    "head": {
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
@@ -596,6 +596,46 @@
    "size": 35638,
    "sha": "be81969e63f1c98b0c24a9fed1d56a686b1744905f03ec2cd2d4d7b0c06a417d",
    "type": "text/plain; charset=utf-8",
+   "head": {
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
+   }
+  },
+  "souvenirs-jaipur.json": {
+   "size": 1239524,
+   "sha": "8ef97934ed792d5f1aa8360cebd64aa44cad17e2140f95cbe7d4a3a43ef2c7a7",
+   "type": "application/json; charset=utf-8",
+   "head": {
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
+   }
+  },
+  "souvenirs-kapurthala.json": {
+   "size": 187697,
+   "sha": "982726155bb2465053bc73eec877907a73cca5f99d46968173eb1f5b3dd21cc4",
+   "type": "application/json; charset=utf-8",
+   "head": {
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
+   }
+  },
+  "souvenirs-rajasthan.json": {
+   "size": 549984,
+   "sha": "88962ab23e9c2da77e34d07bbcc54d7b90b6ce23601e5db4e0acde6c43ad26ef",
+   "type": "application/json; charset=utf-8",
+   "head": {
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
+   }
+  },
+  "souvenirs-thailand.json": {
+   "size": 1008672,
+   "sha": "46d95d11e4def765dfbe8bf626e8ee9490a57aee0b9e4f4be5a1146ad24fd26c",
+   "type": "application/json; charset=utf-8",
+   "head": {
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
+   }
+  },
+  "souvenirs-california.json": {
+   "size": 674286,
+   "sha": "ce21cf2864e32df9eba70e08edf6791855ae3d567737826d5a92a80b924cc53c",
+   "type": "application/json; charset=utf-8",
    "head": {
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
    }
