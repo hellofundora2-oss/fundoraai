@@ -1,5 +1,5 @@
 {
- "v": "2026-12-31.1229",
+ "v": "2026-12-31.1237",
  "pages": [
   "personal-finance",
   "personal-finance/welcome",
@@ -569,8 +569,8 @@
    }
   },
   "souvenirs-japan.json": {
-   "size": 70359,
-   "sha": "dc8c2976354f4d40014fc023fcd8270190c9d3d4bbfdcf6b9b02d11665bf4e3f",
+   "size": 353761,
+   "sha": "7500aed726de3997ed46ac9131361f19d2fc9c84055ee6de3828dd9d9d752451",
    "type": "application/json; charset=utf-8",
    "head": {
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
