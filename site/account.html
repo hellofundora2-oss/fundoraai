@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k4sOLp1fsdaxWWh0QnmtmoXZcMa0YL3dnVlLVMN1awM=' 'sha256-odUazwX4gKeRUXd1Z8c2PtHYATu2/PaAmnZJlMFxZYY=' 'sha256-onfaAn8MJ6ORPSf/gG/4eTJq458bgIjuvX0uX4D4sew=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-JgCjPlkCgX8s+ul+XJouhiwxAbFp3F1YeKOd1T0SFcU=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-Fwb0dyfnkBeOSIQ+seRaLZuoL7vZLpiYNUv10NWLHFw=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://my.fundora-app.workers.dev/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://my.fundora-app.workers.dev/sw.js https://my.fundora-app.workers.dev/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k4sOLp1fsdaxWWh0QnmtmoXZcMa0YL3dnVlLVMN1awM=' 'sha256-odUazwX4gKeRUXd1Z8c2PtHYATu2/PaAmnZJlMFxZYY=' 'sha256-onfaAn8MJ6ORPSf/gG/4eTJq458bgIjuvX0uX4D4sew=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-JgCjPlkCgX8s+ul+XJouhiwxAbFp3F1YeKOd1T0SFcU=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-Zd1EsWyJKrpavNDB9GpcyYCSgIYxSvzKU+IPUvRcs0c=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://my.fundora-app.workers.dev/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://my.fundora-app.workers.dev/sw.js https://my.fundora-app.workers.dev/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <script>/* second line of defence: every piece of HTML this page builds goes through here first. Anything that could run code is cut out */
 if(window.top!==window.self)document.documentElement.style.display='none'; /* another website may not show this page inside itself */
@@ -1276,13 +1276,14 @@ header.cp :is(.tabs,#pf-b,#h-me,#h-id,#h-eye,#h-lock),#subnav,#partnav,#nightbar
         <div><label for="lg-a">Your age</label><input id="lg-a" type="number" inputmode="numeric" min="18" max="100" enterkeyhint="next"></div>
       </div>
       <label class="ck" data-m="up new"><input type="checkbox" id="lg-gd"><span>I confirm that I am 18 years or older.</span></label>
-      <label class="ck" data-m="up new"><input type="checkbox" id="lg-ok"><span>I agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>, and that the Fundora team can see what I enter.</span></label>
+      <label class="ck" data-m="up new"><input type="checkbox" id="lg-ok"><span>I agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and have read the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+      <label class="ck" data-m="up new"><input type="checkbox" id="lg-sh"><span>Optional: the Fundora team may see what I enter in Personal Finance, so that they can help me. I can take this back at any time.</span></label>
       <div data-m="in up forgot"><label for="lg-e">Email</label><input id="lg-e" type="email" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" enterkeyhint="next"></div>
       <p class="lgh" id="lg-gh" hidden><span id="lg-gt"></span> <button type="button" class="lk" id="lg-gk">Continue with Google</button></p>
       <div id="lg-wd" data-m="in up again newpw"><label for="lg-w" id="lg-wl">Password</label><div class="pw"><input id="lg-w" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="128" enterkeyhint="go"><button type="button" id="lg-s" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button></div><p class="small" id="lg-st" data-m="up newpw" aria-live="polite"></p></div>
       <p class="err" id="lg-x" role="alert"></p>
       <button class="btn coral" type="submit" id="lg-b">Create account</button>
-      <p class="small" data-m="up new">The Fundora team can see what you enter: income, expenses, goals, balance sheet and city. Only people whom the owner allows can open it, to help you. We also see your name, email and age, and how many minutes a day you use Fundora. <button type="button" class="lk" data-pv>Read the privacy note</button></p>
+      <p class="small" data-m="up new">If you tick the optional box, people whom the owner allows can open what you enter: income, expenses, goals, balance sheet and city. Without it they can’t. We always see your name, email and age, and how many minutes a day you use Fundora. <button type="button" class="lk" data-pv>Read the privacy note</button></p>
     </form>
     <div class="lgm" data-m="mail">
       <p id="lg-mt"></p>
@@ -4040,7 +4041,7 @@ async function enter(j,pv,pf){
   if(own&&own!==uid){freshAll();LS.del('old')}else if(!own)oldAside();
   AU={uid,em:j.email||c.email||'',pv,rt:j.refreshToken,it:j.idToken,ex:Date.now()+(+j.expiresIn||3600)*1000,vf:c.email_verified===true,at:Date.now(),st:'load'};LS.set('own',uid);auSave();syPl=true;
   if(pf){setMe(pf);return}await opened()}
-function setMe(f){P.name=f.n;P.age=f.a;P.pn=PNV;P.ag=Date.now();AU.st='';auSave();saveP()}
+function setMe(f){P.name=f.n;P.age=f.a;P.pn=f.s?PNV:4;P.ag=f.s?Date.now():-1;AU.st='';auSave();saveP()}
 /* fetches what the account holds. When it is empty, name and age come first */
 async function opened(){let r;if(AU.st==='out')AU.st='load';try{r=await(VLT()?vltPull():syPull())}catch(e){if(AU&&AU.st==='new')return lgMode('new');throw e}if(r==='new'){AU.st='new';auSave();lgMode('new');return}AU.st='';auSave();lights()}
 function lights(){lgAll=true;lgCity();setTimeout(go,calm?0:800)}
@@ -4064,7 +4065,7 @@ function emptied(){LS.del('own');oldAside();LS.set('own',AU.uid);AU.st='new';auS
 /* ---------- Google ---------- */
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),rnd=()=>hex(crypto.getRandomValues(new Uint8Array(20)));
 async function gGo(why){
-  const h=HOME();if(!h)return;const n=rnd(),g={s:rnd(),n,t:Date.now(),y:why,x:NEXT,w:wMoved?+$('w-inc').value:0,nm:$('lg-n').value.slice(0,24),ag:$('lg-a').value.slice(0,3),gd:$('lg-gd').checked?1:0,ok:$('lg-ok').checked?1:0};SS.set('g',g);SS.set('intro',1);if(!SS.get('g'))throw fail('NOSTORE');
+  const h=HOME();if(!h)return;const n=rnd(),g={s:rnd(),n,t:Date.now(),y:why,x:NEXT,w:wMoved?+$('w-inc').value:0,nm:$('lg-n').value.slice(0,24),ag:$('lg-a').value.slice(0,3),gd:$('lg-gd').checked?1:0,ok:$('lg-ok').checked?1:0,sh:$('lg-sh').checked?1:0};SS.set('g',g);SS.set('intro',1);if(!SS.get('g'))throw fail('NOSTORE');
   const q=new URLSearchParams({client_id:FB.client,redirect_uri:h,response_type:'id_token',scope:'openid email',state:g.s,nonce:hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(n)))});if(AU&&AU.em)q.set('login_hint',AU.em);else q.set('prompt','select_account');
   location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+q)}
 /* back from Google: the answer stands behind the # of the address and is taken out of it at once */
@@ -4083,7 +4084,7 @@ async function newPw(w){
   const em=CD.em;CD=null;try{await enter(await idt('signInWithPassword',{email:em,password:w,returnSecureToken:true}),'password');toast('Your new password is saved.')}catch(e){if(AU&&AU.st==='load')throw e;lgMode('in');$('lg-e').value=em;$('lg-p').textContent='Your new password is saved. Now log in with it.'}}
 async function gBack(){
   const {g,tk,no,ok}=GB;GB=null;const m=AU?(AU.st==='out'?'again':'load'):g&&g.y==='in'?'in':'up',stay=t=>{if(inside()){acctOn();toast(t)}else lgMode(m,t)};
-  if(g){NEXT=g.x||'';if(g.nm)$('lg-n').value=clName(String(g.nm));if(g.ag)$('lg-a').value=g.ag;if(g.gd)$('lg-gd').checked=true;if(g.ok)$('lg-ok').checked=true;if(g.w){$('w-inc').value=g.w;wMoved=true}}
+  if(g){NEXT=g.x||'';if(g.nm)$('lg-n').value=clName(String(g.nm));if(g.ag)$('lg-a').value=g.ag;if(g.gd)$('lg-gd').checked=true;if(g.ok)$('lg-ok').checked=true;if(g.sh)$('lg-sh').checked=true;if(g.w){$('w-inc').value=g.w;wMoved=true}}
   if(no==='access_denied')return stay('Google login was cancelled.');if(!ok||no||!tk)return stay('That login did not finish. Please try again.');
   const c=claims(tk);if(c.aud!==FB.client||c.nonce!==hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(g.n))))return stay('That login did not finish. Please try again.');
   lgMode('load');
@@ -4105,8 +4106,8 @@ $('lgf').addEventListener('input',()=>{lgE('lg-x');lgSt();lgGm();lgCity()});
 $('lgf').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.type==='checkbox'||e.target.tagName!=='INPUT')return;const n=[...$('lgf').querySelectorAll('input:not([type=checkbox])')].filter(x=>x.offsetParent),k=n.slice(n.indexOf(e.target)+1).find(x=>!x.value);if(k){e.preventDefault();k.focus()}});
 $('lg-s').addEventListener('click',()=>{const w=$('lg-w'),on=w.type==='password';w.type=on?'text':'password';$('lg-s').setAttribute('aria-pressed',on);$('lg-s').setAttribute('aria-label',on?'Hide password':'Show password');w.focus()});
 $('lgf').addEventListener('submit',async e=>{
-  e.preventDefault();if(lgBusy)return;const m=LM,n=clName($('lg-n').value),a=Math.round(+$('lg-a').value),g=$('lg-gd').checked,em=$('lg-e').value.trim().toLowerCase(),w=$('lg-w').value,no=(t,f)=>{lgE('lg-x',t);$('lg-'+f).focus()};
-  if(m==='up'||m==='new'){if(!n)return no('Write your name.','n');const q=ageBad(a,g);if(q)return no(...q);if(!$('lg-ok').checked)return no('Tick the second box to agree. Without it we can not open an account.','ok')}
+  e.preventDefault();if(lgBusy)return;const m=LM,n=clName($('lg-n').value),a=Math.round(+$('lg-a').value),g=$('lg-gd').checked,s=$('lg-sh').checked,em=$('lg-e').value.trim().toLowerCase(),w=$('lg-w').value,no=(t,f)=>{lgE('lg-x',t);$('lg-'+f).focus()};
+  if(m==='up'||m==='new'){if(!n)return no('Write your name.','n');const q=ageBad(a,g);if(q)return no(...q);if(!$('lg-ok').checked)return no('Tick the second box: we need your yes to the Terms to open an account.','ok')}
   if(['in','up','forgot'].includes(m)&&!MAILRE.test(em))return no(LTX.INVALID_EMAIL,'e');
   if(m==='up'||m==='newpw'){const q=pwInfo(w,em,n);if(q.s<2)return no(q.s?q.t:'Use at least 8 characters for the password.','w')}
   if((m==='in'||m==='again')&&!w)return no('Write your password.','w');
@@ -4114,8 +4115,8 @@ $('lgf').addEventListener('submit',async e=>{
   try{
     if(m==='forgot'){await rSend(em);lgMode('sent')}
     else if(m==='newpw')await newPw(w)
-    else if(m==='new'){setMe({n,a,g});lights()}
-    else if(m==='up'){await enter(await idt('signUp',{email:em,password:w,returnSecureToken:true}),'password',{n,a,g});lgMode('mail');if(!gWay())vSend().catch(x=>lgE('lg-mx',ltx(x)))}
+    else if(m==='new'){setMe({n,a,g,s});lights()}
+    else if(m==='up'){await enter(await idt('signUp',{email:em,password:w,returnSecureToken:true}),'password',{n,a,g,s});lgMode('mail');if(!gWay())vSend().catch(x=>lgE('lg-mx',ltx(x)))}
     else await enter(await idt('signInWithPassword',{email:m==='again'?AU.em:em,password:w,returnSecureToken:true}),'password')}
   catch(x){err=ltx(x);if(m==='newpw'&&!CD){lgWait(false);return lgMode(AU?'again':'forgot',err)}if(x.code==='EMAIL_EXISTS'){lgWait(false);const k=$('lg-w').value;lgMode('in',err);$('lg-w').value=k;return}if(AU&&AU.st==='load'){lgWait(false);return lgMode('load',err)}}
   lgWait(false);if(err){lgE('lg-x',err);if(!finger)$('lg-w').select?.()}});
@@ -4150,7 +4151,7 @@ async function vCheck(){
 function vBar(){const on=inside()&&!AU.vf;$('vbar').hidden=!on;if(!on)return;const g=gWay(),m=mailed();$('vb-t').textContent=g&&!m?'Google can do it with one press for ':g?'Press Confirm with Google, or the link we sent to ':'Press the link we sent to ';$('vb-e').textContent=AU.em;$('vb-g').hidden=!g;$('vb-ok').hidden=!m;$('vb-re').textContent=m?'Send it again':'Send me a link instead'}
 const vAgain=async say=>{try{await vSend();say(AU&&AU.mg?'It is on its way and comes within two minutes.':'Sent. Look in your inbox and in the spam folder.',1)}catch(e){say(e.code==='SOON'?'We just sent it. Please wait a minute.':ltx(e))}},vAsk=async say=>{if(!await vCheck())say('Not confirmed yet. Press the link in the email first.')};
 $('lg-mo').addEventListener('click',()=>vAsk(lgX));for(const i of['lg-mr','lg-ms'])$(i).addEventListener('click',()=>vAgain(lgX));$('lg-mh').addEventListener('click',lights);$('vb-ok').addEventListener('click',()=>vAsk(toast));$('vb-re').addEventListener('click',()=>vAgain(toast));
-$('lg-mw').addEventListener('click',async()=>{if(lgBusy)return;lgWait(true);let x='';try{await idt('delete',{idToken:await tok()})}catch(e){x=ltx(e)}lgWait(false);if(x)return lgE('lg-mx',x);const q={n:P.name,a:P.age,o:LS.get('old')};freshAll();['own','acc'].forEach(k=>LS.del(k));AU=null;vfAt=0;lgMode('up');$('lg-n').value=q.n;$('lg-a').value=q.a;$('lg-gd').checked=$('lg-ok').checked=true;lgCity();$('lg-e').focus()});
+$('lg-mw').addEventListener('click',async()=>{if(lgBusy)return;lgWait(true);let x='';try{await idt('delete',{idToken:await tok()})}catch(e){x=ltx(e)}lgWait(false);if(x)return lgE('lg-mx',x);const q={n:P.name,a:P.age,s:agOn(),o:LS.get('old')};freshAll();['own','acc'].forEach(k=>LS.del(k));AU=null;vfAt=0;lgMode('up');$('lg-n').value=q.n;$('lg-a').value=q.a;$('lg-gd').checked=$('lg-ok').checked=true;$('lg-sh').checked=q.s;lgCity();$('lg-e').focus()});
 setInterval(()=>{if(!document.hidden&&LM==='mail'&&mailed()&&inside()&&!AU.vf&&$('v-login').classList.contains('on')&&Date.now()-AU.at<9e5)vCheck()},6000);
 
 /* ---------- entries from before ---------- */
