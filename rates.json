@@ -91,5 +91,10 @@
     "IIM MBA": 2800000,
     "Master’s abroad": 5000000
   },
-  "collegeFeeRisePercent": 8
+  "collegeFeeRisePercent": 8,
+  "officialInflation": {
+    "month": "November 2026",
+    "allEducation": 3.86,
+    "higherEducation": 2.04
+  }
 }

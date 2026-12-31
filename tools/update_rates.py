@@ -2,7 +2,9 @@
 python3 -I tools/update_rates.py          check only: shows what would change
 python3 -I tools/update_rates.py --write  changes the page
 Big changes stop it. After a person has approved one: --allow "Pune, MH" (repeat for more)."""
-import sys,re,json,hashlib,base64,datetime,pathlib
+import sys,re,json,pathlib
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
+import page as saver
 R=pathlib.Path(__file__).resolve().parent.parent;S=R/'site'
 A=sys.argv[1:];WRITE='--write' in A;ALLOW={A[i+1] for i,x in enumerate(A) if x=='--allow'}
 def stop(*m):print('STOPPED, nothing was changed:\n  '+'\n  '.join(m));sys.exit(1)
@@ -19,13 +21,15 @@ def one(rx):
 num=lambda x:float(x) if '.' in x else int(x)
 # ---- what the page says now
 RX={'rate':r"const RATE=\{([^}]*)\};",'est':r"const EST2=(\d+),EST3=(\d+),",'st':r"const ST=\{(.*?)\};",'mum':r"S\.stamp=v==='Mumbai\|MH'\?([\d.]+):",
- 'edu':r"const EDU=\[.*?\n",'src':r"carpet area \(([^)]*)\)\.`",'s':r"const S=\{incA:[^\n]*",'inf':r"eInf:([\d.]+),"}
+ 'edu':r"const EDU=\[.*?\n",'src':r"carpet area \(([^)]*)\)\.`",'s':r"const S=\{incA:[^\n]*",'inf':r"eInf:([\d.]+),",
+ 'cpi':r"CPI=\{m:'([^']*)',all:([\d.-]+),col:([\d.-]+)\};"}
 prices={k.replace('|',', '):int(v) for k,v in re.findall(r"'([^']+)':(\d+)",one(RX['rate'])[1])}
 states=re.findall(r"(\w+):\['([^']+)',([\d.]+)\]",one(RX['st'])[1])
 line=one(RX['edu'])[0];courses={a:int(b) for a,b in re.findall(r"\['([^']+)',(\d+)\]",line)}
-s=one(RX['s'])[0];city=re.search(r"city:'([^']+)'",s)[1];area=int(re.search(r'area:(\d+)',s)[1]);e=one(RX['est'])
+s=one(RX['s'])[0];city=re.search(r"city:'([^']+)'",s)[1];area=int(re.search(r'area:(\d+)',s)[1]);e=one(RX['est']);cp=one(RX['cpi'])
 now={'flatPriceSource':one(RX['src'])[1],'flatPricePerSqFt':prices,'estimatePerSqFt':{'tier2':int(e[1]),'tier3':int(e[2])},
- 'stampDutyPercent':{'Mumbai':num(one(RX['mum'])[1]),**{n:num(v) for _,n,v in states}},'courseCost':courses,'collegeFeeRisePercent':num(re.search(RX['inf'],s)[1])}
+ 'stampDutyPercent':{'Mumbai':num(one(RX['mum'])[1]),**{n:num(v) for _,n,v in states}},'courseCost':courses,'collegeFeeRisePercent':num(re.search(RX['inf'],s)[1]),
+ 'officialInflation':{'month':cp[1],'allEducation':num(cp[2]),'higherEducation':num(cp[3])}}
 # ---- is the new file sound? (lowest, highest, biggest change that passes without a person)
 LIM={'flatPricePerSqFt':(1500,150000,lambda a,b:abs(b/a-1)>.15,'15%'),'estimatePerSqFt':(1500,50000,lambda a,b:abs(b/a-1)>.15,'15%'),
  'stampDutyPercent':(0,15,lambda a,b:abs(b-a)>1,'1 point'),'courseCost':(20000,50000000,lambda a,b:abs(b/a-1)>.25,'25%')}
@@ -49,6 +53,20 @@ elif a!=b:
 a,b=now['flatPriceSource'],new['flatPriceSource']
 if not isinstance(b,str) or not re.fullmatch(r"[\w ,.–-]{5,60}",b):bad.append('flatPriceSource: plain words only')
 elif a!=b:chg.append(f'flatPriceSource: {a} -> {b}')
+a,b=now['officialInflation'],new['officialInflation']
+MON='January February March April May June July August September October November December'.split()
+def when(m):
+    q=re.fullmatch(r'(\w+) (20\d\d)',m) if isinstance(m,str) else None
+    return int(q[2])*12+MON.index(q[1]) if q and q[1] in MON else None
+if not isinstance(b,dict) or set(b)!=set(a):bad.append('officialInflation: the names must stay the same')
+elif when(b['month']) is None:bad.append('officialInflation: write the month like November 2026')
+else:
+    for k in('allEducation','higherEducation'):
+        if not isn(b[k]) or not 0<=b[k]<=25:bad.append(f'officialInflation, {k}: {b[k]!r} cannot be right')
+        elif abs(a[k]-b[k])>2 and k not in ALLOW:bad.append(f'{k}: {a[k]} -> {b[k]} is more than 2 points, ask a person')
+    if a!=b:
+        chg.append(f'officialInflation: {a} -> {b}')
+        if when(b['month'])<when(a['month']) or b['month']==a['month'] and '--same-month' not in A:bad.append('officialInflation changed but the month is not newer (a corrected figure for the same month needs --same-month)')
 if not bad and new['flatPricePerSqFt']!=prices and a==b:bad.append('flat prices changed but flatPriceSource still names the old quarter')
 if bad:stop(*bad)
 print('\n'.join(chg) or 'The page already has these numbers.')
@@ -74,26 +92,5 @@ def start(m):
         t,q=re.subn(rf'(?<=[{{,]){k}:[\d.]+',f'{k}:{v}',t);assert q==1,k
     return t
 put(RX['s'],start)
-# ---- the page lists a fingerprint for each of its scripts; a changed script needs a new one or browsers refuse it
-SC=re.compile(r'<script([^>]*)>([\s\S]*?)</script>');sha=lambda t:'sha256-'+base64.b64encode(hashlib.sha256(t.encode()).digest()).decode();go=lambda t:t.replace('/*FDGO*/0','1')
-def scripts(t):
-    r=[]
-    for at,x in SC.findall(t):
-        if 'text/plain' in at:r+=[y for q,y in SC.findall(x.replace('<@','<')) if y and 'src=' not in q]
-        elif x and 'src=' not in at:r.append(x)
-    return r
-x,y=scripts(old),scripts(page);assert len(x)==len(y);n=0
-for a,b in zip(x,y):
-    if a==b:continue
-    for g in {sha(a):sha(b),sha(go(a)):sha(go(b))}.items():
-        if g[0] in page:page=page.replace(*g);n+=1
-        elif g[0]==sha(a):stop('a changed script is not on the page\'s list')
-assert n,'no fingerprint changed'
-raw=page.encode();j=json.loads((S/'files.json').read_text('utf8'))
-fmt=(S/'files.json').read_text('utf8')
-j['files']['index.html'].update(size=len(raw),sha=hashlib.sha256(raw).hexdigest())
-t=datetime.datetime.now(datetime.timezone.utc);v=t.strftime('%Y-%m-%d.%H%M')
-if v<=j['v']:v=(datetime.datetime.strptime(j['v'],'%Y-%m-%d.%H%M')+datetime.timedelta(minutes=1)).strftime('%Y-%m-%d.%H%M')
-j['v']=v;(S/'index.html').write_bytes(raw)
-(S/'files.json').write_text(json.dumps(j,ensure_ascii=not re.search('[^\x00-\x7f]',fmt),indent=1)+('\n' if fmt.endswith('\n') else ''),'utf8')
-print('Page written, version',v)
+I=new['officialInflation'];put(RX['cpi'],lambda m:f"CPI={{m:'{I['month']}',all:{I['allEducation']},col:{I['higherEducation']}}};")
+print('Page written, version',saver.save(S,old,page))
