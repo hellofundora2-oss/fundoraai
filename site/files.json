@@ -1,5 +1,5 @@
 {
- "v": "2026-12-31.0400",
+ "v": "2026-12-31.0405",
  "pages": [],
  "moved": {
   "balancesheet": "/",
@@ -30,7 +30,37 @@
   "start": "/",
   "welcome": "/",
   "contact": "/support",
-  "contact.html": "/support"
+  "contact.html": "/support",
+  "family-budgeting/baby-runway": "/?family",
+  "family-budgeting/balance-sheet": "/?family",
+  "family-budgeting/chapters": "/?family",
+  "family-budgeting/child-education": "/?family",
+  "family-budgeting/fair-split": "/?family",
+  "family-budgeting/family-protection": "/?family",
+  "family-budgeting/features": "/?family",
+  "family-budgeting/flat-planner": "/?family",
+  "family-budgeting": "/?family",
+  "family-budgeting/payday": "/?family",
+  "family-budgeting/play": "/?family",
+  "family-budgeting/pricing": "/?family",
+  "family-budgeting/questions": "/?family",
+  "family-budgeting/roadmap": "/?family",
+  "family-budgeting/welcome": "/?family",
+  "family-budgeting/what-you-pay-for": "/?family",
+  "travel-budgeting/discover/best-this-month": "/?travel",
+  "travel-budgeting/discover/festivals": "/?travel",
+  "travel-budgeting/discover": "/?travel",
+  "travel-budgeting/discover/long-weekends": "/?travel",
+  "travel-budgeting/discover/must-do": "/?travel",
+  "travel-budgeting/discover/my-budget": "/?travel",
+  "travel-budgeting/discover/saved": "/?travel",
+  "travel-budgeting/discover/tirthyatra": "/?travel",
+  "travel-budgeting/group": "/?travel",
+  "travel-budgeting": "/?travel",
+  "travel-budgeting/plan": "/?travel",
+  "travel-budgeting/track": "/?travel",
+  "travel-budgeting/wallets": "/?travel",
+  "travel-budgeting/welcome": "/?travel"
  },
  "base": {
   "X-Frame-Options": "DENY",
@@ -106,142 +136,6 @@
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "family-budgeting/baby-runway/index.html": {
-   "size": 607,
-   "sha": "c6dd4c5e8d300d55b38a604a59b516e015c83c5c7ea465b1479bc1ff6b69182a",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "family-budgeting/balance-sheet/index.html": {
-   "size": 621,
-   "sha": "23ae2d4d6fc62a77d1fc43c883d84940b1ef4fc04f085f8a3c5c688c84b00d3e",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "family-budgeting/chapters/index.html": {
-   "size": 596,
-   "sha": "d984f635b697a56230134f7bc791d6c03e8edaa3739636e92fc797398414f84d",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "family-budgeting/child-education/index.html": {
-   "size": 635,
-   "sha": "5a1abd129395e119515476b2d7a479e7c5803dbb85a8bb7b732031844b7ea40f",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "family-budgeting/fair-split/index.html": {
-   "size": 600,
-   "sha": "b2e83a51e25ea2157ccd55095be1173058f070b185f392359a4432118b50a1f7",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "family-budgeting/family-protection/index.html": {
-   "size": 649,
-   "sha": "35dcfc6d9617c72f1dd759d00c34aca248be66bba6dd81f53bb32429cd6ef1cc",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "family-budgeting/features/index.html": {
-   "size": 586,
-   "sha": "3d657425e3ae73bc724dbbbb53bb26d1ff00e38bda220bd085ad25a0c48bd6e7",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "family-budgeting/flat-planner/index.html": {
-   "size": 614,
-   "sha": "4db57ce304ac98e2e05f361c2ccad5405a73f33ff0d2e43caee12027256876a8",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "family-budgeting/index.html": {
-   "size": 304016,
-   "sha": "dc6f7864d3b26ae3868e8635fe03814c85eddcbe58cc93d47d1f2acd8c35c854",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "family-budgeting/payday/index.html": {
-   "size": 572,
-   "sha": "52e56fa23b204e6ccef53949ad3b3bf4e4d84b5d7226046d7d3bb739e2e8bae1",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "family-budgeting/play/index.html": {
-   "size": 558,
-   "sha": "a5761389f7d3ff3e6bb07628f2336692319023b11f5fe3e201a46493e64ce2d0",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "family-budgeting/pricing/index.html": {
-   "size": 579,
-   "sha": "328abc5a9e9544fa72266e72d25068a92571308d6bbead5e63f150832f223b4f",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "family-budgeting/questions/index.html": {
-   "size": 593,
-   "sha": "f0a5aac3b6b81122db088ead9290746b819e01e0cdac970598948ade40faab90",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "family-budgeting/rates.json": {
-   "size": 2369,
-   "sha": "f53a19161ed880b435b08314f6d746c525a4ff36b165a01cf2f8a44392421fcf",
-   "type": "application/json; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
-   }
-  },
-  "family-budgeting/roadmap/index.html": {
-   "size": 579,
-   "sha": "2f74cde5f1cbe7d8bf01dc68d10b6ca976ae132742935b39d62ae96c48f8e96b",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "family-budgeting/welcome/index.html": {
-   "size": 579,
-   "sha": "5717d50eb76b839fb6b2f7bafbfac699d0479663d6cba529ba7276586e3e1d13",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "family-budgeting/what-you-pay-for/index.html": {
-   "size": 576,
-   "sha": "74435ecdbc087fad3436bc9faa4e32ebc72c43f8f2d1612fc7d7930290128b87",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
    }
   },
   "faq.html": {
@@ -339,126 +233,6 @@
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "travel-budgeting/discover/best-this-month/index.html": {
-   "size": 2331144,
-   "sha": "fd20ac7014da6925b29bfb748b39bd7a381c76bef9e486593a94c96fd7d93378",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "travel-budgeting/discover/festivals/index.html": {
-   "size": 2331144,
-   "sha": "fd20ac7014da6925b29bfb748b39bd7a381c76bef9e486593a94c96fd7d93378",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "travel-budgeting/discover/index.html": {
-   "size": 2331144,
-   "sha": "fd20ac7014da6925b29bfb748b39bd7a381c76bef9e486593a94c96fd7d93378",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "travel-budgeting/discover/long-weekends/index.html": {
-   "size": 2331144,
-   "sha": "fd20ac7014da6925b29bfb748b39bd7a381c76bef9e486593a94c96fd7d93378",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "travel-budgeting/discover/must-do/index.html": {
-   "size": 2331144,
-   "sha": "fd20ac7014da6925b29bfb748b39bd7a381c76bef9e486593a94c96fd7d93378",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "travel-budgeting/discover/my-budget/index.html": {
-   "size": 2331144,
-   "sha": "fd20ac7014da6925b29bfb748b39bd7a381c76bef9e486593a94c96fd7d93378",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "travel-budgeting/discover/saved/index.html": {
-   "size": 2331144,
-   "sha": "fd20ac7014da6925b29bfb748b39bd7a381c76bef9e486593a94c96fd7d93378",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "travel-budgeting/discover/tirthyatra/index.html": {
-   "size": 2331144,
-   "sha": "fd20ac7014da6925b29bfb748b39bd7a381c76bef9e486593a94c96fd7d93378",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "travel-budgeting/group/index.html": {
-   "size": 2331144,
-   "sha": "fd20ac7014da6925b29bfb748b39bd7a381c76bef9e486593a94c96fd7d93378",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "travel-budgeting/index.html": {
-   "size": 2331144,
-   "sha": "fd20ac7014da6925b29bfb748b39bd7a381c76bef9e486593a94c96fd7d93378",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "travel-budgeting/plan/index.html": {
-   "size": 2331144,
-   "sha": "fd20ac7014da6925b29bfb748b39bd7a381c76bef9e486593a94c96fd7d93378",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "travel-budgeting/settings.js": {
-   "size": 55,
-   "sha": "8246fd495a6b00b485607b02a340528495de752290c9be8c4b8ab4824f6a566e",
-   "type": "text/javascript; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
-   }
-  },
-  "travel-budgeting/track/index.html": {
-   "size": 2331144,
-   "sha": "fd20ac7014da6925b29bfb748b39bd7a381c76bef9e486593a94c96fd7d93378",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "travel-budgeting/wallets/index.html": {
-   "size": 2331144,
-   "sha": "fd20ac7014da6925b29bfb748b39bd7a381c76bef9e486593a94c96fd7d93378",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-   }
-  },
-  "travel-budgeting/welcome/index.html": {
-   "size": 2331144,
-   "sha": "fd20ac7014da6925b29bfb748b39bd7a381c76bef9e486593a94c96fd7d93378",
-   "type": "text/html; charset=utf-8",
-   "head": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://0.peerjs.com wss://0.peerjs.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
    }
   },
   "settings.js": {
