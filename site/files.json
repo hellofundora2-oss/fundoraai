@@ -1,5 +1,5 @@
 {
- "v": "2026-12-31.0432",
+ "v": "2026-12-31.0439",
  "pages": [
   "personal-finance",
   "personal-finance/welcome",
@@ -335,8 +335,8 @@
  },
  "files": {
   "index.html": {
-   "size": 5171809,
-   "sha": "79be8f8a80a7361ddb2dd5d129a02fede6653ccba5de41a625e91110284be945",
+   "size": 5174230,
+   "sha": "8bd95b20001ebba0e28e54c4e26bcaf991b1375866ffcdba84b9c4738fa14fc4",
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
@@ -512,8 +512,8 @@
    }
   },
   "account.js": {
-   "size": 28378,
-   "sha": "ea8f471df4b7f3dd459c561ca15d9993fcf68f24934e89aba9348f05fc50a313",
+   "size": 28745,
+   "sha": "6ebc532ae79e427f28ae7e46d067183e9b7bb214c4f45725a68a2b2090f158c2",
    "type": "text/javascript; charset=utf-8",
    "head": {
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
@@ -528,8 +528,8 @@
    }
   },
   "address.js": {
-   "size": 7982,
-   "sha": "7c3b99f1f3f94f398b995a874b2e9ca997320ee0132938cb487b05bc71d595f1",
+   "size": 10073,
+   "sha": "6cf3e4b578dfe69a387b2a015e35537470b44a2f73b8d97a9ebfaf1509fbf1b6",
    "type": "text/javascript; charset=utf-8",
    "head": {
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"

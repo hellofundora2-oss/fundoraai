@@ -8,7 +8,7 @@ const vSave=()=>{};
 /* a page of the planner takes over what came from the account, the same way as from a second tab */
 const takeOver=k=>{if(k==='p')P=load(LS.get('p'));const v=rawGet('fundora:'+k);if(v)setTimeout(()=>dispatchEvent(new StorageEvent('storage',{key:'fundora:'+k,newValue:v})),0)};
 /* the login page does the rest: it asks to log in again, or clears this browser when the account is gone */
-const toLogin=()=>{SYX=true;try{sessionStorage.setItem('fdr:next',JSON.stringify(FDU.loc.search+FDU.loc.hash))}catch(e){}location.replace('/login')};
+const toLogin=()=>{SYX=true;try{sessionStorage.setItem('fdr:next',JSON.stringify(FDU.loc.search+FDU.loc.hash))}catch(e){}FDU.top.replace('/login')};
 const leave=()=>{AU={...AU,st:'load'};auSave();toLogin()},emptied=leave,ended=()=>{if(syGone)return leave();const{uid,em,pv,vf}=AU;AU={uid,em,pv,vf,st:'out'};auSave();toLogin()};
 const rup=n=>'₹'+Math.round(n||0).toLocaleString('en-IN');
 let HIDE=false;
@@ -203,7 +203,7 @@ const SK={'fundora:p':'p','fundora:days':'days','fundora:goals':'goals'},S0=Stor
 Storage.prototype.setItem=function(k,v){
   if(this===localStorage){
     if(SK[k]&&!syQ&&AU&&!VLT())try{const n=jp(v);if(n&&rawGet(k)!==String(v)){if(k==='fundora:p')P=load(n);syNote(SK[k],n)}}catch(e){}
-    if(k==='fdr:erased'&&AU){try{S0.call(sessionStorage,'fdr:bye','"dev"')}catch(e){}SYX=true;setTimeout(()=>location.reload(),300)}
+    if(k==='fdr:erased'&&AU){try{S0.call(sessionStorage,'fdr:bye','"dev"')}catch(e){}SYX=true;setTimeout(()=>FDU.top.reload(),300)}
     if(k==='fdr:vault'&&AU&&!rawGet('fdr:vown'))S0.call(this,'fdr:vown',AU.uid)}
   return S0.call(this,k,v)};
 /* the PIN lock was switched off: what was entered meanwhile goes to the account now */
@@ -213,7 +213,7 @@ Storage.prototype.removeItem=function(k){
   return r};
 /* ---------- the button at the top ---------- */
 function btn(){
-  const T=document.querySelector('header.cp .top');if(!T)return;let a=$('fd-acc');if(!a){a=document.createElement('a');a.id='fd-acc';T.append(a);addEventListener('resize',place)}
+  const T=document.querySelector('header.cp .top');if(!T)return;let a=$('fd-acc');if(!a){a=document.createElement('a');a.id='fd-acc';T.append(a);addEventListener('resize',place);/* Creators has one button more: on a phone all of them still fit in one line */if(T.querySelector('[data-a="add"]')){const c=document.createElement('style');c.textContent='@media(max-width:480px){header.cp .top{column-gap:8px!important}header.cp .top .btn.go{font-size:14px;padding-inline:12px}header.cp .top #fd-acc{margin-left:0!important}}';document.head.append(c)}}
   setTimeout(place,0);
   const on=inside(),s=a.style;a.href=on?'/account':'/login';a.replaceChildren();
   s.cssText='flex:none;position:relative;display:grid;place-items:center;margin-left:10px;height:40px;border-radius:999px;background:#0B7F69;color:#fff;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;'+(on?'width:40px;font-size:16px':'padding:0 18px');
@@ -232,5 +232,5 @@ addEventListener('online',()=>{syPl=true;sySoon(300)});addEventListener('offline
 document.addEventListener('visibilitychange',()=>{if(!inside())return;if(document.hidden){if(AU.vf&&!VLT()&&syIds().length)syRun(true)}else{if(!AU.vf)vCheck();if(Date.now()-syAt>2e4){syPl=true;sySoon(200)}}});
 addEventListener('pagehide',()=>{if(inside()&&AU.vf&&!VLT()&&syIds().length)syRun(true)});
 /* logged in or out in another tab */
-addEventListener('storage',e=>{if(!e.isTrusted)return;if(e.key==='fundora:acc'){const n=jp(e.newValue);if(!!n!==!!AU||n&&(n.uid!==AU.uid||(n.st||'')!==(AU.st||'')))return location.reload();if(n){AU=n;btn()}}else if(e.key==='fundora:p'&&e.newValue)P=load(jp(e.newValue))});
+addEventListener('storage',e=>{if(!e.isTrusted)return;if(e.key==='fundora:acc'){const n=jp(e.newValue);if(!!n!==!!AU||n&&(n.uid!==AU.uid||(n.st||'')!==(AU.st||'')))return FDU.top.reload();if(n){AU=n;btn()}}else if(e.key==='fundora:p'&&e.newValue)P=load(jp(e.newValue))});
 })();
