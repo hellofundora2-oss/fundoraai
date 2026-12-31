@@ -13,23 +13,23 @@ const info=x=>Object.keys(I).find(k=>k===x||I[k].split(' ').includes(x)),
   SH=(()=>{try{return window!==top&&window.name==='fdapp'?top:null}catch(e){return null}})(),W0=SH||self,R=W0.location,H=W0.history;let off=false;
 /* which planner an inside address belongs to: the same rule as in the page itself */
 const svc=(s,h)=>{const a=/^\?([\w-]+)/.exec(s),b=/^#\/([\w-]+)$/.exec(h);if(a&&info(a[1])||!/^\?(home|personal|family|travel|creators)\b/.test(s)&&b&&info(b[1]))return 'info';
-  if(/^#\/personal-finance/.test(h))return /^#\/personal-finance\/creators\b/.test(h)?'creators':'personal';const q=/^\?(home|personal|family|travel|creators)\b/.exec(s);
+  if(/^\?logo\b/.test(s))return 'home';if(/^#\/personal-finance/.test(h))return /^#\/personal-finance\/creators\b/.test(h)?'creators':'personal';const q=/^\?(home|personal|family|travel|creators)\b/.exec(s);
   return q?q[1]:/^#(join=|\/travel-budgeting)/.test(h)?'travel':/^#\//.test(h)?'family':h.length>1||s?'personal':'home'};
 const ROOT={home:'/',personal:'/personal-finance',creators:'/personal-finance/creators/money',family:'/family-budgeting',travel:'/travel-budgeting'};
 /* inside address to clean one. null: a place on the page or something unknown, the address stays as it is */
 const path=(s,h)=>{const v=svc(s,h),x=decodeURIComponent(h.slice(1));
-  if(v==='info')return '/'+info((/^\?([\w-]+)/.exec(s)||/^#\/([\w-]+)/.exec(h))[1]);if(v==='home')return h?null:'/';
+  if(v==='info')return '/'+info((/^\?([\w-]+)/.exec(s)||/^#\/([\w-]+)/.exec(h))[1]);if(v==='home')return h?null:/^\?logo\b/.test(s)?'/logo':'/';
   if(v==='creators'){const k=x.split('/')[3]||'money';return '/personal-finance/creators/'+(C.includes(k)?k:'money')}
   if(!x)return ROOT[v];if(v==='personal')return Object.hasOwn(P,x)?ROOT.personal+'/'+P[x]:null;
   if(v==='family'){const k=x.replace(/^\//,'').replace(/\/$/,'').replace('what-you-pay-for','pricing');return x[0]==='/'&&F.includes(k)?ROOT.family+'/'+k:null}
   const k=x.replace(/^\/travel-budgeting\/?/,'').replace(/\/$/,'');return x[0]!=='/'?null:!k?ROOT.travel:T.includes(k)?ROOT.travel+'/'+k:null};
 /* clean address to inside one */
-const back=p=>{let q=p;try{q=decodeURIComponent(p)}catch(e){}q=q.toLowerCase().replace(/[\s_]+/g,'-').replace(/^\/+|\/+$|\/?index\.html$/g,'');const i=q.indexOf('/'),a=i<0?q:q.slice(0,i),b=i<0?'':q.slice(i+1);
+const back=p=>{let q=p;try{q=decodeURIComponent(p)}catch(e){}q=q.toLowerCase().replace(/[\s_]+/g,'-').replace(/^\/+|\/+$|\/?index\.html$/g,'');const i=q.indexOf('/'),a=i<0?q:q.slice(0,i),b=i<0?'':q.slice(i+1);if(q==='logo')return['?logo',''];
   if(a==='personal-finance'){if(/^creators\b/.test(b))return['?creators','#/personal-finance/'+(b==='creators'?'creators/money':b)];const k=Object.keys(P).find(k=>P[k]===b);return['?personal',k?'#'+k:'']}
   if(a==='family-budgeting')return['?family',F.includes(b)?'#/'+b:''];if(a==='travel-budgeting')return['?travel',T.includes(b)?'#/travel-budgeting/'+b:''];return['','']};
 let S='',N='';
 const start=()=>{const st=H.state&&H.state.fdu;[S,N]=back(R.pathname);
-  if(R.search||R.hash){if(/^\?(home|personal|family|travel|creators)\b/.test(R.search)||/^\?([\w-]+)/.test(R.search)&&info(/^\?([\w-]+)/.exec(R.search)[1]))S=R.search,N=R.hash;
+  if(R.search||R.hash){if(/^\?(home|logo|personal|family|travel|creators)\b/.test(R.search)||/^\?([\w-]+)/.test(R.search)&&info(/^\?([\w-]+)/.exec(R.search)[1]))S=R.search,N=R.hash;
     else if(R.hash)N=R.hash;if(/^\?home\b/.test(S))S=''}
   else if(Array.isArray(st)&&(path(st[0],st[1])||ROOT[svc(st[0],st[1])])===R.pathname)[S,N]=st},
  seen=()=>path(S,N)||(svc(...back(R.pathname))===svc(S,N)&&!R.search&&!/^#/.test(R.hash)?R.pathname:ROOT[svc(S,N)]||'/'),
@@ -60,11 +60,13 @@ const onPop=e=>{if(!e.isTrusted||R.hash)return;const st=e.state&&e.state.fdu,[s,
   if(f&&f.now()===svc(s,n))f.pop(s,n,e.state);else if(self.FDOPEN)FDOPEN(s,n,null,e.state&&e.state.y);else R.reload()};
 const onHash=e=>{if(!e.isTrusted||!R.hash)return;const f=inner();if(/[#&](state|v|pw)=/.test(R.hash)||!f)return R.reload();f.typed(R.hash)};
 const tidy=()=>{for(const a of document.querySelectorAll('a[href^="?"]'))a.setAttribute('href',clean(a.getAttribute('href')))};
+/* the logo on the page of all planners: the opening already plays there, only the address changes */
+const homeLogo=e=>{if(!SH||svc(S,N)!=='home'||!e.target.closest?.('header.cp a.logo'))return false;e.preventDefault();const was=S;S='?logo';N='';put(was===S?'replaceState':'pushState');scrollTo({top:0,behavior:'instant'});return true};
 /* links: after everything on the page had its turn */
-const onClick=e=>{if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const a=e.target.closest?.('a[href]');if(!a||a.hasAttribute('download')||a.target&&a.target!=='_self')return;const u=a.getAttribute('href');
+const onClick=e=>{if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||homeLogo(e))return;const a=e.target.closest?.('a[href]');if(!a||a.hasAttribute('download')||a.target&&a.target!=='_self')return;const u=a.getAttribute('href');
   if(/^[a-z][a-z0-9+.-]*:|^\/\//i.test(u)){if(SH&&/^(https?:|\/\/)/i.test(u)){e.preventDefault();R.assign(a.href)}return}e.preventDefault();u[0]==='#'?setHash(u):go(u,'pushState')||R.assign(clean(u))};
 /* the logo: the page itself stops this click early, so it is taken before */
-const onLogo=e=>{if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;if(e.target.closest?.('header.cp a.logo[data-fdh]')&&go('?home','pushState')){e.preventDefault();e.stopImmediatePropagation()}};
+const onLogo=e=>{if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;if(e.target.closest?.('header.cp a.logo[data-fdh]')&&go('?logo','pushState')){e.preventDefault();e.stopImmediatePropagation()}};
 /* Ctrl+P prints the planner, not only the part on the screen */
 const onKey=e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='p'&&!e.defaultPrevented){e.preventDefault();print()}};
 /* Personal Finance chooses its first page itself: its name goes into the address too */
