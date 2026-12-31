@@ -1,5 +1,5 @@
 {
- "v": "2026-12-31.0405",
+ "v": "2026-12-31.0416",
  "pages": [],
  "moved": {
   "balancesheet": "/",
@@ -12,7 +12,6 @@
   "dashboard/healthscore": "/",
   "help": "/",
   "home": "/",
-  "login": "/",
   "news": "/",
   "personal-finance": "/",
   "personal-finance/balancesheet": "/",
@@ -75,8 +74,8 @@
  },
  "files": {
   "index.html": {
-   "size": 5170561,
-   "sha": "0fd8a1074f4f3e3e23ac750fab22640f85d52a1888d23977eba05b7ddf11b741",
+   "size": 5171439,
+   "sha": "97641e606a5dc8dd7bd0deb5f104f0b3a8ff4bd568bff6eef9120abdacf8522e",
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
@@ -238,6 +237,22 @@
   "settings.js": {
    "size": 55,
    "sha": "8246fd495a6b00b485607b02a340528495de752290c9be8c4b8ab4824f6a566e",
+   "type": "text/javascript; charset=utf-8",
+   "head": {
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
+   }
+  },
+  "login.html": {
+   "size": 876817,
+   "sha": "423a8c3b50894ce723726ff47318ff6345a112a365e84e63a1ff8225e7456e61",
+   "type": "text/html; charset=utf-8",
+   "head": {
+    "Content-Security-Policy": "default-src 'none'; script-src 'sha256-k4sOLp1fsdaxWWh0QnmtmoXZcMa0YL3dnVlLVMN1awM=' 'sha256-wjTRKkexiTzrUz/Po0jguLXJ0siI0jUOhyqN0/+nAPM=' 'sha256-onfaAn8MJ6ORPSf/gG/4eTJq458bgIjuvX0uX4D4sew=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-LglV2HoELzth9M3qW1dnv2eTWD80Egj7JhQeZ/OlVec=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-OgG5qELxRo+IGZAMqLDkj48XrAY2uoZssxOZ9AEcDgo=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://my.fundora-app.workers.dev/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://my.fundora-app.workers.dev/sw.js https://my.fundora-app.workers.dev/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'; frame-ancestors 'none'; upgrade-insecure-requests"
+   }
+  },
+  "account.js": {
+   "size": 28386,
+   "sha": "fec2511d97a08ae4e1864a3926d701e1a97e84ebf7f33ca0f259b6749ae4fe7b",
    "type": "text/javascript; charset=utf-8",
    "head": {
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
