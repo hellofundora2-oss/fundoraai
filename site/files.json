@@ -1,5 +1,5 @@
 {
- "v": "2026-12-31.1052",
+ "v": "2026-12-31.1124",
  "pages": [
   "personal-finance",
   "personal-finance/welcome",
@@ -336,8 +336,8 @@
  },
  "files": {
   "index.html": {
-   "size": 5419829,
-   "sha": "d7da114d69d499ec5464a2db15bf1d7d1dcfe92dcb1c824f222db76c07933279",
+   "size": 5439104,
+   "sha": "73acfefc6654856349a449d0e35fbb71c46a77168bef399f31ebc14866a1f9cb",
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
@@ -551,6 +551,38 @@
    },
    "size": 23581,
    "sha": "3f570d4feaf6d8448ebe99f70d365e16d112db1897495c47cd0c4478f89f8b9f"
+  },
+  "souvenirs-udaipur.json": {
+   "size": 83129,
+   "sha": "b677c2b3baa65455cde7d5cd48c7d00710b58867db7d833df909b6026905f173",
+   "type": "application/json; charset=utf-8",
+   "head": {
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
+   }
+  },
+  "souvenirs-darjeeling.json": {
+   "size": 78847,
+   "sha": "d38d944aa0c6cb5d0cf726d81e3cfe2a8824404fea96d2b2b9913e8f86f7db67",
+   "type": "application/json; charset=utf-8",
+   "head": {
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
+   }
+  },
+  "souvenirs-japan.json": {
+   "size": 70359,
+   "sha": "dc8c2976354f4d40014fc023fcd8270190c9d3d4bbfdcf6b9b02d11665bf4e3f",
+   "type": "application/json; charset=utf-8",
+   "head": {
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
+   }
+  },
+  "souvenirs-egypt.json": {
+   "size": 74627,
+   "sha": "6bd518323e4511315df63dd39d80eeb5bab51e1ccf47fb6a0eb6a068e3c3e1da",
+   "type": "application/json; charset=utf-8",
+   "head": {
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
+   }
   }
  }
 }
