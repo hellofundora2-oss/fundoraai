@@ -1,0 +1,13 @@
+fundora-pages
+about
+support
+faq
+disclaimer
+privacy
+terms
+cookies
+consent
+refunds
+delete-my-data
+accessibility
+credits
