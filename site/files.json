@@ -1,5 +1,5 @@
 {
- "v": "2026-12-31.1135",
+ "v": "2026-12-31.1229",
  "pages": [
   "personal-finance",
   "personal-finance/welcome",
@@ -336,8 +336,8 @@
  },
  "files": {
   "index.html": {
-   "size": 5434120,
-   "sha": "8e9bc042b3b657f51d893d9ef9d36933c027b61d0ec7f4a823436d6eec988ad7",
+   "size": 5434267,
+   "sha": "2f3ec15acda2bc144f51ec596bdaefb30e85a64e05296b6371a5e7e19324c7ae",
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
@@ -553,8 +553,8 @@
    "sha": "3f570d4feaf6d8448ebe99f70d365e16d112db1897495c47cd0c4478f89f8b9f"
   },
   "souvenirs-udaipur.json": {
-   "size": 83129,
-   "sha": "b677c2b3baa65455cde7d5cd48c7d00710b58867db7d833df909b6026905f173",
+   "size": 518510,
+   "sha": "6841da8b7926626c96b05c8f486caad58e4713c8945a8658b493ca199a4b3a6d",
    "type": "application/json; charset=utf-8",
    "head": {
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
