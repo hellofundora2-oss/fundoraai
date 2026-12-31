@@ -1,5 +1,5 @@
 {
- "v": "2026-12-31.1302",
+ "v": "2026-12-31.1322",
  "pages": [
   "personal-finance",
   "personal-finance/welcome",
@@ -537,8 +537,8 @@
    }
   },
   "news.json": {
-   "size": 9672,
-   "sha": "bdffc1e134b9aeaeb4c2d65d115ffbaeb5b3fcb70554b825846d69a8d9da2328",
+   "size": 11423,
+   "sha": "b8821cc8e30cd97d5e040a774dd2555ccdec04b0eecaf97967bb640ce1765213",
    "type": "application/json; charset=utf-8",
    "head": {
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
