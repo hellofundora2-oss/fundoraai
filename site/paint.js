@@ -1,7 +1,8 @@
 /* Samsung Internet's forced dark mode repaints every SVG drawing in dull colours, whatever the page asks for. It leaves canvas alone.
-   So in that browser only, and only in Fundora's dark theme, each drawing is painted on a canvas inside itself, straight from the live SVG: same shapes, colours and movement.
+   So in that browser only, each drawing is painted on a canvas inside itself, straight from the live SVG: same shapes, colours and movement.
    The SVG stays where it is, unseen, so taps, sizes and the planners' own code work as before. Anything this can't draw is left to the browser.
-   In the light theme it does nothing: the browser turns the page behind the drawings dark there, and dark lines would vanish on it. */
+   The light theme would still be turned dark. So there the page is painted in opposite colours (light text on dark, which that browser hardly touches) and the finished
+   picture is turned round once: opposite of opposite is the light theme itself, whether the forced dark mode is on or off. Pictures, canvases and emoji are turned twice. */
 (()=>{
 const N=navigator,ua=N.userAgent,br=N.userAgentData&&N.userAgentData.brands||[];
 if(!(/SamsungBrowser/i.test(ua)||br.some(b=>/samsung/i.test(b.brand))))return;
@@ -12,6 +13,45 @@ const NS='http://www.w3.org/2000/svg',D=document,H=D.documentElement,ALL=new Map
  BAD='image,foreignObject:not(.fdpf),use,mask,pattern,textPath,symbol,filter,video';
 const css=D.createElement('style');css.textContent='svg.fdp>*:not(.fdpf){filter:opacity(0)!important}.fdpf,.fdpf canvas{pointer-events:none!important;animation:none!important;transition:none!important;transform:none!important;opacity:1!important;filter:none!important;overflow:visible!important}.fdpf canvas{display:block!important;position:static!important;margin:0!important;padding:0!important;border:0!important;max-width:none!important;max-height:none!important;background:none!important}';
 (D.head||H).append(css);
+/* ---- the light theme: opposite colours, turned round at the end ---- */
+let INV=false;const FR=(()=>{try{return self.frameElement}catch(e){return null}})(),
+ NAMES={white:'#000',black:'#fff',red:'#0ff'},two=n=>Math.round(255-n).toString(16).padStart(2,'0'),memo=new Map(),
+ QUICK=/#[\da-f]{3}|rgb|\b(?:white|black|red)\b|light|dark|data:image\/svg|multiply|screen|(?:^|[;\s])color:/i;
+const hexed=h=>{if(h.length<5){const v=[...h].map(x=>(15-parseInt(x,16)).toString(16));if(h.length===4)v[3]=h[3];return v.join('')}let o='';for(let i=0;i<6;i+=2)o+=two(parseInt(h.slice(i,i+2),16));return o+h.slice(6)};
+const colours=v=>v.replace(/#([\da-f]{8}|[\da-f]{6}|[\da-f]{3,4})(?![\w-])/gi,(m,h)=>'#'+hexed(h)).replace(/\brgba?\(\s*([\d.]+)([\s,]+)([\d.]+)([\s,]+)([\d.]+)/gi,(m,r,a,g,b,l)=>m.slice(0,m.indexOf('(')+1)+(255-r)+a+(255-g)+b+(255-l)).replace(/(?<![-\w#.%])(white|black|red)(?![-\w(])/gi,(m,n)=>NAMES[n.toLowerCase()]);
+const svgUrl=u=>/^url\(["']?data:image\/svg\+xml[;,]/i.test(u)&&!/base64/i.test(u.slice(0,60))?u.replace(/(^|[^(])(%23|#)([\da-f]{8}|[\da-f]{6}|[\da-f]{3})(?![\w-])/gi,(m,p,k,h)=>p+k+hexed(h)).replace(/((?:fill|stroke)=(?:%22|\\?["']))(white|black)/gi,(m,p,n)=>p+(n.toLowerCase()==='white'?'%23000':'%23fff')):u;
+const turn=v=>{if(!QUICK.test(v))return v;let r=memo.get(v);if(r===undefined){r=v.split(/(url\((?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|[^)]*)\))/).map((p,i)=>i%2?svgUrl(p):colours(p)).join('');if(memo.size>4000)memo.clear();memo.set(v,r)}return r};
+/* text: that browser dims every text colour between dark and nearly white (seen: 0.68 became 0.52) and leaves nearly white alone. So medium text is lifted to nearly white:
+   turned round, it is a little stronger than designed, and never pale */
+const LIFT='clamp(0,(l - .6)*9999,1)*clamp(0,(.91 - l)*9999,1)',CAN=CSS.supports('color','oklab(from red calc(l + .1) a b / alpha)'),
+ lift=v=>!CAN||/^\s*(inherit|initial|unset|revert|revert-layer|transparent|currentcolor)\s*$/i.test(v)||/from /.test(v)?v:`oklab(from ${v} calc(l + ${LIFT}*(.91 - l)) calc(a*(1 - .6*${LIFT})) calc(b*(1 - .6*${LIFT})) / alpha)`;
+/* style sheets: every rule keeps its place, only its colours change */
+const RULES=new Map(),DONE=new WeakSet(),VAL=CSSStyleDeclaration.prototype.getPropertyValue;
+const rules=L=>{for(const r of L){if(r.style&&!(r instanceof CSSFontFaceRule)&&!RULES.has(r)){const o=r.style.cssText;let n=turn(o).replace(/(color-scheme:\s*)(only light|light only|light)/g,'$1dark').replace(/((?:blend-mode|--gb):\s*)(multiply|screen)/g,(m,p,b)=>p+(b==='multiply'?'screen':'multiply'));n=n.replace(/((?:^|;)\s*color:\s*)([^;]+?)(\s*!important)?(?=;|$)/g,(m,p,v,i)=>p+lift(v)+(i||''));if(n!==o){RULES.set(r,o);r.style.cssText=n}}if(r.cssRules&&r.cssRules.length)rules(r.cssRules)}};
+const sheets=()=>{for(const s of[...D.styleSheets,...D.adoptedStyleSheets]){if(DONE.has(s)||s.ownerNode===css||s.ownerNode===flip)continue;let l;try{l=s.cssRules}catch(e){continue}if(!l.length)continue;DONE.add(s);rules(l)}};
+/* colours written on the elements themselves */
+const OWN=new Map(),AT=['fill','stroke','stop-color','flood-color','color','bgcolor'];
+const own=e=>{if(!e.attributes||!e.attributes.length)return;let r=OWN.get(e);const put=(k,v,n,set,get)=>{if(!r)OWN.set(e,r={});set(n);r[k]={o:v,w:get()}};
+ for(const a of AT){const v=e.getAttribute(a);if(!v||r&&r[a]&&r[a].w===v)continue;const n=turn(v);if(n!==v)put(a,v,n,x=>e.setAttribute(a,x),()=>e.getAttribute(a))}
+ const s=e.style;if(!s||!s.length||!QUICK.test(s.cssText))return;/* a shorthand only counts when it holds a var(): then its parts are empty */
+ const P=[...s];for(const[p,q]of[['background','background-color'],['border','border-top-color'],['border-color','border-top-color'],['outline','outline-color']])if(s.length&&P.includes(q)&&!VAL.call(s,q)&&VAL.call(s,p)&&!(p==='border-color'&&P.includes('border')))P.push(p)
+ for(const p of P){const v=VAL.call(s,p),k='s:'+p;if(!v||r&&r[k]&&r[k].w===v)continue;let n=turn(v);if(p==='color')n=lift(n);if(n!==v)put(k,v,n,x=>s.setProperty(p,x,s.getPropertyPriority(p)),()=>VAL.call(s,p))}};
+/* emoji have colours of their own: each is turned once more */
+const EM=/(?:\p{RI}\p{RI}|(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)\p{EMod}?(?:\u200D\p{Extended_Pictographic}\uFE0F?\p{EMod}?)*)+/gu;
+const emoji=t=>{const p=t.parentElement,s=t.data;if(!p||!s||s.length>4000||!EM.test(s)){EM.lastIndex=0;return}EM.lastIndex=0;if(p.closest('svg,option,select,textarea,script,style,title,.fdem,[contenteditable]'))return;
+ const f=D.createDocumentFragment();let i=0;for(const m of s.matchAll(EM)){if(m.index>i)f.append(s.slice(i,m.index));const b=D.createElement('span');b.className='fdem';b.append(m[0]);f.append(b);i=m.index+m[0].length}if(i<s.length)f.append(s.slice(i));
+ if(f.childNodes.length>1&&/flex|grid/.test(getComputedStyle(p).display)){const w=D.createElement('span');w.className='fdem-w';w.append(f);t.replaceWith(w)}else t.replaceWith(f)};
+const texts=n=>{if(n.nodeType===3)return emoji(n);if(n.nodeType!==1)return;const w=D.createTreeWalker(n,4),l=[];while(w.nextNode())if(/[\u200D\uFE0F\u2300-\u2BFF]|[\uD83C-\uD83E]/.test(w.currentNode.data))l.push(w.currentNode);l.forEach(emoji)};
+const fresh=n=>{if(n.nodeType===1){if(n.closest('.fdpf'))return;if(n.localName==='style'||n.localName==='link'||n.querySelector('style'))sheets();own(n);for(const e of n.querySelectorAll('*'))own(e)}if(D.body&&D.body.contains(n))texts(n)};
+const flip=D.createElement('style'),ROOT=!FR;flip.textContent=(ROOT?'html,dialog:modal,[popover]:popover-open,dialog::backdrop{filter:invert(1)}':'')+':where(dialog)::backdrop{background:rgba(255,255,255,.1)}html{fill:#fff}img,video,iframe,canvas:not(.fdpf canvas),.fdem{filter:invert(1)!important}.fdpf canvas{filter:none!important}';
+const still=()=>{const s=D.createElement('style');s.textContent='*,*::before,*::after{transition:none!important}';(D.head||H).append(s);setTimeout(()=>s.remove(),120)};
+CSSStyleDeclaration.prototype.getPropertyValue=function(k){const v=VAL.call(this,k);return INV&&typeof k==='string'&&k.startsWith('--')?turn(v):v};/* the planners' own canvases ask for their colours by name */
+const theme=()=>{const L=light()&&!!D.body&&(!!FR||self===top);if(L===INV)return;still();INV=L;
+ if(L){(D.head||H).append(flip);sheets();fresh(H);texts(D.body);if(FR)FR.style.filter='invert(1)'}
+ else{flip.remove();if(FR)FR.style.filter='';for(const[r,o]of RULES)r.style.cssText=o;RULES.clear();for(const s of[...D.styleSheets,...D.adoptedStyleSheets])DONE.delete(s);
+  for(const[e,r]of OWN)for(const k in r){if(k[1]===':'){if(VAL.call(e.style,k.slice(2))===r[k].w)e.style.setProperty(k.slice(2),r[k].o,e.style.getPropertyPriority(k.slice(2)))}else if(e.getAttribute(k)===r[k].w)e.setAttribute(k,r[k].o)}OWN.clear();
+  for(const w of D.querySelectorAll('.fdem,.fdem-w')){const p=w.parentNode;w.replaceWith(...w.childNodes);p.normalize()}}
+ all()};
 const rel=(b,e)=>{const m=e.getScreenCTM();return m?b.multiply(m):null},set=(c,k,m)=>c.setTransform(k.multiply(m));
 /* the outline of one shape, in its own units */
 const shape=(e,cs)=>{const p=new Path2D(),t=e.localName;
@@ -47,7 +87,7 @@ const words=(c,k,m,t,al)=>{let at=0;const n=t.getNumberOfChars();if(!n)return;le
   const o=t.getStartPositionOfChar(at);at+=s.length;const T=cs.textTransform;s=T==='uppercase'?s.toUpperCase():T==='lowercase'?s.toLowerCase():s;
   c.save();set(c,k,m);c.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;c.textAlign='left';c.textBaseline='alphabetic';if('letterSpacing'in c)c.letterSpacing=cs.letterSpacing==='normal'?'0px':cs.letterSpacing;
   const S=()=>{if(cs.stroke!=='none'&&!/^url/.test(cs.stroke)&&num(cs.strokeWidth)){c.globalAlpha=al*num(cs.strokeOpacity,1);c.strokeStyle=cs.stroke;c.lineWidth=num(cs.strokeWidth);c.lineJoin=cs.strokeLinejoin;c.strokeText(s,o.x,o.y)}},
-   F=()=>{const i=ink(c,t,cs.fill,num(cs.fillOpacity,1));if(i&&!i.m){c.globalAlpha=al*i.a;c.fillStyle=i.s;c.fillText(s,o.x,o.y)}};
+   F=()=>{const i=ink(c,t,cs.fill,num(cs.fillOpacity,1));if(i&&!i.m){c.globalAlpha=al*i.a;c.fillStyle=i.s;if(INV&&EM.test(s))c.filter='invert(1)';EM.lastIndex=0;c.fillText(s,o.x,o.y);c.filter='none'}};
   /^stroke/.test(cs.paintOrder)?(S(),F()):(F(),S());c.restore()}};go(t,al)};
 const clip=(c,k,B,e,m,v)=>{const q=new Path2D();
  if(/^inset/.test(v)){const b=e.getBBox(),a=v.slice(6,-1).split(' round')[0].trim().split(/\s+/),g=(s,w)=>/%/.test(s)?num(s)*w/100:num(s),t=g(a[0],b.height),r=g(a[1]??a[0],b.width),d=g(a[2]??a[0],b.height),l=g(a[3]??a[1]??a[0],b.width);q.rect(b.x+l,b.y+t,Math.max(0,b.width-l-r),Math.max(0,b.height-t-d))}
@@ -87,9 +127,9 @@ const take=s=>{if(ALL.has(s)||SKIP.has(s)||s.parentNode?.closest?.('svg'))return
  const f=D.createElementNS(NS,'foreignObject'),c=D.createElement('canvas');f.setAttribute('class','fdpf');f.setAttribute('aria-hidden','true');c.width=c.height=1;f.append(c);const r={s,f,c,x:c.getContext('2d'),dirty:true,on:false};ALL.set(s,r);s.append(f);IO.observe(s)};
 /* a mask or pattern that nothing uses does no harm */
 const okDefs=s=>![...s.querySelectorAll(BAD)].some(e=>!/^(symbol|mask|pattern|filter)$/.test(e.localName)||s.querySelector(`[mask*="#${CSS.escape(e.id)}"],[fill*="#${CSS.escape(e.id)}"],[filter*="#${CSS.escape(e.id)}"],[style*="#${CSS.escape(e.id)}"]`));
-const scan=()=>{if(light()){for(const s of[...ALL.keys()])drop(s);return}for(const s of[...ALL.keys()])if(!s.isConnected)drop(s);else if(!ALL.get(s).f.isConnected)drop(s);for(const s of D.querySelectorAll('svg'))take(s)};
+const scan=()=>{theme();if(INV){sheets();for(const e of OWN.keys())if(!e.isConnected)OWN.delete(e)}for(const s of[...ALL.keys()])if(!s.isConnected)drop(s);else if(!ALL.get(s).f.isConnected)drop(s);for(const s of D.querySelectorAll('svg'))take(s)};
 let due=0;const soon=()=>{due||(due=requestAnimationFrame(()=>{due=0;scan()}))};
-const seen=L=>{let sc=false;for(const m of L){const t=m.target;if(t.nodeType===1&&t.closest('.fdpf'))continue;const s=(t.nodeType===1?t:t.parentElement)?.closest?.('svg');
+const seen=L=>{let sc=false;for(const m of L){const t=m.target;if(t.nodeType===1&&t.closest('.fdpf'))continue;if(t===H&&m.type==='attributes')theme();if(INV){if(m.type==='attributes')own(t);else if(m.type==='characterData')emoji(t);else for(const n of m.addedNodes)if(n.isConnected)fresh(n)}const s=(t.nodeType===1?t:t.parentElement)?.closest?.('svg');
  if(m.type==='childList'){if([...m.addedNodes,...m.removedNodes].every(n=>n.classList?.contains('fdpf')&&m.addedNodes.length))continue;sc=true;if(s)SKIP.delete(s)}
  let o=s;while(o?.parentNode?.closest?.('svg'))o=o.parentNode.closest('svg');const r=o&&ALL.get(o);
  if(r){if(m.type==='attributes'&&t===o&&m.attributeName==='class'&&(m.oldValue||'').replace(/\bfdp\b/,'').trim()===(o.getAttribute('class')||'').replace(/\bfdp\b/,'').trim()){if(!o.classList.contains('fdp'))o.classList.add('fdp');continue}r.dirty=true;r.la=0;wake()}
@@ -100,6 +140,6 @@ for(const e of['animationstart','transitionrun'])D.addEventListener(e,x=>{const 
 for(const e of['animationend','transitionend'])D.addEventListener(e,x=>{for(const r of ALL.values())if(r.on&&(r.s.contains(x.target)||x.target.contains?.(r.s)))r.dirty=true;wake()},true);
 for(const e of['pointerdown','pointerup'])D.addEventListener(e,()=>{for(const r of ALL.values())if(r.on){r.dirty=true;r.la=0}wake()},{capture:true,passive:true});
 addEventListener('resize',()=>all());D.addEventListener('visibilitychange',()=>all());D.fonts?.ready.then(()=>all());
-self.FDPAINT={root:H,stop(){MO.disconnect();IO.disconnect();cancelAnimationFrame(raf);cancelAnimationFrame(due);raf=due=1;ALL.clear()},all:ALL,paint,skip:()=>[...D.querySelectorAll('svg')].filter(s=>SKIP.has(s))};
-soon();D.addEventListener('DOMContentLoaded',soon);addEventListener('load',soon)
+self.FDPAINT={root:H,mo:MO,get inv(){return INV},stop(){INV=false;CSSStyleDeclaration.prototype.getPropertyValue=VAL;MO.disconnect();IO.disconnect();cancelAnimationFrame(raf);cancelAnimationFrame(due);raf=due=1;ALL.clear()},all:ALL,paint,skip:()=>[...D.querySelectorAll('svg')].filter(s=>SKIP.has(s))};
+if(D.body&&D.readyState!=='loading')scan();else soon();D.addEventListener('DOMContentLoaded',scan);addEventListener('load',soon)
 })();

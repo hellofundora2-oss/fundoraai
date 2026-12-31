@@ -1,5 +1,5 @@
 {
- "v": "2026-12-31.0806",
+ "v": "2026-12-31.0841",
  "pages": [
   "personal-finance",
   "personal-finance/welcome",
@@ -529,8 +529,8 @@
    }
   },
   "address.js": {
-   "size": 10844,
-   "sha": "7f15a911749fa62fa5a2c8c453f61f95fd3fd7866282950e43d9694a7ac8e9b4",
+   "size": 11285,
+   "sha": "dcc0f3480fdce9bfa04bb9be6aba98776ad4a0cc0cfde9f7f8d6dc1748266118",
    "type": "text/javascript; charset=utf-8",
    "head": {
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
@@ -549,8 +549,8 @@
    "head": {
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
    },
-   "size": 16101,
-   "sha": "2fb4738a7fac67a6851f7ac2bb5f4a858e51e21c614c218d97339a46199648dd"
+   "size": 23581,
+   "sha": "3f570d4feaf6d8448ebe99f70d365e16d112db1897495c47cd0c4478f89f8b9f"
   }
  }
 }
