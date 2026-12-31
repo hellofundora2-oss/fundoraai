@@ -8,7 +8,7 @@ const vSave=()=>{};
 /* a page of the planner takes over what came from the account, the same way as from a second tab */
 const takeOver=k=>{if(k==='p')P=load(LS.get('p'));const v=rawGet('fundora:'+k);if(v)setTimeout(()=>dispatchEvent(new StorageEvent('storage',{key:'fundora:'+k,newValue:v})),0)};
 /* the login page does the rest: it asks to log in again, or clears this browser when the account is gone */
-const toLogin=()=>{SYX=true;try{sessionStorage.setItem('fdr:next',JSON.stringify(location.search+location.hash))}catch(e){}location.replace('/login')};
+const toLogin=()=>{SYX=true;try{sessionStorage.setItem('fdr:next',JSON.stringify(FDU.loc.search+FDU.loc.hash))}catch(e){}location.replace('/login')};
 const leave=()=>{AU={...AU,st:'load'};auSave();toLogin()},emptied=leave,ended=()=>{if(syGone)return leave();const{uid,em,pv,vf}=AU;AU={uid,em,pv,vf,st:'out'};auSave();toLogin()};
 const rup=n=>'₹'+Math.round(n||0).toLocaleString('en-IN');
 let HIDE=false;
@@ -215,7 +215,7 @@ Storage.prototype.removeItem=function(k){
 function btn(){
   const T=document.querySelector('header.cp .top');if(!T)return;let a=$('fd-acc');if(!a){a=document.createElement('a');a.id='fd-acc';T.append(a);addEventListener('resize',place)}
   setTimeout(place,0);
-  const on=inside(),s=a.style;a.href=on?'/login?account':'/login';a.replaceChildren();
+  const on=inside(),s=a.style;a.href=on?'/account':'/login';a.replaceChildren();
   s.cssText='flex:none;position:relative;display:grid;place-items:center;margin-left:10px;height:40px;border-radius:999px;background:#0B7F69;color:#fff;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;'+(on?'width:40px;font-size:16px':'padding:0 18px');
   if(!on){a.textContent='Log in';a.removeAttribute('aria-label');return}
   const n=String((LS.get('p')||{}).name||AU.em||'?').trim(),pic=LS.get('pic'),t=VLT()?'PIN lock is on. Entries stay on this device':({off:'No internet. Saved on this device',mail:'Confirm your email to save online',err:'Saved on this device. Trying again',part:'Some entries are only on this device'})[sySt]||'';
