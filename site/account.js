@@ -3,7 +3,7 @@
 (()=>{
 if(self.FDACC)return;self.FDACC=1;
 const LOCKED=false,VM=null,DEMO=null;let P={},DAYS={},GOALS={},localP=null,localDays=null,localGoals=null,sySt='ok',LM='in';
-const VLT=()=>!!rawGet('fdr:vault'),$=id=>document.getElementById(id),oops=()=>{},toast=()=>{},askNote=()=>{},ageGate=()=>{},syDraw=()=>{},outUI=()=>btn(),vBar=()=>btn(),syShow=t=>{sySt=t;btn()};
+const VLT=()=>!!rawGet('fdr:vault'),$=id=>document.getElementById(id),oops=()=>{},toast=()=>{},ageGate=()=>{},syDraw=()=>{},outUI=()=>btn(),vBar=()=>btn(),syShow=t=>{sySt=t;btn()};
 const vSave=()=>{};
 /* a page of the planner takes over what came from the account, the same way as from a second tab */
 const takeOver=k=>{if(k==='p')P=load(LS.get('p'));const v=rawGet('fundora:'+k);if(v)setTimeout(()=>dispatchEvent(new StorageEvent('storage',{key:'fundora:'+k,newValue:v})),0)};
@@ -198,6 +198,28 @@ async function syLine(keep){
   /* one tab at a time. When the page is closing there is no time to wait for that */
   try{await(!last&&navigator.locks?navigator.locks.request('fundora-line',work):work())}
   catch(e){if(/^(PERMISSION_DENIED|INVALID_ARGUMENT)$/.test(e.code)){clOff=true;oops('save',e,'line')}}finally{lnOn=false;if(lnMore){lnMore=false;syLine()}}}
+/* ---------- ask again about team access ----------
+   Until 31 December 2026, 11:11 in India, the privacy policy wrongly said that entries stay in the browser. Whoever agreed before that is asked once more.
+   Yes: the date of the agreement is new. No: the same as "Make my entries private". Closed with Esc: nothing changes, and the question comes back on the next visit */
+const AGAIN=1798695660000;
+function askNote(){
+  const open=()=>inside()&&AU.vf&&!VLT()&&!SYX&&P.pn>=5&&P.ag!==-1&&!(P.ag>=AGAIN);
+  if(!open()||$('fd-ask')||sessionStorage.getItem('fdr:asked'))return;
+  if(document.getElementById('intro')||document.querySelector('dialog[open]'))return void setTimeout(askNote,1500);
+  const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;e.style.cssText=c||'';return e},
+    d=el('dialog','','box-sizing:border-box;margin:auto;width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:26px;border:1px solid #30486B;border-radius:22px;background:#13203A;color:#E6EDF5;font:400 16px/1.5 Inter,system-ui,sans-serif;text-align:left'),
+    h=el('h2','May the Fundora team see your entries?','margin:0 0 12px;font:700 22px/1.25 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:#fff'),p='margin:0 0 12px;color:inherit;font:inherit;max-width:none',
+    w=el('div','','display:flex;flex-wrap:wrap;gap:10px;margin-top:18px'),b='flex:1 1 190px;min-height:46px;padding:8px 16px;border-radius:999px;border:1px solid #0B7F69;background:#0B7F69;color:#fff;font:600 16px/1.2 Inter,system-ui,sans-serif;cursor:pointer',
+    y=el('button','I agree',b),n=el('button','Keep my entries private',b),l=el('p','',p),a=el('a','Read the privacy policy','color:#5FE0C3;text-decoration:underline');
+  d.id='fd-ask';h.id='fd-ask-h';d.setAttribute('aria-labelledby',h.id);y.type=n.type='button';a.href='/privacy';a.target='_blank';a.rel='noopener';l.append(a);
+  const say=ok=>{
+    /* the newest entries of this browser, with only the answer changed. The planner on this page takes it over */
+    const v=load(LS.get('p'));v.ag=ok?Date.now():-1;v.pn=ok?5:4;localStorage.setItem('fundora:p',JSON.stringify(v));P=v;takeOver('p');d.close()};
+  y.onclick=()=>say(true);n.onclick=()=>say(false);
+  d.addEventListener('close',()=>{try{sessionStorage.setItem('fdr:asked','1')}catch(e){}d.remove()});
+  w.append(y,n);d.append(h,el('p','You agreed to this before. But for a time our privacy policy wrongly said that your entries stay in your browser. Personal Finance is saved in your account, so we ask you again.',p),
+    el('p','If you agree, people whom the owner of Fundora allows can open what you enter in Personal Finance, to help you: income, expenses, goals, balance sheet and city. If not, everything still works the same. You can change your answer in your account.',p),l,w);
+  document.body.append(d);d.showModal();y.blur()}
 /* ---------- what the planner writes in this browser is noted for the account just before it is written ---------- */
 const SK={'fundora:p':'p','fundora:days':'days','fundora:goals':'goals'},S0=Storage.prototype.setItem,R0=Storage.prototype.removeItem;
 Storage.prototype.setItem=function(k,v){
