@@ -1,5 +1,5 @@
 {
- "v": "2026-12-31.0752",
+ "v": "2026-12-31.0806",
  "pages": [
   "personal-finance",
   "personal-finance/welcome",
@@ -344,64 +344,64 @@
    }
   },
   "about.html": {
-   "size": 156534,
-   "sha": "ed9f37bc242e572391c80d0a984e550d3747af152c8db371dc8eaa5ad377354b",
+   "size": 156573,
+   "sha": "9d73303872ed12f357b4636c839aa3da2808f18e3df3df3b338a7aecac057d7a",
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
    }
   },
   "accessibility.html": {
-   "size": 107750,
-   "sha": "dd050cbead85af995f78a6a227e2211678cce392846896fd5215061768f7f7e3",
+   "size": 107789,
+   "sha": "e8de5ac793af66f2d622ba2772c8d45c09b1b8abd692258474299edcd8e14c88",
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
    }
   },
   "consent.html": {
-   "size": 110040,
-   "sha": "139adbe2225ea69a4a4cc731a0e2b536b2458d02b030753d9d33bb0a56a5e815",
+   "size": 110079,
+   "sha": "90dab60d624c669a517647f79f04583811ff5438598388eaf7510800c2277f5f",
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
    }
   },
   "cookies.html": {
-   "size": 108824,
-   "sha": "2d07f950ab3555a9b3b665917ab286a62a082c32968f863424b4e7817bef404a",
+   "size": 108863,
+   "sha": "7611e1699290e390104a203889d3ac8aa5d9dc113ce51a17499838704a011a91",
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
    }
   },
   "credits.html": {
-   "size": 108786,
-   "sha": "09b2bc9aa3e3cfb3030a9ec602e7244dc386a92d5c0682e3f2db9c510e7cd7c2",
+   "size": 108825,
+   "sha": "548f7d78031c9bb82438275c00532c51229008febf5d805b1c09bcc03879bada",
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
    }
   },
   "delete-my-data.html": {
-   "size": 107894,
-   "sha": "e3320f7ce43edfd8d7152e3549d452b55f877023cfe7020821744b0927363eec",
+   "size": 107933,
+   "sha": "8d33d3d6661303fce32b8ef04f1b879534dfe423ffd6e0edc759937777c29bc1",
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
    }
   },
   "disclaimer.html": {
-   "size": 108750,
-   "sha": "311f5347b8f8ab6846b2c4c0cb86159b9757ab4737c4f9e033f232671f075b62",
+   "size": 108789,
+   "sha": "78f75d3251a7428664a52513d6a8a45e9451e5c57f8a8e0f0ed01de681040e42",
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
    }
   },
   "faq.html": {
-   "size": 109844,
-   "sha": "7893f0f906158d9b6416996068bc74c904b50aff61c299f48556267810a15a76",
+   "size": 109883,
+   "sha": "153547ca19d60ce7d1bb61662e3e178e4f938dcdba152c811fe2af3c8e1917cd",
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
@@ -449,16 +449,16 @@
    }
   },
   "privacy.html": {
-   "size": 114495,
-   "sha": "228024e54ad57c928e18fc3097dd76d8e61e415654e0202c63a3a460c4b286f1",
+   "size": 114534,
+   "sha": "f1a5f550cb691a3d3321b2d382deae48840857b6b1147b215a8256e09fcdfeef",
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
    }
   },
   "refunds.html": {
-   "size": 107969,
-   "sha": "020e460ed3ecc6b380b77c53d925b826ee9a75c01785a8f3be728eb5aa415676",
+   "size": 108008,
+   "sha": "b96af747f9beeca40bd70a6818bbcb075018958d84fae7facec942271edca0f7",
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
@@ -473,8 +473,8 @@
    }
   },
   "support.html": {
-   "size": 109509,
-   "sha": "5e67db58c3413b7c599fb4950401059b7cf81a3308a47ce45d13272aaf6501e5",
+   "size": 109548,
+   "sha": "c305d38903758c16c3d8b2388231e0dc12c73d27c316b2a84857db7567e569ce",
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
@@ -489,8 +489,8 @@
    }
   },
   "terms.html": {
-   "size": 109463,
-   "sha": "0cffbe343c8e563dd185ccb8d1da13d7a409b87822674b6df019e2b3c0f2440f",
+   "size": 109502,
+   "sha": "94d1aecc2afd75f5b33a2a38e3efd64c93ec99e3a54b3ae4f96d50b8c5acd697",
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
@@ -505,11 +505,11 @@
    }
   },
   "login.html": {
-   "size": 877565,
-   "sha": "e2e5a83fd11cb1efdf361629cae48394c8faee2750f0c74dbe8219a084be1010",
+   "size": 877648,
+   "sha": "2b0a4451fb6c1c7d73ded308d346fa81bf0c686974366a7588ab6310415be8e7",
    "type": "text/html; charset=utf-8",
    "head": {
-    "Content-Security-Policy": "default-src 'none'; script-src 'sha256-k4sOLp1fsdaxWWh0QnmtmoXZcMa0YL3dnVlLVMN1awM=' 'sha256-odUazwX4gKeRUXd1Z8c2PtHYATu2/PaAmnZJlMFxZYY=' 'sha256-onfaAn8MJ6ORPSf/gG/4eTJq458bgIjuvX0uX4D4sew=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-JgCjPlkCgX8s+ul+XJouhiwxAbFp3F1YeKOd1T0SFcU=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-Zd1EsWyJKrpavNDB9GpcyYCSgIYxSvzKU+IPUvRcs0c=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://my.fundora-app.workers.dev/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://my.fundora-app.workers.dev/sw.js https://my.fundora-app.workers.dev/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'; frame-ancestors 'none'; upgrade-insecure-requests"
+    "Content-Security-Policy": "default-src 'none'; script-src 'sha256-k4sOLp1fsdaxWWh0QnmtmoXZcMa0YL3dnVlLVMN1awM=' 'sha256-odUazwX4gKeRUXd1Z8c2PtHYATu2/PaAmnZJlMFxZYY=' 'sha256-onfaAn8MJ6ORPSf/gG/4eTJq458bgIjuvX0uX4D4sew=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-JgCjPlkCgX8s+ul+XJouhiwxAbFp3F1YeKOd1T0SFcU=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-Zd1EsWyJKrpavNDB9GpcyYCSgIYxSvzKU+IPUvRcs0c=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://my.fundora-app.workers.dev/pdf-6.5.js https://my.fundora-app.workers.dev/paint.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://my.fundora-app.workers.dev/sw.js https://my.fundora-app.workers.dev/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'; frame-ancestors 'none'; upgrade-insecure-requests"
    }
   },
   "account.js": {
@@ -521,16 +521,16 @@
    }
   },
   "account.html": {
-   "size": 877565,
-   "sha": "e2e5a83fd11cb1efdf361629cae48394c8faee2750f0c74dbe8219a084be1010",
+   "size": 877648,
+   "sha": "2b0a4451fb6c1c7d73ded308d346fa81bf0c686974366a7588ab6310415be8e7",
    "type": "text/html; charset=utf-8",
    "head": {
-    "Content-Security-Policy": "default-src 'none'; script-src 'sha256-k4sOLp1fsdaxWWh0QnmtmoXZcMa0YL3dnVlLVMN1awM=' 'sha256-odUazwX4gKeRUXd1Z8c2PtHYATu2/PaAmnZJlMFxZYY=' 'sha256-onfaAn8MJ6ORPSf/gG/4eTJq458bgIjuvX0uX4D4sew=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-JgCjPlkCgX8s+ul+XJouhiwxAbFp3F1YeKOd1T0SFcU=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-Zd1EsWyJKrpavNDB9GpcyYCSgIYxSvzKU+IPUvRcs0c=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://my.fundora-app.workers.dev/pdf-6.5.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://my.fundora-app.workers.dev/sw.js https://my.fundora-app.workers.dev/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'; frame-ancestors 'none'; upgrade-insecure-requests"
+    "Content-Security-Policy": "default-src 'none'; script-src 'sha256-k4sOLp1fsdaxWWh0QnmtmoXZcMa0YL3dnVlLVMN1awM=' 'sha256-odUazwX4gKeRUXd1Z8c2PtHYATu2/PaAmnZJlMFxZYY=' 'sha256-onfaAn8MJ6ORPSf/gG/4eTJq458bgIjuvX0uX4D4sew=' 'sha256-FZuOjtjWh2UVcc/dxpv9oTDpxU5HEVBq7Bu8waiweMg=' 'sha256-JgCjPlkCgX8s+ul+XJouhiwxAbFp3F1YeKOd1T0SFcU=' 'sha256-cyJ8yLLAkldILse4U891T+xFBykmBcBakEgHUMAbVQ8=' 'sha256-Zd1EsWyJKrpavNDB9GpcyYCSgIYxSvzKU+IPUvRcs0c=' 'sha256-IJt8MGuV7weq2k26+rR+wLDCS2NAfUzwLVIYA7dqCN0=' 'sha256-SjeHTF8Ri4xD+vV54aLmwk0NEy9fmpgt8MND+4+cXT8=' https://my.fundora-app.workers.dev/pdf-6.5.js https://my.fundora-app.workers.dev/paint.js; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com/v1/accounts:signUp https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode https://identitytoolkit.googleapis.com/v1/accounts:update https://identitytoolkit.googleapis.com/v1/accounts:resetPassword https://identitytoolkit.googleapis.com/v1/accounts:lookup https://identitytoolkit.googleapis.com/v1/accounts:delete https://securetoken.googleapis.com/v1/token https://firestore.googleapis.com/v1/projects/fundoraai/ https://fundora-ai.fundora-app.workers.dev/ask; worker-src https://my.fundora-app.workers.dev/sw.js https://my.fundora-app.workers.dev/pdf-6.5-worker.js; form-action 'none'; base-uri 'none'; trusted-types default; require-trusted-types-for 'script'; frame-ancestors 'none'; upgrade-insecure-requests"
    }
   },
   "address.js": {
-   "size": 10527,
-   "sha": "e58786c0dc3d4ab3d3316f3d2c35baf8a9ffaaa41636e803de3d8a373d3c53c2",
+   "size": 10844,
+   "sha": "7f15a911749fa62fa5a2c8c453f61f95fd3fd7866282950e43d9694a7ac8e9b4",
    "type": "text/javascript; charset=utf-8",
    "head": {
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
@@ -543,6 +543,14 @@
    "head": {
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
    }
+  },
+  "paint.js": {
+   "type": "text/javascript; charset=utf-8",
+   "head": {
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"
+   },
+   "size": 16101,
+   "sha": "2fb4738a7fac67a6851f7ac2bb5f4a858e51e21c614c218d97339a46199648dd"
   }
  }
 }

@@ -74,3 +74,5 @@ const first=()=>{tidy();if(N||svc(S,N)!=='personal')return;const v=document.quer
 self.FDU={loc,his,clean,svc,path:(s,n)=>path(s,n)||ROOT[svc(s,n)]||'/',top:R,now:()=>svc(S,N),pop,typed,off(){off=true},on(){if(SH){addEventListener('keydown',onKey);addEventListener('click',onLogo,true)}else{addEventListener('popstate',onPop);addEventListener('hashchange',onHash)}addEventListener('click',onClick);document.addEventListener('pointerover',tidy);document.addEventListener('DOMContentLoaded',()=>setTimeout(first,0))}};
 }
 FDU.on()})();
+/* Samsung's browser recolours drawings: see paint.js. No other browser loads it */
+if(/SamsungBrowser/i.test(navigator.userAgent)||(navigator.userAgentData?.brands||[]).some(b=>/samsung/i.test(b.brand))){const s=document.createElement('script');s.src='/paint.js';(document.head||document.documentElement).append(s)}
