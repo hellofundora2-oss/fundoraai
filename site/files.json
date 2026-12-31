@@ -1,5 +1,5 @@
 {
- "v": "2026-12-31.0457",
+ "v": "2026-12-31.0509",
  "pages": [
   "personal-finance",
   "personal-finance/welcome",
@@ -335,8 +335,8 @@
  },
  "files": {
   "index.html": {
-   "size": 5216374,
-   "sha": "8e063906a0fba98dffbc291ae92584ae8f15bf1d44bcfaca4ed7425ddaad822c",
+   "size": 5217225,
+   "sha": "82231d1f0f176884cb9153eca78358d60490a1dfe5083b61eb6c517496a31dc8",
    "type": "text/html; charset=utf-8",
    "head": {
     "Content-Security-Policy": "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
